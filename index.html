@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Toviva Lifesciences – Executive Dashboard</title>
+<link rel="icon" href="logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="chart.umd.min.js"></script>
+<style>
+:root{
+  --bg:#f4f7fc; --card:#ffffff; --ink:#1f2a44; --muted:#7b8aa5; --line:#e9eef6;
+  --blue:#3b6ff5; --blue-soft:#e8efff; --orange:#f39a2b; --orange-soft:#fff1de;
+  --pink:#f2a7b0; --pink-soft:#fde8eb; --teal:#5fcfc1; --teal-soft:#dff6f2;
+  --green:#8bd17c; --green-soft:#e9f8e4; --yellow:#ffd37a; --yellow-soft:#fff6dc;
+  --violet:#9b8cf5; --violet-soft:#efecff; --red:#ef5d6a; --red-soft:#ffe9eb;
+  --shadow:0 10px 30px rgba(31,42,68,.07); --shadow-hi:0 18px 40px rgba(31,42,68,.13);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:14px}
+a{color:inherit;text-decoration:none}
+.app{display:flex;min-height:100vh}
+/* Sidebar */
+.side{width:250px;flex:0 0 250px;background:#fff;border-right:1px solid var(--line);position:sticky;top:0;height:100vh;overflow:auto;padding:18px 14px;z-index:30;transition:transform .25s}
+.brand{display:flex;align-items:center;justify-content:center;padding:6px 6px 18px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.brand img{width:170px;height:auto}
+.navlabel{font-size:11px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;margin:16px 10px 6px}
+.nav a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;color:#4b5873;font-weight:500;margin:2px 0;transition:background .15s,color .15s,transform .15s}
+.nav a svg{width:18px;height:18px;flex:0 0 18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav a:hover{background:var(--blue-soft);color:var(--blue);transform:translateX(2px)}
+.nav a.on{background:linear-gradient(90deg,#3b6ff5,#5b8cff);color:#fff;box-shadow:0 8px 18px rgba(59,111,245,.3)}
+.nav a .num{font-size:11px;opacity:.6;width:16px}
+/* Main */
+.main{flex:1;min-width:0;padding:18px 24px 40px}
+.top{display:flex;align-items:center;gap:14px;background:#fff;border-radius:16px;padding:12px 18px;box-shadow:var(--shadow);position:sticky;top:12px;z-index:20}
+.burger{display:none;border:0;background:var(--blue-soft);color:var(--blue);width:38px;height:38px;border-radius:10px;cursor:pointer;font-size:18px}
+.top h1{font-size:17px;margin:0;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .sub{font-size:12px;color:var(--muted)}
+.top .grow{flex:1;min-width:0}
+.sel{appearance:none;border:1px solid var(--line);background:#f7f9fd url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%237b8aa5' fill='none' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 12px center;padding:9px 32px 9px 12px;border-radius:10px;font:inherit;color:var(--ink);cursor:pointer}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:var(--green-soft);color:#3f8f31;font-size:12px;font-weight:500;white-space:nowrap}
+.chip .dot{width:8px;height:8px;border-radius:50%;background:#55b848;box-shadow:0 0 0 0 rgba(85,184,72,.6);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(85,184,72,.55)}70%{box-shadow:0 0 0 8px rgba(85,184,72,0)}100%{box-shadow:0 0 0 0 rgba(85,184,72,0)}}
+.page{display:none;animation:rise .45s ease both}
+.page.on{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.ptitle{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:24px 4px 14px;flex-wrap:wrap}
+.ptitle h2{margin:0;font-size:20px;font-weight:600}
+.ptitle p{margin:2px 0 0;color:var(--muted);font-size:12.5px}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g12{grid-template-columns:repeat(12,minmax(0,1fr))}
+.s4{grid-column:span 4}.s5{grid-column:span 5}.s6{grid-column:span 6}.s7{grid-column:span 7}.s8{grid-column:span 8}.s12{grid-column:span 12}
+.card{background:var(--card);border-radius:18px;padding:18px 20px;box-shadow:var(--shadow);transition:transform .25s ease,box-shadow .25s ease;position:relative;min-width:0}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-hi)}
+.card h3{margin:0 0 4px;font-size:15px;font-weight:600}
+.card .hint{color:var(--muted);font-size:12px;margin:0 0 12px}
+.chart{position:relative;height:270px}
+.chart.tall{height:340px}.chart.short{height:220px}
+/* KPI tiles */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px}
+.kpi{border-radius:16px;padding:16px 18px;position:relative;overflow:hidden;cursor:pointer;transition:transform .25s,box-shadow .25s;box-shadow:0 6px 18px rgba(31,42,68,.05)}
+.kpi:hover{transform:translateY(-5px) scale(1.01);box-shadow:var(--shadow-hi)}
+.kpi .lab{font-size:12.5px;font-weight:500;opacity:.85}
+.kpi .val{font-size:24px;font-weight:700;margin-top:6px;letter-spacing:-.01em}
+.kpi .foot{font-size:11.5px;margin-top:6px;opacity:.8}
+.kpi::after{content:"";position:absolute;right:-26px;top:-26px;width:90px;height:90px;border-radius:50%;background:rgba(255,255,255,.35)}
+.k-pink{background:var(--pink-soft);color:#b7465a}.k-teal{background:var(--teal-soft);color:#1e8c7e}.k-green{background:var(--green-soft);color:#3f8f31}
+.k-yellow{background:var(--yellow-soft);color:#a7741a}.k-blue{background:var(--blue-soft);color:#2d58d3}.k-violet{background:var(--violet-soft);color:#5a49c9}
+.k-orange{background:var(--orange-soft);color:#c26e0b}.k-red{background:var(--red-soft);color:#c43543}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:600}
+.b-g{background:var(--green-soft);color:#3f8f31}.b-r{background:var(--red-soft);color:#c43543}.b-y{background:var(--yellow-soft);color:#a7741a}.b-b{background:var(--blue-soft);color:#2d58d3}.b-m{background:#f0f2f7;color:#6b7690}
+/* Tables */
+.tw{overflow:auto;max-height:470px;border-radius:12px;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{position:sticky;top:0;background:#f7f9fd;color:#5a6782;font-weight:600;text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap;cursor:pointer;user-select:none}
+th.n,td.n{text-align:right}
+td{padding:9px 12px;border-bottom:1px solid #f1f4f9;white-space:nowrap}
+tr:hover td{background:#fafcff}
+tr.tot td{font-weight:700;background:#f7f9fd;position:sticky;bottom:0}
+tr.grp td{font-weight:600;background:#fbfcfe}
+.bar{height:7px;border-radius:9px;background:#eef2f8;overflow:hidden;min-width:70px}
+.bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#3b6ff5,#7aa0ff)}
+.ins{list-style:none;margin:0;padding:0}
+.ins li{display:flex;gap:12px;padding:11px 0;border-bottom:1px dashed var(--line);line-height:1.5}
+.ins li:last-child{border-bottom:0}
+.ins .ic{flex:0 0 34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:16px}
+.ins b{display:block;font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.empty{display:grid;place-items:center;text-align:center;padding:50px 20px;color:var(--muted)}
+.empty .big{font-size:44px;margin-bottom:8px}
+.search{border:1px solid var(--line);background:#f7f9fd;border-radius:10px;padding:8px 12px;font:inherit;width:220px;max-width:100%}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+/* Popup */
+.pop{position:fixed;inset:0;background:rgba(23,32,56,.35);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
+.pop.on{display:flex;animation:fade .2s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.pop .box{background:#fff;border-radius:20px;box-shadow:0 30px 80px rgba(23,32,56,.3);width:min(640px,100%);max-height:85vh;overflow:auto;padding:22px 24px;animation:popin .28s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes popin{from{opacity:0;transform:translateY(20px) scale(.96)}to{opacity:1;transform:none}}
+.pop .x{float:right;border:0;background:#f1f4f9;width:32px;height:32px;border-radius:10px;cursor:pointer;font-size:16px;color:#5a6782}
+.pop h3{margin:0 0 4px;font-size:17px}
+.foot-note{color:var(--muted);font-size:12px;margin:26px 4px 0;line-height:1.6}
+.fab{position:fixed;right:22px;bottom:22px;width:48px;height:48px;border-radius:16px;border:0;background:linear-gradient(135deg,#3b6ff5,#6f95ff);color:#fff;font-size:20px;box-shadow:0 12px 26px rgba(59,111,245,.4);cursor:pointer;z-index:40;transition:transform .2s}
+.fab:hover{transform:translateY(-3px) rotate(-8deg)}
+.scrim{display:none}
+@media (max-width:1100px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.s4,.s5,.s6,.s7,.s8{grid-column:span 12}.g3{grid-template-columns:1fr}}
+@media (max-width:860px){
+  .side{position:fixed;left:0;top:0;transform:translateX(-100%);box-shadow:var(--shadow-hi)}
+  .side.open{transform:none}
+  .scrim.on{display:block;position:fixed;inset:0;background:rgba(23,32,56,.3);z-index:25}
+  .burger{display:inline-block}
+  .main{padding:12px 12px 40px}
+  .g2{grid-template-columns:1fr}
+  .top .chip{display:none}
+  .kpi .val{font-size:20px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side" id="side">
+    <div class="brand"><img src="logo.jpg" alt="Toviva Lifesciences"></div>
+    <nav class="nav" id="nav"></nav>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <main class="main">
+    <header class="top">
+      <button class="burger" id="burger" aria-label="Menu">☰</button>
+      <div class="grow">
+        <h1 id="ptitle">Executive Command Center</h1>
+        <div class="sub" id="psub">Toviva Lifesciences · management dashboard · values in ₹ lakh (L)</div>
+      </div>
+      <select class="sel" id="fRegion" aria-label="Region"><option value="">All regions</option></select>
+      <span class="chip"><span class="dot"></span><span id="upd">Loading…</span></span>
+    </header>
+    <div id="pages"></div>
+    <p class="foot-note" id="footnote"></p>
+  </main>
+</div>
+<button class="fab" id="fab" title="Reload latest data">⟳</button>
+<div class="pop" id="pop"><div class="box"><button class="x" id="popx" aria-label="Close">✕</button><div id="popbody"></div></div></div>
+
+<script>
+"use strict";
+const PAGES=[
+ ["exec","Executive Command Center","grid"],["region","Region Performance","map"],["hq","HQ Performance","pin"],
+ ["product","Product Performance","box"],["doctor","Doctor Performance","steth"],["team","Team Performance","users"],
+ ["collection","Collection Dashboard","wallet"],["vacancy","Vacancy Dashboard","seat"],["prod","Productivity Dashboard","bolt"],
+ ["plan","Monthly Plan","target"],["tmplan","TM-wise Plan","list"],["check","Data Check","check"]];
+const ICONS={grid:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',
+map:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/>',pin:'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+box:'<path d="M21 8 12 3 3 8l9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8M12 13v8"/>',steth:'<path d="M6 3v6a5 5 0 0 0 10 0V3"/><path d="M11 14v2a4 4 0 0 0 8 0v-2"/><circle cx="19" cy="12" r="2"/>',
+users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14a5 5 0 0 1 5.5 5"/>',
+wallet:'<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 14.5h2"/>',seat:'<path d="M6 20v-4M18 20v-4M5 16h14l-1-5H6l-1 5zM8 11V5h8v6"/>',
+bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
+list:'<path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/>',check:'<path d="M20 6 9 17l-5-5"/>'};
+const C={blue:"#3b6ff5",orange:"#f39a2b",teal:"#5fcfc1",pink:"#f2a7b0",green:"#8bd17c",yellow:"#ffc95a",violet:"#9b8cf5",red:"#ef5d6a",sky:"#6cc4f5",grey:"#c9d2e3"};
+const PAL=[C.blue,C.teal,C.orange,C.pink,C.violet,C.green,C.yellow,C.sky,C.red,"#4d5d84","#b5e48c","#ff9fb2"];
+let D=null, REG="", charts={}, rendered={};
+
+// ---------- helpers ----------
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const n=v=>{const x=parseFloat(v);return isFinite(x)?x:0};
+const L=v=>"₹"+(n(v)/1e5).toFixed(2)+" L";
+const Lnum=v=>+(n(v)/1e5).toFixed(2);
+const rs=v=>"₹"+Math.round(n(v)).toLocaleString("en-IN");
+const pct=(a,b)=>b?(a/b*100):null;
+const P=(a,b)=>{const p=pct(a,b);return p==null?"–":p.toFixed(1)+"%"};
+const title=s=>String(s||"").toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());
+const nm=s=>String(s||"").replace(/\s*\(.*\)\s*$/,"").trim();
+const sum=(a,f)=>a.reduce((t,x)=>t+n(f(x)),0);
+const group=(a,f)=>a.reduce((m,x)=>{const k=f(x);(m[k]=m[k]||[]).push(x);return m},{});
+const monthLabel=s=>{if(!s)return"";const d=new Date(s+"T00:00:00");return d.toLocaleString("en-US",{month:"short"})+"-"+d.getFullYear()};
+const ach=p=>p==null?'<span class="badge b-m">–</span>':`<span class="badge ${p>=90?"b-g":p>=50?"b-y":"b-r"}">${p.toFixed(1)}%</span>`;
+
+function lookups(){
+  D.hqMap={}; D.hqs.forEach(h=>D.hqMap[h.HQ]=h);
+  D.stkMap={}; D.stockists.forEach(s=>D.stkMap[s.Stockist_Code]=s);
+  D.prodMap={}; D.products.forEach(p=>{if(p.Product_Code)D.prodMap[p.Product_Code]=p});
+  D.posMap={}; D.hierarchy.forEach(h=>D.posMap[h.PositionID]=h);
+  D.regionOrder=D.regions.map(r=>r.Region);
+  const months=[...new Set(D.sss.map(r=>r.Month))].sort(); D.salesMonths=months; D.latestMonth=months[months.length-1];
+  const pm=[...new Set(D.plan.map(r=>r.Month))].sort(); D.planMonth=pm[pm.length-1];
+  D.sss.forEach(r=>{const s=D.stkMap[r.Stockist_Code]||{};r.HQ=s.HQ||"UNMAPPED";r.Region=s.Region||"Unmapped";r.RSM=s.RSM;r.ABM=s.ABM;r.TM=s.TM;r.StkName=s.Stockist_Name||r.Stockist_Code});
+  const reg=h=>(D.hqMap[h]||{}).Region||"Unmapped";
+  ["collection","plan","planActual","target","tmPlan"].forEach(k=>D[k].forEach(r=>r.Region=reg(r.HQ)));
+  D.vacancy.forEach(v=>{const p=D.posMap[v.PositionID]||{};Object.assign(v,{Region:p.Region,HQ:p.HQ,Level:p.Level,PositionName:p.PositionName,Holder:p.Holder,RSM:p.RSM,ABM:p.ABM})});
+}
+const inReg=r=>!REG||r.Region===REG;
+const sssM=()=>D.sss.filter(r=>r.Month===D.latestMonth&&inReg(r));
+const hqRegionOk=h=>!REG||(D.hqMap[h]||{}).Region===REG;
+
+function activeTM(endISO,region){
+  const e=new Date(endISO+"T00:00:00"); const cut=new Date(e.getFullYear(),e.getMonth(),20);
+  const eom=new Date(e.getFullYear(),e.getMonth()+1,0);
+  return D.employees.filter(x=>["TM","STM"].includes(x.Level)&&x.DOJ&&new Date(x.DOJ+"T00:00:00")<cut&&
+    (x.Status==="ACTIVE"||(x.DOL&&new Date(x.DOL+"T00:00:00")>eom))&&(!region||((D.posMap[x.PositionID]||{}).Region||(D.hqMap[x.HQ]||{}).Region)===region)).length;
+}
+function vacSnap(){const ds=[...new Set(D.vacancy.map(v=>v.Snapshot_Date))].sort();return D.vacancy.filter(v=>v.Snapshot_Date===ds[ds.length-1]&&inReg(v))}
+function planOf(metric,period){return sum(D.plan.filter(r=>r.Month===D.planMonth&&r.Metric===metric&&r.Period===(period||"Month")&&inReg(r)),r=>r.Plan_Value)}
+function actOf(metric,period){return sum(D.planActual.filter(r=>r.Month===D.planMonth&&r.Metric===metric&&(!period||r.Period===period)&&inReg(r)),r=>r.Actual_Value)}
+
+// ---------- charts ----------
+Chart.defaults.font.family="Poppins, system-ui, sans-serif";Chart.defaults.color="#7b8aa5";Chart.defaults.font.size=11.5;
+Chart.defaults.plugins.tooltip.backgroundColor="#1f2a44";Chart.defaults.plugins.tooltip.padding=11;Chart.defaults.plugins.tooltip.cornerRadius=10;
+Chart.defaults.plugins.tooltip.titleFont={weight:"600"};Chart.defaults.plugins.legend.labels.usePointStyle=true;Chart.defaults.plugins.legend.labels.boxWidth=8;
+Chart.defaults.animation.duration=900;
+function mk(id,cfg){if(charts[id])charts[id].destroy();const el=document.getElementById(id);if(!el)return;charts[id]=new Chart(el,cfg)}
+function barCfg(labels,sets,opt={}){
+  return {type:"bar",data:{labels,datasets:sets.map((s,i)=>({borderRadius:8,maxBarThickness:opt.thick||34,backgroundColor:s.color||PAL[i],...s}))},
+   options:{responsive:true,maintainAspectRatio:false,indexAxis:opt.h?"y":"x",
+    plugins:{legend:{display:sets.length>1,position:"top",align:"end"},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${opt.fmt?opt.fmt(c.raw):"₹"+(+c.raw).toFixed(2)+" L"}`}}},
+    scales:{x:{grid:{display:!!opt.h,color:"#eef2f8"},border:{display:false},ticks:opt.h?{callback:v=>opt.fmt?v:"₹"+v+"L"}:{autoSkip:false,maxRotation:45}},
+            y:{grid:{display:!opt.h,color:"#eef2f8"},border:{display:false},beginAtZero:true,ticks:opt.h?{autoSkip:false}:{callback:v=>opt.fmt?v:"₹"+v+"L"}}}}};
+}
+function donutCfg(labels,vals,center){
+  return {type:"doughnut",data:{labels,datasets:[{data:vals,backgroundColor:PAL,borderWidth:3,borderColor:"#fff",hoverOffset:10}]},
+   options:{responsive:true,maintainAspectRatio:false,cutout:"68%",plugins:{legend:{position:"right"},tooltip:{callbacks:{label:c=>{const t=c.dataset.data.reduce((a,b)=>a+b,0);return ` ${c.label}: ₹${(+c.raw).toFixed(2)} L (${(c.raw/t*100).toFixed(1)}%)`}}}}},
+   plugins:[{id:"ctr",afterDraw(ch){if(!center)return;const{ctx}=ch;const m=ch.getDatasetMeta(0).data[0];if(!m)return;ctx.save();ctx.textAlign="center";ctx.fillStyle="#1f2a44";ctx.font="700 18px Poppins";ctx.fillText(center[0],m.x,m.y+2);ctx.fillStyle="#7b8aa5";ctx.font="500 11px Poppins";ctx.fillText(center[1],m.x,m.y+20);ctx.restore()}}]};
+}
+function areaCfg(labels,sets){
+  return {type:"line",data:{labels,datasets:sets.map((s,i)=>({tension:.4,fill:true,pointRadius:4,pointHoverRadius:7,borderWidth:2.5,borderColor:s.color||PAL[i],pointBackgroundColor:"#fff",
+    backgroundColor:ctx=>{const g=ctx.chart.ctx.createLinearGradient(0,0,0,ctx.chart.height);g.addColorStop(0,(s.color||PAL[i])+"55");g.addColorStop(1,(s.color||PAL[i])+"05");return g},...s}))},
+   options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:"top",align:"end"},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ₹${(+c.raw).toFixed(2)} L`}}},
+    scales:{x:{grid:{display:false},border:{display:false}},y:{beginAtZero:true,grid:{color:"#eef2f8"},border:{display:false},ticks:{callback:v=>"₹"+v+"L"}}}}};
+}
+
+// ---------- building blocks ----------
+function kpi(cls,lab,val,foot,pop){return `<div class="kpi ${cls}" ${pop?`data-pop="${pop}"`:""}><div class="lab">${lab}</div><div class="val">${val}</div>${foot?`<div class="foot">${foot}</div>`:""}</div>`}
+function card(span,id,ttl,hint,body){return `<div class="card ${span}" id="${id}"><h3>${ttl}</h3>${hint?`<p class="hint">${hint}</p>`:""}${body}</div>`}
+function table(cols,rows,opt={}){
+  const head=cols.map(c=>`<th class="${c.n?"n":""}">${c.t}</th>`).join("");
+  const body=rows.map(r=>`<tr class="${r._cls||""}">${cols.map(c=>`<td class="${c.n?"n":""}">${c.f?c.f(r):esc(r[c.k])}</td>`).join("")}</tr>`).join("");
+  return `<div class="tw" ${opt.h?`style="max-height:${opt.h}px"`:""}><table data-sort><thead><tr>${head}</tr></thead><tbody>${body||`<tr><td colspan="${cols.length}" style="text-align:center;color:#7b8aa5;padding:24px">No data for this selection</td></tr>`}</tbody></table></div>`;
+}
+function bar(v,max){return `<div class="bar"><i style="width:${max?Math.max(2,Math.min(100,v/max*100)):0}%"></i></div>`}
+
+function salesBy(key,rows){const g=group(rows,r=>r[key]);return Object.entries(g).map(([k,a])=>({k,pri:sum(a,r=>r.Primary_Value),sec:sum(a,r=>r.Secondary_Value),open:sum(a,r=>r.Opening_Value),close:sum(a,r=>r.Closing_Value),stk:new Set(a.filter(r=>n(r.Secondary_Value)>0).map(r=>r.Stockist_Code)).size,su:sum(a,r=>r.Secondary_Units),pu:sum(a,r=>r.Primary_Units)}))}
+
+// ---------- pages ----------
+const R={};
+R.exec=()=>{
+  const s=sssM(), pri=sum(s,r=>r.Primary_Value), sec=sum(s,r=>r.Secondary_Value);
+  const coll=sum(D.collection.filter(r=>r.Month===D.latestMonth&&inReg(r)),r=>r.Collection_Value);
+  const out=D.collection.filter(r=>inReg(r)&&r.Outstanding!=null); const tm=activeTM(D.latestMonth,REG); const vac=sum(vacSnap(),v=>v.Vacant);
+  const pp=planOf("Primary"),sp=planOf("Secondary"),cp=planOf("Collection");
+  const regs=salesBy("Region",s).sort((a,b)=>D.regionOrder.indexOf(a.k)-D.regionOrder.indexOf(b.k));
+  const hqs=salesBy("HQ",s).sort((a,b)=>b.sec-a.sec);
+  const prods=salesBy("Product_Code",s).filter(p=>p.sec>0).sort((a,b)=>b.sec-a.sec);
+  return `<div class="ptitle"><div><h2>Executive Command Center</h2><p>Monthly management overview · latest sales month ${monthLabel(D.latestMonth)} · plan month ${monthLabel(D.planMonth)}</p></div></div>
+  <div class="kpis">
+   ${kpi("k-blue","Primary sales",L(pri),monthLabel(D.latestMonth)+" · stockist purchase","pri")}
+   ${kpi("k-teal","Secondary sales",L(sec),monthLabel(D.latestMonth)+" · stockist sales","sec")}
+   ${kpi("k-yellow",monthLabel(D.planMonth)+" plan (P / S / C)",`<span style="font-size:19px">${Lnum(pp).toFixed(2)} / ${Lnum(sp).toFixed(2)} / ${Lnum(cp).toFixed(2)}</span>`,"₹ lakh","plan")}
+   ${kpi("k-green","Collection",L(coll),monthLabel(D.latestMonth),"coll")}
+   ${kpi("k-orange","Outstanding due",out.length?L(sum(out,r=>r.Outstanding)):"Pending","from collection file")}
+   ${kpi("k-violet","Active TMs",activeTM(D.planMonth,REG),"in "+monthLabel(D.planMonth),"tm")}
+   ${kpi("k-red","Total vacancies",vac,"of "+sum(vacSnap(),v=>v.Sanctioned)+" sanctioned","vac")}
+   ${kpi("k-pink","YPM (secondary)",tm?rs(sec/tm):"–","secondary ÷ active TMs")}
+  </div>
+  <div class="grid g12" style="margin-top:18px">
+   ${card("s4","c-reg","Region-wise sales","Primary vs secondary, "+monthLabel(D.latestMonth),'<div class="chart"><canvas id="ch-ex-reg"></canvas></div>')}
+   ${card("s4","c-prod","Product contribution","Share of secondary sales",'<div class="chart"><canvas id="ch-ex-prod"></canvas></div>')}
+   ${card("s4","c-coll","Collection vs plan","By region, "+monthLabel(D.planMonth)+" plan vs collected so far",'<div class="chart"><canvas id="ch-ex-coll"></canvas></div>')}
+   ${card("s7","c-hq","HQ-wise secondary sales","Highest first",'<div class="chart tall"><canvas id="ch-ex-hq"></canvas></div>')}
+   ${card("s5","c-ins","Key insights","Worked out from the data in this view",'<ul class="ins">'+insights(s,pri,sec,coll,regs,hqs,prods,tm,vac)+'</ul>')}
+   ${card("s12","c-team","Team performance (RSM)","Secondary and primary sales by regional manager",teamRSM(s))}
+  </div>`;
+};
+function insights(s,pri,sec,coll,regs,hqs,prods,tm,vac){
+  const li=(ic,bg,h,t)=>`<li><span class="ic" style="background:${bg}">${ic}</span><div><b>${h}</b>${t}</div></li>`; const out=[];
+  if(sec)out.push(li("📈","var(--blue-soft)","Sales headline",`Secondary ${L(sec)} and primary ${L(pri)} across ${new Set(s.filter(r=>n(r.Secondary_Value)>0).map(r=>r.Stockist_Code)).size} selling stockists. Primary is ${P(pri,sec)} of secondary${pri<sec?" – stockists are liquidating existing stock rather than re-ordering.":"."}`));
+  const sr=regs.filter(r=>r.sec>0).sort((a,b)=>b.sec-a.sec);
+  if(sr.length)out.push(li("🏆","var(--green-soft)","Region leader",`${esc(sr[0].k)} leads with ${L(sr[0].sec)} (${P(sr[0].sec,sec)} of secondary).`+(sr.length>1?` ${esc(sr[sr.length-1].k)} is lowest at ${L(sr[sr.length-1].sec)}.`:"")));
+  if(hqs[0]&&hqs[0].sec)out.push(li("📍","var(--teal-soft)","Top HQ",`${esc(title(hqs[0].k))} with ${L(hqs[0].sec)} (${P(hqs[0].sec,sec)}). ${hqs.filter(h=>h.sec>0).length} HQs recorded sales.`));
+  if(prods.length){const t3=prods.slice(0,3);out.push(li("💊","var(--violet-soft)","Top products",t3.map(p=>`${esc((D.prodMap[p.k]||{}).Product_Name||p.k)} (${P(p.sec,sec)})`).join(", ")+` – together ${P(sum(t3,p=>p.sec),sec)} of secondary.`))}
+  const close=sum(s,r=>r.Closing_Value); if(sec)out.push(li("📦","var(--yellow-soft)","Stock cover",`Closing stock ${L(close)} ≈ ${Math.round(close/sec*30)} days of sales${close/sec*30>90?" – very high; push liquidation before new primary.":close/sec*30>45?" – above comfort; watch ordering.":" – healthy."}`));
+  const pp=planOf("Primary"),sp=planOf("Secondary"),cp=planOf("Collection");
+  if(pp||sp)out.push(li("🎯","var(--orange-soft)",monthLabel(D.planMonth)+" plan",`Primary ${L(pp)}, secondary ${L(sp)}, collection ${L(cp)}. Achieved so far: primary ${P(actOf("Primary"),pp)}, secondary ${P(actOf("Secondary"),sp)}, collection ${P(actOf("Collection"),cp)}${D.meta.actualsThrough?" (till "+esc(D.meta.actualsThrough)+")":""}.`));
+  const vs=vacSnap();out.push(li("👥","var(--pink-soft)","Manpower",`${vac} of ${sum(vs,v=>v.Sanctioned)} positions vacant (${P(vac,sum(vs,v=>v.Sanctioned))}). Active TMs: ${activeTM(D.planMonth,REG)} in ${monthLabel(D.planMonth)}${tm?"; YPM (secondary, "+monthLabel(D.latestMonth)+") "+rs(sec/tm)+".":"."}`));
+  return out.join("");
+}
+function teamRSM(s){
+  const g=salesBy("RSM",s).sort((a,b)=>b.sec-a.sec); const mx=Math.max(...g.map(x=>x.sec),0);
+  const rows=g.map(x=>({...x,_name:nm(x.k)||"Unmapped",_title:(String(x.k).match(/\((.*)\)/)||[])[1]||""}));
+  rows.push({_cls:"tot",_name:"Total",_title:"",sec:sum(g,x=>x.sec),pri:sum(g,x=>x.pri),stk:sum(g,x=>x.stk)});
+  return table([{t:"RSM",f:r=>`<b>${esc(title(r._name))}</b>`},{t:"Role",f:r=>`<span style="color:#7b8aa5">${esc(title(r._title))}</span>`},{t:"Secondary",n:1,f:r=>L(r.sec)},{t:"",f:r=>r._cls?"":bar(r.sec,mx)},{t:"Primary",n:1,f:r=>L(r.pri)},{t:"Selling stockists",n:1,f:r=>r.stk}],rows,{h:300});
+}
+R.exec.after=()=>{
+  const s=sssM(); const regs=salesBy("Region",s).sort((a,b)=>D.regionOrder.indexOf(a.k)-D.regionOrder.indexOf(b.k));
+  mk("ch-ex-reg",barCfg(regs.map(r=>r.k),[{label:"Primary",data:regs.map(r=>Lnum(r.pri)),color:C.blue},{label:"Secondary",data:regs.map(r=>Lnum(r.sec)),color:C.orange}]));
+  const pr=salesBy("Product_Code",s).filter(p=>p.sec>0).sort((a,b)=>b.sec-a.sec); const top=pr.slice(0,7),rest=pr.slice(7);
+  const lab=top.map(p=>(D.prodMap[p.k]||{}).Brand||p.k).concat(rest.length?["Others"]:[]); const val=top.map(p=>Lnum(p.sec)).concat(rest.length?[Lnum(sum(rest,p=>p.sec))]:[]);
+  mk("ch-ex-prod",donutCfg(lab,val,[L(sum(pr,p=>p.sec)),"Secondary"]));
+  const rg=D.regionOrder.filter(r=>!REG||r===REG); const cp=r=>Lnum(sum(D.plan.filter(x=>x.Month===D.planMonth&&x.Metric==="Collection"&&x.Period==="Month"&&x.Region===r),x=>x.Plan_Value));
+  const ca=r=>Lnum(sum(D.planActual.filter(x=>x.Month===D.planMonth&&x.Metric==="Collection"&&x.Region===r),x=>x.Actual_Value));
+  mk("ch-ex-coll",barCfg(rg,[{label:"Plan",data:rg.map(cp),color:C.teal},{label:"Collected",data:rg.map(ca),color:C.orange}]));
+  const hq=salesBy("HQ",s).filter(h=>h.sec>0).sort((a,b)=>b.sec-a.sec);
+  mk("ch-ex-hq",barCfg(hq.map(h=>title(h.k)),[{label:"Secondary",data:hq.map(h=>Lnum(h.sec)),color:C.blue}],{h:1,thick:16}));
+};
+
+R.region=()=>{
+  const s=sssM(),sec=sum(s,r=>r.Secondary_Value); const g=salesBy("Region",s); const byR={};g.forEach(x=>byR[x.k]=x);
+  const rows=D.regionOrder.filter(r=>!REG||r===REG).map(r=>{const x=byR[r]||{pri:0,sec:0,close:0,stk:0};const vs=vacSnap().filter(v=>v.Region===r);
+    return {r,...x,share:pct(x.sec,sec),cover:x.sec?x.close/x.sec*30:null,tm:activeTM(D.latestMonth,r),vac:sum(vs,v=>v.Vacant),pp:sum(D.plan.filter(p=>p.Month===D.planMonth&&p.Region===r&&p.Metric==="Primary"&&p.Period==="Month"),p=>p.Plan_Value),sp:sum(D.plan.filter(p=>p.Month===D.planMonth&&p.Region===r&&p.Metric==="Secondary"&&p.Period==="Month"),p=>p.Plan_Value)}});
+  const tiles=rows.map((x,i)=>kpi(["k-blue","k-teal","k-violet","k-orange"][i%4],esc(x.r),L(x.sec),`Primary ${L(x.pri)} · ${x.share==null?"–":x.share.toFixed(0)+"%"} share`)).join("");
+  return `<div class="ptitle"><div><h2>Region Performance</h2><p>Sales, stock and team by region · ${monthLabel(D.latestMonth)}</p></div></div>
+  <div class="kpis">${tiles}</div>
+  <div class="grid g12" style="margin-top:18px">
+   ${card("s6","c-rg1","Primary vs secondary by region","",'<div class="chart"><canvas id="ch-rg-bar"></canvas></div>')}
+   ${card("s6","c-rg2","Secondary share by region","",'<div class="chart"><canvas id="ch-rg-donut"></canvas></div>')}
+   ${card("s12","c-rg3","Region summary","",table([{t:"Region",f:r=>`<b>${esc(r.r)}</b>`},{t:"Primary",n:1,f:r=>L(r.pri)},{t:"Secondary",n:1,f:r=>L(r.sec)},{t:"Share",n:1,f:r=>r.share==null?"–":r.share.toFixed(1)+"%"},{t:"Closing stock",n:1,f:r=>L(r.close)},{t:"Stock cover (days)",n:1,f:r=>r.cover==null?"–":Math.round(r.cover)},{t:"Selling stockists",n:1,f:r=>r.stk},{t:"Active TMs",n:1,f:r=>r.tm},{t:"Vacancies",n:1,f:r=>r.vac},{t:monthLabel(D.planMonth)+" primary plan",n:1,f:r=>L(r.pp)},{t:monthLabel(D.planMonth)+" secondary plan",n:1,f:r=>L(r.sp)}],rows))}
+  </div>`;
+};
+R.region.after=()=>{const s=sssM();const g=salesBy("Region",s).sort((a,b)=>D.regionOrder.indexOf(a.k)-D.regionOrder.indexOf(b.k));
+  mk("ch-rg-bar",barCfg(g.map(x=>x.k),[{label:"Primary",data:g.map(x=>Lnum(x.pri)),color:C.blue},{label:"Secondary",data:g.map(x=>Lnum(x.sec)),color:C.orange}]));
+  const gs=g.filter(x=>x.sec>0);mk("ch-rg-donut",donutCfg(gs.map(x=>x.k),gs.map(x=>Lnum(x.sec)),[L(sum(gs,x=>x.sec)),"Secondary"]));};
+
+R.hq=()=>{
+  const s=sssM(); const g=salesBy("HQ",s); const by={};g.forEach(x=>by[x.k]=x);
+  const hqs=[...new Set(g.map(x=>x.k).concat(D.target.map(t=>t.HQ)))].filter(hqRegionOk);
+  const rows=hqs.map(h=>{const x=by[h]||{pri:0,sec:0,close:0,stk:0};const pl=m=>sum(D.plan.filter(p=>p.Month===D.planMonth&&p.HQ===h&&p.Metric===m&&p.Period==="Month"),p=>p.Plan_Value);const ac=m=>sum(D.planActual.filter(p=>p.Month===D.planMonth&&p.HQ===h&&p.Metric===m),p=>p.Actual_Value);
+    return {h,reg:(D.hqMap[h]||{}).Region||"–",...x,cover:x.sec?x.close/x.sec*30:null,pp:pl("Primary"),sp:pl("Secondary"),cp:pl("Collection"),pa:ac("Primary"),sa:ac("Secondary"),ca:ac("Collection")}}).sort((a,b)=>b.sec-a.sec||b.sp-a.sp);
+  const mx=Math.max(...rows.map(r=>r.sec),0);
+  return `<div class="ptitle"><div><h2>HQ Performance</h2><p>Each headquarter's sales (${monthLabel(D.latestMonth)}) and ${monthLabel(D.planMonth)} plan progress</p></div><input class="search" placeholder="Search HQ…" data-filter="t-hq"></div>
+  <div class="grid g12">
+   ${card("s12","c-hq1","Primary and secondary by HQ","",'<div class="chart"><canvas id="ch-hq-bar"></canvas></div>')}
+   ${card("s12","c-hq2","HQ table","Click a column heading to sort",`<div id="t-hq">${table([{t:"HQ",f:r=>`<b>${esc(title(r.h))}</b>`},{t:"Region",k:"reg"},{t:"Secondary",n:1,f:r=>L(r.sec)},{t:"",f:r=>bar(r.sec,mx)},{t:"Primary",n:1,f:r=>L(r.pri)},{t:"Closing stock",n:1,f:r=>L(r.close)},{t:"Cover (days)",n:1,f:r=>r.cover==null?"–":Math.round(r.cover)},{t:"Stockists",n:1,f:r=>r.stk},
+     {t:"Pri plan",n:1,f:r=>L(r.pp)},{t:"Pri ach.",n:1,f:r=>L(r.pa)},{t:"Sec plan",n:1,f:r=>L(r.sp)},{t:"Sec ach.",n:1,f:r=>L(r.sa)},{t:"Sec ach %",n:1,f:r=>ach(pct(r.sa,r.sp))},{t:"Coll plan",n:1,f:r=>L(r.cp)},{t:"Coll ach.",n:1,f:r=>L(r.ca)}],rows)}</div>`)}
+  </div>`;
+};
+R.hq.after=()=>{const g=salesBy("HQ",sssM()).filter(x=>x.sec||x.pri).sort((a,b)=>b.sec-a.sec);
+  mk("ch-hq-bar",barCfg(g.map(x=>title(x.k)),[{label:"Secondary",data:g.map(x=>Lnum(x.sec)),color:C.blue},{label:"Primary",data:g.map(x=>Lnum(x.pri)),color:C.teal}],{thick:22}));};
+
+R.product=()=>{
+  const s=sssM(),sec=sum(s,r=>r.Secondary_Value),pri=sum(s,r=>r.Primary_Value); const g=salesBy("Product_Code",s);
+  const rows=g.map(x=>{const p=D.prodMap[x.k]||{};return {...x,name:p.Product_Name||x.k,brand:p.Brand,form:p.Form,pts:p.PTS,share:pct(x.sec,sec),pshare:pct(x.pri,pri),cover:x.sec?x.close/x.sec*30:null}}).sort((a,b)=>b.sec-a.sec);
+  const mx=Math.max(...rows.map(r=>r.sec),0);
+  return `<div class="ptitle"><div><h2>Product Performance</h2><p>${rows.filter(r=>r.sec>0).length} of ${rows.length} products sold · ${monthLabel(D.latestMonth)}</p></div><input class="search" placeholder="Search product…" data-filter="t-pr"></div>
+  <div class="grid g12">
+   ${card("s7","c-pr1","Top 10 products by secondary sales","",'<div class="chart tall"><canvas id="ch-pr-top"></canvas></div>')}
+   ${card("s5","c-pr2","Sales by product form","Secondary sales",'<div class="chart tall"><canvas id="ch-pr-form"></canvas></div>')}
+   ${card("s12","c-pr3","Product table","Values at master PTS",`<div id="t-pr">${table([{t:"Product",f:r=>`<b>${esc(r.name)}</b>`},{t:"Brand",k:"brand"},{t:"Form",f:r=>esc(title(r.form))},{t:"PTS",n:1,f:r=>r.pts?rs(r.pts):"–"},{t:"Sec units",n:1,f:r=>Math.round(r.su).toLocaleString("en-IN")},{t:"Secondary",n:1,f:r=>L(r.sec)},{t:"",f:r=>bar(r.sec,mx)},{t:"Share",n:1,f:r=>r.share==null?"–":r.share.toFixed(1)+"%"},{t:"Pri units",n:1,f:r=>Math.round(r.pu).toLocaleString("en-IN")},{t:"Primary",n:1,f:r=>L(r.pri)},{t:"Closing stock",n:1,f:r=>L(r.close)},{t:"Cover (days)",n:1,f:r=>r.cover==null?"–":Math.round(r.cover)}],rows)}</div>`)}
+  </div>`;
+};
+R.product.after=()=>{const s=sssM();const g=salesBy("Product_Code",s).filter(x=>x.sec>0).sort((a,b)=>b.sec-a.sec).slice(0,10);
+  mk("ch-pr-top",barCfg(g.map(x=>(D.prodMap[x.k]||{}).Product_Name||x.k),[{label:"Secondary",data:g.map(x=>Lnum(x.sec)),color:C.violet}],{h:1,thick:18}));
+  const f=group(s,r=>title((D.prodMap[r.Product_Code]||{}).Form||"Other"));const fl=Object.entries(f).map(([k,a])=>[k,sum(a,r=>r.Secondary_Value)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);
+  mk("ch-pr-form",donutCfg(fl.map(x=>x[0]),fl.map(x=>Lnum(x[1])),[L(sum(fl,x=>x[1])),"Secondary"]));};
+
+R.doctor=()=>{
+  if(D.doctor.length){const g=group(D.doctor.filter(d=>hqRegionOk(d.HQ)),d=>d.Employee);const rows=Object.entries(g).map(([k,a])=>({k,doc:new Set(a.map(x=>x.Doctor_Name)).size,visits:a.filter(x=>String(x.Visited).toUpperCase().startsWith("Y")).length,rx:sum(a,x=>x.Rx_Count)}));
+    return `<div class="ptitle"><div><h2>Doctor Performance</h2><p>Doctor coverage and prescriptions</p></div></div><div class="kpis">${kpi("k-blue","Doctors",sum(rows,r=>r.doc))}${kpi("k-teal","Visits",sum(rows,r=>r.visits))}${kpi("k-green","Rx count",sum(rows,r=>r.rx))}</div><div class="grid g12" style="margin-top:18px">${card("s12","c-dr","By employee","",table([{t:"Employee",f:r=>esc(title(r.k))},{t:"Doctors",n:1,k:"doc"},{t:"Visits",n:1,k:"visits"},{t:"Rx",n:1,k:"rx"}],rows))}</div>`;}
+  return `<div class="ptitle"><div><h2>Doctor Performance</h2><p>Doctor coverage, visits and prescriptions</p></div></div>
+  <div class="card"><div class="empty"><div class="big">🩺</div><h3 style="color:#1f2a44">Doctor data is coming soon</h3><p>This section will show doctors visited, visit counts and Rx by TM and HQ once doctor data is added.</p></div></div>`;
+};
+
+R.team=()=>{
+  const s=sssM(); const bt=salesBy("TM",s); const by={};bt.forEach(x=>by[nm(x.k).toUpperCase()]=x);
+  const pos=D.hierarchy.filter(h=>inReg(h)&&h.Status!=="UNMAPPED");
+  const emp={};D.employees.forEach(e=>{if(e.PositionID)emp[e.PositionID]=e});
+  const rows=pos.map(h=>{const e=emp[h.PositionID]||{};const x=by[String(h.Holder||"").toUpperCase()]||{};return {region:h.Region,rsm:title(nm(h.RSM)),abm:h.Level==="TM"||h.Level==="STM"?title(nm(h.ABM)):"",lvl:h.Level,pos:h.PositionName,hq:h.HQ,holder:h.Status==="FILLED"?h.Holder:"",status:h.Status,doj:h.Status==="FILLED"?(e.DOJ||h.DOJ):"",sec:x.sec||0,pri:x.pri||0,lo:h.Level_Order}})
+    .sort((a,b)=>D.regionOrder.indexOf(a.region)-D.regionOrder.indexOf(b.region)||a.lo-b.lo||String(a.hq).localeCompare(b.hq));
+  const filled=rows.filter(r=>r.status==="FILLED");
+  return `<div class="ptitle"><div><h2>Team Performance</h2><p>Field team by region, RSM and ABM · sales via each TM's mapped stockists (${monthLabel(D.latestMonth)})</p></div><input class="search" placeholder="Search name or HQ…" data-filter="t-tm"></div>
+  <div class="kpis">${kpi("k-blue","Positions",rows.length)}${kpi("k-green","Filled",filled.length)}${kpi("k-red","Vacant",rows.length-filled.length)}${kpi("k-violet","Active TMs",activeTM(D.planMonth,REG),"in "+monthLabel(D.planMonth))}</div>
+  <div class="grid g12" style="margin-top:18px">
+   ${card("s6","c-tm1","Secondary sales by TM","Top 12",'<div class="chart tall"><canvas id="ch-tm-top"></canvas></div>')}
+   ${card("s6","c-tm2","Filled vs vacant by level","",'<div class="chart tall"><canvas id="ch-tm-lvl"></canvas></div>')}
+   ${card("s12","c-tm3","Team list","",`<div id="t-tm">${table([{t:"Region",k:"region"},{t:"RSM",k:"rsm"},{t:"ABM",k:"abm"},{t:"Level",f:r=>`<span class="badge b-b">${esc(r.lvl)}</span>`},{t:"Position",k:"pos"},{t:"HQ",f:r=>esc(title(r.hq))},{t:"Holder",f:r=>r.holder?`<b>${esc(title(r.holder))}</b>`:'<span class="badge b-r">Vacant</span>'},{t:"Joined",f:r=>r.doj?new Date(r.doj+"T00:00:00").toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"}):""},{t:"Secondary",n:1,f:r=>r.sec?L(r.sec):""},{t:"Primary",n:1,f:r=>r.pri?L(r.pri):""}],rows)}</div>`)}
+  </div>`;
+};
+R.team.after=()=>{const s=sssM();const g=salesBy("TM",s).filter(x=>x.sec>0&&x.k&&x.k!=="undefined").sort((a,b)=>b.sec-a.sec).slice(0,12);
+  mk("ch-tm-top",barCfg(g.map(x=>title(nm(x.k))||title(String(x.k).replace(/[()]/g,""))),[{label:"Secondary",data:g.map(x=>Lnum(x.sec)),color:C.teal}],{h:1,thick:16}));
+  const vs=vacSnap();const lv=["RSM","ABM","TM","STM"].filter(l=>vs.some(v=>v.Level===l));
+  mk("ch-tm-lvl",barCfg(lv,[{label:"Filled",data:lv.map(l=>sum(vs.filter(v=>v.Level===l),v=>v.Filled)),color:C.green},{label:"Vacant",data:lv.map(l=>sum(vs.filter(v=>v.Level===l),v=>v.Vacant)),color:C.pink}],{fmt:v=>v}));};
+
+R.collection=()=>{
+  const cm=D.collection.filter(r=>r.Month===D.latestMonth&&inReg(r)); const coll=sum(cm,r=>r.Collection_Value); const pri=sum(sssM(),r=>r.Primary_Value);
+  const cp=planOf("Collection"),ca=actOf("Collection");
+  const hqs=[...new Set(D.plan.filter(p=>p.Month===D.planMonth&&p.Metric==="Collection"&&inReg(p)).map(p=>p.HQ).concat(cm.map(c=>c.HQ)))];
+  const rows=hqs.map(h=>{const p=w=>sum(D.plan.filter(x=>x.Month===D.planMonth&&x.HQ===h&&x.Metric==="Collection"&&x.Period===w),x=>x.Plan_Value);const a=w=>sum(D.planActual.filter(x=>x.Month===D.planMonth&&x.HQ===h&&x.Metric==="Collection"&&(!w||x.Period===w)),x=>x.Actual_Value);
+    return {h,reg:(D.hqMap[h]||{}).Region,nov:sum(cm.filter(c=>c.HQ===h),c=>c.Collection_Value),plan:p("Month"),w1:p("Week 1"),w2:p("Week 2"),w3:p("Week 3"),w4:p("Week 4"),ach:a()}}).sort((a,b)=>b.plan-a.plan);
+  rows.push({_cls:"tot",h:"TOTAL",reg:"",nov:sum(rows,r=>r.nov),plan:sum(rows,r=>r.plan),w1:sum(rows,r=>r.w1),w2:sum(rows,r=>r.w2),w3:sum(rows,r=>r.w3),w4:sum(rows,r=>r.w4),ach:sum(rows,r=>r.ach)});
+  return `<div class="ptitle"><div><h2>Collection Dashboard</h2><p>${monthLabel(D.latestMonth)} collection and ${monthLabel(D.planMonth)} collection plan progress</p></div></div>
+  <div class="kpis">${kpi("k-green",monthLabel(D.latestMonth)+" collection",L(coll),"collection ÷ primary: "+P(coll,pri))}${kpi("k-teal",monthLabel(D.planMonth)+" collection plan",L(cp))}${kpi("k-orange",monthLabel(D.planMonth)+" collected",L(ca),D.meta.actualsThrough?"till "+esc(D.meta.actualsThrough):"")}${kpi("k-pink","Achieved",P(ca,cp),"of plan")}${kpi("k-yellow","Balance to collect",L(Math.max(cp-ca,0)))}</div>
+  <div class="grid g12" style="margin-top:18px">
+   ${card("s6","c-co1",monthLabel(D.latestMonth)+" collection by HQ","",'<div class="chart"><canvas id="ch-co-nov"></canvas></div>')}
+   ${card("s6","c-co2",monthLabel(D.planMonth)+" weekly plan vs collected","",'<div class="chart"><canvas id="ch-co-wk"></canvas></div>')}
+   ${card("s12","c-co3","Collection by HQ",monthLabel(D.planMonth)+" plan by week and collected so far",table([{t:"HQ",f:r=>`<b>${esc(title(r.h))}</b>`},{t:"Region",f:r=>esc(r.reg||"")},{t:monthLabel(D.latestMonth)+" collected",n:1,f:r=>L(r.nov)},{t:"Week 1",n:1,f:r=>L(r.w1)},{t:"Week 2",n:1,f:r=>L(r.w2)},{t:"Week 3",n:1,f:r=>L(r.w3)},{t:"Week 4",n:1,f:r=>L(r.w4)},{t:"Month plan",n:1,f:r=>L(r.plan)},{t:"Collected",n:1,f:r=>L(r.ach)},{t:"Achieved",n:1,f:r=>ach(pct(r.ach,r.plan))}],rows))}
+  </div>`;
+};
+R.collection.after=()=>{const cm=D.collection.filter(r=>r.Month===D.latestMonth&&inReg(r)).sort((a,b)=>b.Collection_Value-a.Collection_Value);
+  mk("ch-co-nov",barCfg(cm.map(c=>title(c.HQ)),[{label:"Collected",data:cm.map(c=>Lnum(c.Collection_Value)),color:C.green}]));
+  const w=["Week 1","Week 2","Week 3","Week 4"];mk("ch-co-wk",barCfg(w,[{label:"Plan",data:w.map(x=>Lnum(planOf("Collection",x))),color:C.teal},{label:"Collected",data:w.map(x=>Lnum(actOf("Collection",x))),color:C.orange}]));};
+
+R.vacancy=()=>{
+  const vs=vacSnap(); const sanc=sum(vs,v=>v.Sanctioned),fill=sum(vs,v=>v.Filled),vac=sum(vs,v=>v.Vacant);
+  const tmv=vs.filter(v=>["TM","STM"].includes(v.Level));
+  const list=vs.filter(v=>n(v.Vacant)>0).map(v=>({...v})).sort((a,b)=>D.regionOrder.indexOf(a.Region)-D.regionOrder.indexOf(b.Region)||String(a.HQ).localeCompare(b.HQ));
+  const date=vs[0]?new Date(vs[0].Snapshot_Date+"T00:00:00").toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"}):"";
+  return `<div class="ptitle"><div><h2>Vacancy Dashboard</h2><p>Sanctioned, filled and vacant positions · snapshot ${date}</p></div><input class="search" placeholder="Search HQ or position…" data-filter="t-vac"></div>
+  <div class="kpis">${kpi("k-blue","Sanctioned positions",sanc)}${kpi("k-green","Filled",fill)}${kpi("k-red","Vacant",vac,P(vac,sanc)+" of sanctioned")}${kpi("k-orange","TM / STM vacancies",sum(tmv,v=>v.Vacant),"of "+sum(tmv,v=>v.Sanctioned)+" field posts")}</div>
+  <div class="grid g12" style="margin-top:18px">
+   ${card("s7","c-va1","Filled vs vacant by region","",'<div class="chart"><canvas id="ch-va-reg"></canvas></div>')}
+   ${card("s5","c-va2","Position fill rate","",'<div class="chart"><canvas id="ch-va-donut"></canvas></div>')}
+   ${card("s12","c-va3","Vacant positions","",`<div id="t-vac">${table([{t:"Region",k:"Region"},{t:"HQ",f:r=>esc(title(r.HQ))},{t:"Position",k:"PositionName"},{t:"Level",f:r=>`<span class="badge b-b">${esc(r.Level)}</span>`},{t:"Reports to (ABM)",f:r=>esc(title(nm(r.ABM)))},{t:"RSM",f:r=>esc(title(nm(r.RSM)))}],list)}</div>`)}
+  </div>`;
+};
+R.vacancy.after=()=>{const vs=vacSnap();const rg=D.regionOrder.filter(r=>!REG||r===REG);
+  mk("ch-va-reg",barCfg(rg,[{label:"Filled",data:rg.map(r=>sum(vs.filter(v=>v.Region===r),v=>v.Filled)),color:C.green},{label:"Vacant",data:rg.map(r=>sum(vs.filter(v=>v.Region===r),v=>v.Vacant)),color:C.pink}],{fmt:v=>v}));
+  const f=sum(vs,v=>v.Filled),v=sum(vs,v=>v.Vacant);const cfg=donutCfg(["Filled","Vacant"],[f,v],[P(f,f+v),"filled"]);cfg.data.datasets[0].backgroundColor=[C.green,C.pink];cfg.options.plugins.tooltip.callbacks.label=c=>` ${c.label}: ${c.raw}`;mk("ch-va-donut",cfg);};
+
+R.prod=()=>{
+  const s=sssM(),sec=sum(s,r=>r.Secondary_Value),pri=sum(s,r=>r.Primary_Value),tm=activeTM(D.latestMonth,REG);
+  const rows=D.regionOrder.filter(r=>!REG||r===REG).map(r=>{const a=s.filter(x=>x.Region===r);const t=activeTM(D.latestMonth,r);const sc=sum(a,x=>x.Secondary_Value),pc=sum(a,x=>x.Primary_Value),cl=sum(a,x=>x.Closing_Value);return {r,t,sc,pc,ys:t?sc/t:null,yp:t?pc/t:null,cover:sc?cl/sc*30:null}});
+  const close=sum(s,r=>r.Closing_Value);
+  return `<div class="ptitle"><div><h2>Productivity Dashboard</h2><p>Yield per man (YPM) and stock health · ${monthLabel(D.latestMonth)}</p></div></div>
+  <div class="kpis">${kpi("k-violet","Active TMs ("+monthLabel(D.latestMonth)+")",tm,"used for YPM · "+activeTM(D.planMonth,REG)+" in "+monthLabel(D.planMonth))}${kpi("k-teal","YPM (secondary)",tm?rs(sec/tm):"–","per active TM")}${kpi("k-blue","YPM (primary)",tm?rs(pri/tm):"–","per active TM")}${kpi("k-yellow","Stock cover",sec?Math.round(close/sec*30)+" days":"–","closing stock ÷ secondary × 30")}${kpi("k-green","Selling stockists",new Set(s.filter(r=>n(r.Secondary_Value)>0).map(r=>r.Stockist_Code)).size,"of "+new Set(s.map(r=>r.Stockist_Code)).size+" reporting")}</div>
+  <div class="grid g12" style="margin-top:18px">
+   ${card("s6","c-pd1","YPM by region","Secondary and primary per active TM",'<div class="chart"><canvas id="ch-pd-ypm"></canvas></div>')}
+   ${card("s6","c-pd2","Stock cover by region","Days of sales held as closing stock",'<div class="chart"><canvas id="ch-pd-cover"></canvas></div>')}
+   ${card("s12","c-pd3","Productivity by region","",table([{t:"Region",f:r=>`<b>${esc(r.r)}</b>`},{t:"Active TMs",n:1,k:"t"},{t:"Secondary",n:1,f:r=>L(r.sc)},{t:"Primary",n:1,f:r=>L(r.pc)},{t:"YPM (secondary)",n:1,f:r=>r.ys==null?"–":rs(r.ys)},{t:"YPM (primary)",n:1,f:r=>r.yp==null?"–":rs(r.yp)},{t:"Stock cover (days)",n:1,f:r=>r.cover==null?"–":Math.round(r.cover)}],rows))}
+  </div>`;
+};
+R.prod.after=()=>{const s=sssM();const rg=D.regionOrder.filter(r=>!REG||r===REG);const t=r=>activeTM(D.latestMonth,r);
+  mk("ch-pd-ypm",barCfg(rg,[{label:"YPM secondary",data:rg.map(r=>t(r)?Math.round(sum(s.filter(x=>x.Region===r),x=>x.Secondary_Value)/t(r)):0),color:C.teal},{label:"YPM primary",data:rg.map(r=>t(r)?Math.round(sum(s.filter(x=>x.Region===r),x=>x.Primary_Value)/t(r)):0),color:C.blue}],{fmt:v=>"₹"+(+v).toLocaleString("en-IN")}));
+  mk("ch-pd-cover",barCfg(rg,[{label:"Stock cover",data:rg.map(r=>{const a=s.filter(x=>x.Region===r);const sc=sum(a,x=>x.Secondary_Value);return sc?Math.round(sum(a,x=>x.Closing_Value)/sc*30):0}),color:C.yellow}],{fmt:v=>v+" days"}));};
+
+R.plan=()=>{
+  const W=["Week 1","Week 2","Week 3","Week 4"],M=["Primary","Secondary","Collection"];
+  const k=M.map(m=>({m,p:planOf(m),a:actOf(m)}));
+  const cls={Primary:["k-blue","k-teal"],Secondary:["k-violet","k-green"],Collection:["k-orange","k-pink"]};
+  const tiles=k.map(x=>kpi(cls[x.m][0],x.m+" plan",L(x.p),monthLabel(D.planMonth))+kpi(cls[x.m][1],x.m+" achieved",L(x.a),P(x.a,x.p)+" of plan")).join("");
+  // Region > RSM > HQ
+  const hqs=[...new Set(D.plan.filter(p=>p.Month===D.planMonth&&inReg(p)).map(p=>p.HQ))];
+  const pr=(h,m)=>sum(D.plan.filter(p=>p.Month===D.planMonth&&p.HQ===h&&p.Metric===m&&p.Period==="Month"),p=>p.Plan_Value);
+  const ar=(h,m)=>sum(D.planActual.filter(p=>p.Month===D.planMonth&&p.HQ===h&&p.Metric===m),p=>p.Actual_Value);
+  const rows=[];D.regionOrder.forEach(r=>{const hs=hqs.filter(h=>(D.hqMap[h]||{}).Region===r);if(!hs.length)return;const t=m=>[sum(hs,h=>pr(h,m)),sum(hs,h=>ar(h,m))];
+    const [pp,pa]=t("Primary"),[sp,sa]=t("Secondary"),[cp,ca]=t("Collection");rows.push({_cls:"grp",name:r+" · "+title(nm((D.hqMap[hs[0]]||{}).RSM)),pp,pa,sp,sa,cp,ca});
+    hs.sort((a,b)=>pr(b,"Secondary")-pr(a,"Secondary")).forEach(h=>rows.push({name:"&nbsp;&nbsp;&nbsp;"+esc(title(h)),raw:1,pp:pr(h,"Primary"),pa:ar(h,"Primary"),sp:pr(h,"Secondary"),sa:ar(h,"Secondary"),cp:pr(h,"Collection"),ca:ar(h,"Collection")}))});
+  rows.push({_cls:"tot",name:"Total",pp:k[0].p,pa:k[0].a,sp:k[1].p,sa:k[1].a,cp:k[2].p,ca:k[2].a});
+  const wk=W.map(w=>({w,pp:planOf("Primary",w),pa:actOf("Primary",w),sp:planOf("Secondary",w),sa:actOf("Secondary",w),cp:planOf("Collection",w),ca:actOf("Collection",w)}));
+  wk.push({_cls:"tot",w:"Total",pp:k[0].p,pa:k[0].a,sp:k[1].p,sa:k[1].a,cp:k[2].p,ca:k[2].a});
+  const pc=[{t:"Pri plan",n:1,f:r=>L(r.pp)},{t:"Pri ach.",n:1,f:r=>L(r.pa)},{t:"Pri %",n:1,f:r=>ach(pct(r.pa,r.pp))},{t:"Sec plan",n:1,f:r=>L(r.sp)},{t:"Sec ach.",n:1,f:r=>L(r.sa)},{t:"Sec %",n:1,f:r=>ach(pct(r.sa,r.sp))},{t:"Coll plan",n:1,f:r=>L(r.cp)},{t:"Coll ach.",n:1,f:r=>L(r.ca)},{t:"Coll %",n:1,f:r=>ach(pct(r.ca,r.cp))}];
+  return `<div class="ptitle"><div><h2>${monthLabel(D.planMonth)} Plan vs Achieved</h2><p>Weekly plan vs achieved · primary, secondary and collection${D.meta.actualsThrough?" · achievement till "+esc(D.meta.actualsThrough):""}</p></div></div>
+  <div class="kpis">${tiles}</div>
+  <div class="grid g12" style="margin-top:18px">
+   ${card("s4","c-pl1","Primary: week-wise","Plan vs achieved (L)",'<div class="chart short"><canvas id="ch-pl-p"></canvas></div>')}
+   ${card("s4","c-pl2","Secondary: week-wise","Plan vs achieved (L)",'<div class="chart short"><canvas id="ch-pl-s"></canvas></div>')}
+   ${card("s4","c-pl3","Collection: week-wise","Plan vs achieved (L)",'<div class="chart short"><canvas id="ch-pl-c"></canvas></div>')}
+   ${card("s8","c-pl4","Region › RSM › HQ: plan vs achieved","",table([{t:"Region / HQ",f:r=>r.raw?r.name:`<b>${esc(r.name)}</b>`}].concat(pc),rows))}
+   ${card("s4","c-pl5","Week-wise summary","",table([{t:"Week",f:r=>`<b>${esc(r.w)}</b>`},{t:"Pri plan",n:1,f:r=>L(r.pp)},{t:"Pri ach.",n:1,f:r=>L(r.pa)},{t:"Sec plan",n:1,f:r=>L(r.sp)},{t:"Sec ach.",n:1,f:r=>L(r.sa)},{t:"Coll plan",n:1,f:r=>L(r.cp)},{t:"Coll ach.",n:1,f:r=>L(r.ca)}],wk))}
+  </div>`;
+};
+R.plan.after=()=>{const W=["Week 1","Week 2","Week 3","Week 4"];
+  [["ch-pl-p","Primary",C.blue],["ch-pl-s","Secondary",C.violet],["ch-pl-c","Collection",C.teal]].forEach(([id,m,col])=>mk(id,barCfg(W.map(w=>w.replace("Week ","Wk ")),[{label:"Plan",data:W.map(w=>Lnum(planOf(m,w))),color:col},{label:"Achieved",data:W.map(w=>Lnum(actOf(m,w))),color:C.orange}],{thick:22})));};
+
+R.tmplan=()=>{
+  const t=D.tmPlan.filter(r=>inReg(r)); const g=group(t,r=>r.TM+"|"+r.HQ+"|"+r.ABM);
+  const v=(a,m,p)=>sum(a.filter(x=>x.Metric===m&&x.Period===p),x=>x.Value);
+  const rows=Object.entries(g).map(([k,a])=>{const [tm,hq,abm]=k.split("|");return {tm,hq,abm,reg:(D.hqMap[hq]||{}).Region,tgt:v(a,"Target","Month"),pp:v(a,"Primary","Month"),p1:v(a,"Primary","Week 1"),p2:v(a,"Primary","Week 2"),p3:v(a,"Primary","Week 3"),p4:v(a,"Primary","Week 4"),sp:v(a,"Secondary","Month"),s1:v(a,"Secondary","Week 1"),s2:v(a,"Secondary","Week 2"),s3:v(a,"Secondary","Week 3"),s4:v(a,"Secondary","Week 4"),cp:v(a,"Collection","Month")}})
+    .sort((a,b)=>D.regionOrder.indexOf(a.reg)-D.regionOrder.indexOf(b.reg)||String(a.abm).localeCompare(b.abm)||b.pp-a.pp);
+  const T=f=>sum(rows,f); rows.push({_cls:"tot",tm:"Total",hq:"",abm:"",reg:"",tgt:T(r=>r.tgt),pp:T(r=>r.pp),p1:T(r=>r.p1),p2:T(r=>r.p2),p3:T(r=>r.p3),p4:T(r=>r.p4),sp:T(r=>r.sp),s1:T(r=>r.s1),s2:T(r=>r.s2),s3:T(r=>r.s3),s4:T(r=>r.s4),cp:T(r=>r.cp)});
+  const l=x=>x?(x/1e5).toFixed(2):"–";
+  return `<div class="ptitle"><div><h2>TM-wise Plan · ${monthLabel(D.planMonth)}</h2><p>${rows.length-1} TMs with a plan · values in ₹ lakh</p></div><input class="search" placeholder="Search TM, HQ or ABM…" data-filter="t-tmp"></div>
+  <div class="kpis">${kpi("k-blue","TMs with plan",rows.length-1)}${kpi("k-yellow","Target",L(rows[rows.length-1].tgt))}${kpi("k-teal","Primary plan",L(rows[rows.length-1].pp))}${kpi("k-violet","Secondary plan",L(rows[rows.length-1].sp))}${kpi("k-orange","Collection plan",L(rows[rows.length-1].cp))}</div>
+  <div class="grid g12" style="margin-top:18px">
+   ${card("s12","c-tp1","Primary and secondary plan by TM","",'<div class="chart tall"><canvas id="ch-tp"></canvas></div>')}
+   ${card("s12","c-tp2","TM plan table","",`<div id="t-tmp">${table([{t:"TM",f:r=>`<b>${esc(title(r.tm))}</b>`},{t:"HQ",f:r=>esc(title(r.hq))},{t:"ABM",f:r=>esc(title(r.abm))},{t:"Target",n:1,f:r=>l(r.tgt)},{t:"Pri plan",n:1,f:r=>l(r.pp)},{t:"P Wk1",n:1,f:r=>l(r.p1)},{t:"P Wk2",n:1,f:r=>l(r.p2)},{t:"P Wk3",n:1,f:r=>l(r.p3)},{t:"P Wk4",n:1,f:r=>l(r.p4)},{t:"Sec plan",n:1,f:r=>l(r.sp)},{t:"S Wk1",n:1,f:r=>l(r.s1)},{t:"S Wk2",n:1,f:r=>l(r.s2)},{t:"S Wk3",n:1,f:r=>l(r.s3)},{t:"S Wk4",n:1,f:r=>l(r.s4)},{t:"Coll plan",n:1,f:r=>l(r.cp)}],rows,{h:560})}</div>`)}
+  </div>`;
+};
+R.tmplan.after=()=>{const t=D.tmPlan.filter(r=>inReg(r)&&r.Period==="Month");const g=group(t,r=>r.TM);const ks=Object.keys(g).sort((a,b)=>sum(g[b].filter(x=>x.Metric==="Primary"),x=>x.Value)-sum(g[a].filter(x=>x.Metric==="Primary"),x=>x.Value));
+  mk("ch-tp",barCfg(ks.map(title),[{label:"Primary plan",data:ks.map(k=>Lnum(sum(g[k].filter(x=>x.Metric==="Primary"),x=>x.Value))),color:C.blue},{label:"Secondary plan",data:ks.map(k=>Lnum(sum(g[k].filter(x=>x.Metric==="Secondary"),x=>x.Value))),color:C.teal}],{thick:18}));};
+
+R.check=()=>{
+  const tt=D.validation.totals,is=D.validation.issues;const ok=tt.filter(t=>String(t.Status).toUpperCase()==="MATCH").length;const open=is.filter(i=>String(i.Status).toUpperCase()==="OPEN").length;
+  const st=s=>{s=String(s||"").toUpperCase();return `<span class="badge ${s==="MATCH"||s==="CLOSED"||s==="RESOLVED"?"b-g":s==="OPEN"||s==="MISMATCH"?"b-r":"b-m"}">${esc(s||"–")}</span>`};
+  return `<div class="ptitle"><div><h2>Data Check</h2><p>Source totals vs loaded totals, and known data issues</p></div></div>
+  <div class="kpis">${kpi("k-green","Checks matching",ok+" / "+tt.length)}${kpi("k-red","Open issues",open)}${kpi("k-blue","Issues listed",is.length)}${kpi("k-violet","Last updated",esc(D.meta.updated.split(",")[0]))}</div>
+  <div class="grid g12" style="margin-top:18px">
+   ${card("s12","c-ck1","Totals check","",table([{t:"Check",k:"Check"},{t:"Source total",n:1,f:r=>r.Source_Total==null?"–":n(r.Source_Total).toLocaleString("en-IN",{maximumFractionDigits:2})},{t:"Loaded total",n:1,f:r=>r.Loaded_Total==null?"–":n(r.Loaded_Total).toLocaleString("en-IN",{maximumFractionDigits:2})},{t:"Difference",n:1,f:r=>r.Difference==null?"–":n(r.Difference).toLocaleString("en-IN",{maximumFractionDigits:2})},{t:"Status",f:r=>st(r.Status)}],tt,{h:380}))}
+   ${card("s12","c-ck2","Known data issues","",table([{t:"Area",k:"Area"},{t:"Item",k:"Item"},{t:"Detail",f:r=>`<span style="white-space:normal">${esc(r.Detail)}</span>`},{t:"Status",f:r=>st(r.Status)}],is,{h:420}))}
+  </div>`;
+};
+
+// ---------- popups ----------
+const POPS={
+ pri:()=>popSales("Primary_Value","Primary sales by region"),sec:()=>popSales("Secondary_Value","Secondary sales by region"),
+ coll:()=>{const cm=D.collection.filter(r=>r.Month===D.latestMonth&&inReg(r)).sort((a,b)=>b.Collection_Value-a.Collection_Value);return `<h3>${monthLabel(D.latestMonth)} collection by HQ</h3><p class="hint">Total ${L(sum(cm,r=>r.Collection_Value))}</p>`+table([{t:"HQ",f:r=>esc(title(r.HQ))},{t:"Region",k:"Region"},{t:"Collected",n:1,f:r=>L(r.Collection_Value)}],cm)},
+ plan:()=>{const M=["Primary","Secondary","Collection"];return `<h3>${monthLabel(D.planMonth)} plan and achievement</h3><p class="hint">${D.meta.actualsThrough?"Achievement till "+esc(D.meta.actualsThrough):""}</p>`+table([{t:"Metric",f:r=>`<b>${r.m}</b>`},{t:"Plan",n:1,f:r=>L(r.p)},{t:"Achieved",n:1,f:r=>L(r.a)},{t:"Achieved %",n:1,f:r=>ach(pct(r.a,r.p))}],M.map(m=>({m,p:planOf(m),a:actOf(m)})))},
+ tm:()=>{const rg=D.regionOrder.filter(r=>!REG||r===REG);return `<h3>Active TMs by region</h3><p class="hint">TMs and STMs who joined before the 20th of ${monthLabel(D.planMonth)} and are active through the month</p>`+table([{t:"Region",k:"r"},{t:"Active TMs",n:1,k:"t"}],rg.map(r=>({r,t:activeTM(D.planMonth,r)})))},
+ vac:()=>{const vs=vacSnap();const rg=D.regionOrder.filter(r=>!REG||r===REG);return `<h3>Vacancies by region</h3>`+table([{t:"Region",k:"r"},{t:"Sanctioned",n:1,k:"s"},{t:"Filled",n:1,k:"f"},{t:"Vacant",n:1,k:"v"},{t:"Vacant %",n:1,f:x=>P(x.v,x.s)}],rg.map(r=>{const a=vs.filter(v=>v.Region===r);return {r,s:sum(a,v=>v.Sanctioned),f:sum(a,v=>v.Filled),v:sum(a,v=>v.Vacant)}}))}
+};
+function popSales(f,ttl){const s=sssM();const g=group(s,r=>r.Region);const tot=sum(s,r=>r[f]);const rows=D.regionOrder.filter(r=>g[r]).map(r=>({r,v:sum(g[r],x=>x[f])}));
+  return `<h3>${ttl}</h3><p class="hint">${monthLabel(D.latestMonth)} · total ${L(tot)}</p>`+table([{t:"Region",f:x=>`<b>${esc(x.r)}</b>`},{t:"Value",n:1,f:x=>L(x.v)},{t:"Share",n:1,f:x=>P(x.v,tot)},{t:"",f:x=>bar(x.v,Math.max(...rows.map(y=>y.v)))}],rows)}
+function openPop(k){if(!POPS[k])return;$("#popbody").innerHTML=POPS[k]();$("#pop").classList.add("on");wireTables($("#popbody"))}
+$("#popx").onclick=()=>$("#pop").classList.remove("on");$("#pop").onclick=e=>{if(e.target.id==="pop")$("#pop").classList.remove("on")};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#pop").classList.remove("on")});
+
+// ---------- table sort + search ----------
+function wireTables(root){
+  root.querySelectorAll("table[data-sort] th").forEach((th,i)=>th.onclick=()=>{const tb=th.closest("table").tBodies[0];const rows=[...tb.rows].filter(r=>!r.classList.contains("tot"));const tot=[...tb.rows].filter(r=>r.classList.contains("tot"));
+    if(rows.some(r=>r.classList.contains("grp")))return;const dir=th.dataset.dir==="a"?"d":"a";th.parentNode.querySelectorAll("th").forEach(x=>delete x.dataset.dir);th.dataset.dir=dir;
+    const val=r=>{const t=r.cells[i].innerText.replace(/[₹,%\sL]/g,"");const x=parseFloat(t);return isNaN(x)?r.cells[i].innerText.toLowerCase():x};
+    rows.sort((a,b)=>{const x=val(a),y=val(b);return (x>y?1:x<y?-1:0)*(dir==="a"?1:-1)});rows.concat(tot).forEach(r=>tb.appendChild(r))});
+  root.querySelectorAll("[data-filter]").forEach(inp=>inp.oninput=()=>{const q=inp.value.toLowerCase();document.querySelectorAll("#"+inp.dataset.filter+" tbody tr").forEach(tr=>{if(tr.classList.contains("tot"))return;tr.style.display=tr.innerText.toLowerCase().includes(q)?"":"none"})});
+  root.querySelectorAll("[data-pop]").forEach(el=>el.onclick=()=>openPop(el.dataset.pop));
+}
+
+// ---------- shell ----------
+function buildNav(){
+  $("#nav").innerHTML=`<div class="navlabel">Dashboards</div>`+PAGES.map(([id,t,ic],i)=>`<a href="#${id}" data-id="${id}"><svg viewBox="0 0 24 24">${ICONS[ic]}</svg><span>${t}</span></a>`).join("");
+  $("#pages").innerHTML=PAGES.map(([id])=>`<section class="page" id="pg-${id}"></section>`).join("");
+}
+function show(id){
+  if(!R[id])id="exec";
+  document.querySelectorAll(".nav a").forEach(a=>a.classList.toggle("on",a.dataset.id===id));
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("on"));
+  const pg=$("#pg-"+id);pg.innerHTML=R[id]();pg.classList.add("on");wireTables(pg);
+  $("#ptitle").textContent=PAGES.find(p=>p[0]===id)[1];
+  requestAnimationFrame(()=>{if(R[id].after)R[id].after()});
+  $("#side").classList.remove("open");$("#scrim").classList.remove("on");window.scrollTo({top:0,behavior:"smooth"});
+}
+const cur=()=>(location.hash||"#exec").slice(1);
+window.addEventListener("hashchange",()=>show(cur()));
+$("#burger").onclick=()=>{$("#side").classList.add("open");$("#scrim").classList.add("on")};$("#scrim").onclick=()=>{$("#side").classList.remove("open");$("#scrim").classList.remove("on")};
+$("#fRegion").onchange=e=>{REG=e.target.value;show(cur())};
+async function load(first){
+  try{const r=await fetch("data.json?v="+Date.now(),{cache:"no-store"});const nd=await r.json();
+    if(!first&&D&&nd.meta.updated===D.meta.updated){return}
+    D=nd;lookups();
+    if(first){$("#fRegion").innerHTML='<option value="">All regions</option>'+D.regionOrder.map(r=>`<option>${esc(r)}</option>`).join("")}
+    $("#upd").textContent="Updated "+D.meta.updated;
+    $("#footnote").innerHTML=`Sales and stock: ${monthLabel(D.latestMonth)} stockist statements at master PTS · Plan: ${monthLabel(D.planMonth)}${D.meta.actualsThrough?" · achievement till "+esc(D.meta.actualsThrough):""} · Figures match the Toviva Power BI dashboard. This page checks for new data every 10 minutes.`;
+    show(cur());
+  }catch(e){$("#upd").textContent="Could not load data";console.error(e)}
+}
+$("#fab").onclick=()=>load(false);
+buildNav();load(true);setInterval(()=>load(false),10*60*1000);
+</script>
+</body>
+</html>
