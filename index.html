@@ -61,7 +61,7 @@ a{color:inherit;text-decoration:none}
 .chart.tall{height:340px}.chart.short{height:220px}
 /* KPI tiles */
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px}
-.kpi{border-radius:16px;padding:16px 18px;position:relative;overflow:hidden;cursor:pointer;transition:transform .25s,box-shadow .25s;box-shadow:0 6px 18px rgba(31,42,68,.05)}
+.kpi{border-radius:16px;padding:16px 18px 28px;position:relative;overflow:hidden;cursor:pointer;transition:transform .25s,box-shadow .25s;box-shadow:0 6px 18px rgba(31,42,68,.05)}
 .kpi:hover{transform:translateY(-5px) scale(1.01);box-shadow:var(--shadow-hi)}
 .kpi .lab{font-size:12.5px;font-weight:500;opacity:.85}
 .kpi .val{font-size:24px;font-weight:700;margin-top:6px;letter-spacing:-.01em}
@@ -111,6 +111,25 @@ tr.grp td{font-weight:600;background:#fbfcfe}
 .pop h4{margin:16px 0 8px;font-size:13px;color:#5a6782;text-transform:uppercase;letter-spacing:.05em}
 .namelist{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
 .namelist span{background:#f1f4f9;border-radius:8px;padding:4px 9px;font-size:12px}
+.hero{position:relative;overflow:hidden;border-radius:22px;padding:28px 30px;background:linear-gradient(120deg,#ffffff 0%,#eef4ff 55%,#fff3e3 100%);box-shadow:var(--shadow);display:flex;align-items:center;gap:26px;flex-wrap:wrap;margin-top:22px}
+.hero img{width:210px;max-width:60vw;height:auto;filter:drop-shadow(0 10px 18px rgba(59,111,245,.15))}
+.hero h2{margin:0;font-size:26px}.hero p{margin:6px 0 0;color:#5a6782;line-height:1.6;max-width:640px}
+.hero .blob{position:absolute;border-radius:50%;filter:blur(2px);opacity:.55;animation:float 7s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:18px}
+.tile{background:#fff;border-radius:18px;padding:18px;box-shadow:var(--shadow);cursor:pointer;transition:transform .25s,box-shadow .25s;position:relative;overflow:hidden}
+.tile:hover{transform:translateY(-6px);box-shadow:var(--shadow-hi)}
+.tile .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:21px;margin-bottom:12px}
+.tile .v{font-size:26px;font-weight:700}.tile .l{font-weight:600;margin-top:2px}.tile .s{color:var(--muted);font-size:12px;margin-top:4px;line-height:1.5}
+.tile .tap{position:absolute;right:14px;top:16px;font-size:11px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.pchip{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;cursor:pointer;transition:all .2s;min-width:150px}
+.pchip:hover{border-color:var(--blue);box-shadow:0 8px 20px rgba(59,111,245,.15);transform:translateY(-3px)}
+.pchip b{display:block;font-size:13px}.pchip span{font-size:11.5px;color:var(--muted)}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.links a{display:flex;align-items:center;gap:10px;padding:14px;border-radius:14px;background:#f7f9fd;font-weight:500;transition:all .2s}
+.links a:hover{background:var(--blue-soft);color:var(--blue);transform:translateY(-3px)}
+.links a svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8}
 .foot-note{color:var(--muted);font-size:12px;margin:26px 4px 0;line-height:1.6}
 .fab{position:fixed;right:22px;bottom:22px;width:48px;height:48px;border-radius:16px;border:0;background:linear-gradient(135deg,#3b6ff5,#6f95ff);color:#fff;font-size:20px;box-shadow:0 12px 26px rgba(59,111,245,.4);cursor:pointer;z-index:40;transition:transform .2s}
 .fab:hover{transform:translateY(-3px) rotate(-8deg)}
@@ -155,11 +174,11 @@ tr.grp td{font-weight:600;background:#fbfcfe}
 <script>
 "use strict";
 const PAGES=[
- ["exec","Executive Command Center","grid"],["region","Region Performance","map"],["hq","HQ Performance","pin"],
+ ["home","Home","home"],["exec","Executive Command Center","grid"],["region","Region Performance","map"],["hq","HQ Performance","pin"],
  ["product","Product Performance","box"],["doctor","Doctor Performance","steth"],["team","Team Performance","users"],
  ["collection","Collection Dashboard","wallet"],["vacancy","Vacancy Dashboard","seat"],["prod","Productivity Dashboard","bolt"],
  ["plan","Monthly Plan","target"],["tmplan","TM-wise Plan","list"],["check","Data Check","check"]];
-const ICONS={grid:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',
+const ICONS={home:'<path d="M3 11 12 4l9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/>',grid:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',
 map:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/>',pin:'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
 box:'<path d="M21 8 12 3 3 8l9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8M12 13v8"/>',steth:'<path d="M6 3v6a5 5 0 0 0 10 0V3"/><path d="M11 14v2a4 4 0 0 0 8 0v-2"/><circle cx="19" cy="12" r="2"/>',
 users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14a5 5 0 0 1 5.5 5"/>',
@@ -241,7 +260,7 @@ function areaCfg(labels,sets){
 // ---------- building blocks ----------
 let INFO=[];
 const normLab=s=>String(s).replace(/<[^>]+>/g,"").replace(/[A-Z][a-z]{2}-\d{4}/g,"").replace(/\(\s*\)/g,"").replace(/\s+/g," ").trim().toLowerCase();
-function kpi(cls,lab,val,foot,pop){INFO.push({lab,val,foot,pop,cls});return `<div class="kpi ${cls}" data-info="${INFO.length-1}" title="Click for details"><div class="lab">${lab}</div><div class="val">${val}</div>${foot?`<div class="foot">${foot}</div>`:""}<span class="tap">ⓘ details</span></div>`}
+function kpi(cls,lab,val,foot,pop,def){INFO.push({lab,val,foot,pop,cls,def});return `<div class="kpi ${cls}" data-info="${INFO.length-1}" title="Click for details"><div class="lab">${lab}</div><div class="val">${val}</div>${foot?`<div class="foot">${foot}</div>`:""}<span class="tap">ⓘ details</span></div>`}
 function card(span,id,ttl,hint,body){return `<div class="card ${span}" id="${id}"><button class="ib" data-cinfo="${id}" data-ttl="${esc(String(ttl).replace(/<[^>]+>/g,""))}" title="About this">i</button><h3 style="padding-right:34px">${ttl}</h3>${hint?`<p class="hint">${hint}</p>`:""}${body}</div>`}
 function table(cols,rows,opt={}){
   const head=cols.map(c=>`<th class="${c.n?"n":""}">${c.t}</th>`).join("");
@@ -254,6 +273,72 @@ function salesBy(key,rows){const g=group(rows,r=>r[key]);return Object.entries(g
 
 // ---------- pages ----------
 const R={};
+R.home=()=>{
+  const E=D.employees, act=E.filter(e=>e.Status==="ACTIVE"&&(!REG||regOfEmp(e)===REG));
+  const field=act.filter(e=>["TM","STM"].includes(e.Level)), mgr=act.filter(e=>["RSM","ABM"].includes(e.Level)), lead=act.filter(e=>!["TM","STM","RSM","ABM"].includes(e.Level));
+  const hqs=D.hqs.filter(h=>!/UNMAPPED/.test(h.HQ)&&(!REG||h.Region===REG)); const states=[...new Set(hqs.map(h=>h.State))];
+  const prods=D.products.filter(p=>p.Product_Code&&!/NOT IN MASTER/i.test(p.Product_Name)); const brands=[...new Set(prods.map(p=>p.Brand))];
+  const st=stkStats(); const vs=vacSnap();
+  const pm=new Date(D.planMonth+"T00:00:00"); const newJ=act.filter(e=>{const d=new Date(e.DOJ+"T00:00:00");return d.getFullYear()===pm.getFullYear()&&d.getMonth()===pm.getMonth()});
+  const pp=planOf("Primary"),pa=actOf("Primary"),sp=planOf("Secondary"),sa=actOf("Secondary"),cp=planOf("Collection"),ca=actOf("Collection");
+  const tile=(ic,bg,v,l,s,def)=>{INFO.push({lab:l,val:v,cls:"k-blue",def});return `<div class="tile" data-info="${INFO.length-1}"><span class="tap">ⓘ</span><div class="ic" style="background:${bg}">${ic}</div><div class="v">${v}</div><div class="l">${l}</div><div class="s">${s}</div></div>`};
+  const regCards=D.regionOrder.filter(r=>!REG||r===REG).map((r,i)=>{const h=D.hqs.filter(x=>x.Region===r&&!/UNMAPPED/.test(x.HQ));const rsm=nm(h[0]?h[0].RSM:"");const team=E.filter(e=>e.Status==="ACTIVE"&&regOfEmp(e)===r);
+    return kpi(["k-blue","k-teal","k-violet","k-orange"][i%4],r,team.length+" people",`${h.length} HQs · RSM: ${esc(title(rsm)||"–")}`,null,homeDefs.region(r))}).join("");
+  const byForm=group(prods,p=>title(p.Form));
+  const chips=Object.entries(byForm).sort((a,b)=>b[1].length-a[1].length).map(([f,a])=>`<h4 style="margin:14px 0 8px;font-size:12px;color:#7b8aa5;text-transform:uppercase;letter-spacing:.05em">${esc(f)} · ${a.length}</h4><div class="chips">${a.map(p=>{INFO.push({lab:p.Product_Name,val:"₹"+n(p.MRP).toLocaleString("en-IN"),cls:"k-violet",def:homeDefs.product(p)});return `<div class="pchip" data-info="${INFO.length-1}"><b>${esc(p.Product_Name)}</b><span>${esc(title(p.Brand))} · MRP ₹${n(p.MRP).toLocaleString("en-IN")}</span></div>`}).join("")}</div>`).join("");
+  const links=PAGES.slice(1).map(([id,ttl,ic])=>`<a href="#${id}"><svg viewBox="0 0 24 24">${ICONS[ic]}</svg>${ttl}</a>`).join("");
+  return `<div class="hero">
+    <span class="blob" style="width:160px;height:160px;right:-40px;top:-50px;background:#ffd9a8"></span><span class="blob" style="width:110px;height:110px;right:120px;bottom:-60px;background:#c9d9ff;animation-delay:1.5s"></span>
+    <img src="logo.jpg" alt="Toviva">
+    <div style="position:relative"><h2>Welcome to Toviva Lifesciences</h2>
+    <p>Empowering Life, Elevating Care. A growing pharmaceutical company with ${field.length} field colleagues and ${hqs.length} headquarters across ${states.map(s=>title(s)).join(" and ")}, serving doctors and chemists through ${st.master} stockists. Click any tile below for details.</p></div></div>
+  <div class="tiles">
+    ${tile("👥","var(--blue-soft)",act.length,"Total employees",`${field.length} field · ${mgr.length} managers · ${lead.length} leadership`,homeDefs.emp())}
+    ${tile("🧑‍⚕️","var(--teal-soft)",field.length,"Field force",`TMs and STMs active now`,homeDefs.field())}
+    ${tile("🧭","var(--violet-soft)",mgr.length+lead.length,"Leadership & managers",`${lead.length} senior · ${mgr.filter(m=>m.Level==="RSM").length} RSM · ${mgr.filter(m=>m.Level==="ABM").length} ABM`,homeDefs.org())}
+    ${tile("📍","var(--orange-soft)",hqs.length,"Our locations",`${D.regionOrder.filter(r=>!REG||r===REG).length} regions · ${states.length} states`,homeDefs.loc())}
+    ${tile("💊","var(--pink-soft)",prods.length,"Products",`${brands.length} brands · ${Object.keys(byForm).length} dosage forms`,homeDefs.prod())}
+    ${tile("🏬","var(--green-soft)",st.master,"Stockists",`${st.rep} sent statement · ${st.sell} with secondary`,{p:"sales",a:DEF.stockists.a,pop:"stk"})}
+    ${tile("🪑","var(--red-soft)",sum(vs,v=>v.Vacant),"Open positions",`of ${sum(vs,v=>v.Sanctioned)} sanctioned posts`,homeDefs.vac())}
+    ${tile("🎉","var(--yellow-soft)",newJ.length,"New joiners",`joined in ${monthLabel(D.planMonth)}`,homeDefs.joiners(newJ))}
+  </div>
+  <div class="grid g12" style="margin-top:18px">
+   ${card("s12","h-month","This month at a glance",monthLabel(D.planMonth)+" plan vs achieved"+(D.meta.actualsThrough?" till "+esc(D.meta.actualsThrough):""),`<div class="kpis">${kpi("k-blue","Primary achieved",L(pa),P(pa,pp)+" of "+L(pp))}${kpi("k-violet","Secondary achieved",L(sa),P(sa,sp)+" of "+L(sp))}${kpi("k-orange","Collection achieved",L(ca),P(ca,cp)+" of "+L(cp))}</div>`)}
+   ${card("s12","h-reg","Our presence","Regions, teams and headquarters · click a region",`<div class="kpis">${regCards}</div>`)}
+   ${card("s12","h-prod","Our product range","Click any product for pack, price and sales",chips)}
+   ${card("s12","h-links","Explore the dashboards","",`<div class="links">${links}</div>`)}
+  </div>`;
+};
+function regOfEmp(e){return (D.posMap[e.PositionID]||{}).Region||(D.hqMap[e.HQ]||{}).Region||""}
+const fmtD=s=>s?new Date(s+"T00:00:00").toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"}):"";
+const homeDefs={
+ emp:()=>({p:"tmNow",a:()=>`Everyone currently working at Toviva: field force (TMs and STMs), managers (RSMs and ABMs) and senior leadership. People who have left are not counted.`,body:()=>{const a=D.employees.filter(e=>e.Status==="ACTIVE"&&(!REG||regOfEmp(e)===REG));const g=group(a,e=>e.Level);
+   return `<h4>By role</h4>`+table([{t:"Role",f:r=>`<b>${esc(r.k)}</b>`},{t:"People",n:1,k:"n"}],Object.entries(g).map(([k,v])=>({k,n:v.length})).sort((x,y)=>y.n-x.n))+`<h4>By region</h4>`+table([{t:"Region",k:"r"},{t:"People",n:1,k:"n"}],Object.entries(group(a,e=>regOfEmp(e)||"Head office / other")).map(([r,v])=>({r,n:v.length})))}}),
+ field:()=>({p:"tmNow",a:()=>`Territory managers (TMs) and senior territory managers (STMs) who meet doctors and chemists every day.`,body:()=>{const a=D.employees.filter(e=>e.Status==="ACTIVE"&&["TM","STM"].includes(e.Level)&&(!REG||regOfEmp(e)===REG)).sort((x,y)=>String(x.HQ).localeCompare(y.HQ));
+   return `<h4>Field team (${a.length})</h4>`+table([{t:"Name",f:e=>`<b>${esc(title(e.Employee))}</b>`},{t:"Role",k:"Level"},{t:"HQ",f:e=>esc(title(e.HQ))},{t:"Region",f:e=>esc(regOfEmp(e))},{t:"Joined",f:e=>fmtD(e.DOJ)}],a,{h:340})}}),
+ org:()=>({p:"tmNow",a:()=>`How the sales organisation is structured: senior leadership, then regional sales managers (RSM), then area business managers (ABM), who lead the TMs.`,body:()=>{
+   const lead=D.employees.filter(e=>e.Status==="ACTIVE"&&!["TM","STM","RSM","ABM"].includes(e.Level));
+   const rsm=D.hierarchy.filter(h=>h.Level==="RSM"&&(!REG||h.Region===REG));
+   let html=`<h4>Leadership</h4><div class="namelist">${lead.map(e=>`<span><b>${esc(title(e.Employee))}</b> · ${esc(title(e.Level))} · ${esc(title(e.HQ))}</span>`).join("")}</div>`;
+   rsm.forEach(r=>{const abms=D.hierarchy.filter(h=>h.Level==="ABM"&&h.RSM_Position===r.PositionID);const tms=D.hierarchy.filter(h=>["TM","STM"].includes(h.Level)&&h.RSM_Position===r.PositionID&&h.Status==="FILLED").length;
+     html+=`<h4>${esc(r.Region)} · RSM ${r.Status==="FILLED"?esc(title(r.Holder)):'<span class="badge b-r">Vacant</span>'}</h4><div class="namelist">${abms.map(a=>`<span>ABM ${a.Status==="FILLED"?"<b>"+esc(title(a.Holder))+"</b>":'<i style="color:#c43543">vacant</i>'} · ${esc(title(a.HQ))}</span>`).join("")||"<span>No ABM posts</span>"}<span style="background:var(--teal-soft)">${tms} TMs in post</span></div>`});
+   return html}}),
+ loc:()=>({p:"tmNow",a:()=>`Toviva works through regional bases and headquarters (HQs). Each HQ is a town where field colleagues are based. Regional bases: ${D.regions.map(r=>`<b>${esc(title(r.RSM_HQ))}</b> (${esc(r.Region)})`).join(", ")}.`,body:()=>{
+   const h=D.hqs.filter(x=>!/UNMAPPED/.test(x.HQ)&&(!REG||x.Region===REG));const g=group(h,x=>x.Region);
+   return D.regionOrder.filter(r=>g[r]).map(r=>{const people=D.employees.filter(e=>e.Status==="ACTIVE"&&regOfEmp(e)===r);const staffed=new Set(people.map(e=>e.HQ));
+     return `<h4>${esc(r)} · ${g[r].length} HQs</h4><div class="namelist">${g[r].sort((a,b)=>a.HQ.localeCompare(b.HQ)).map(x=>`<span style="${staffed.has(x.HQ)?"background:var(--green-soft)":""}">${esc(title(x.HQ))}</span>`).join("")}</div>`}).join("")+`<p class="hint">Green = HQ with someone working there now.</p>`}}),
+ prod:()=>({p:"sales",a:()=>`Toviva's product list from the master file, with price to retailer (PTR) and price to stockist (PTS). Sales shown are secondary sales for ${monthLabel(D.latestMonth)}.`,body:()=>{const s=sssM();const by={};salesBy("Product_Code",s).forEach(x=>by[x.k]=x);
+   return table([{t:"Product",f:p=>`<b>${esc(p.Product_Name)}</b>`},{t:"Form",f:p=>esc(title(p.Form))},{t:"Pack",n:1,k:"Pack_Units"},{t:"MRP",n:1,f:p=>rs(p.MRP)},{t:"PTR",n:1,f:p=>"₹"+n(p.PTR).toFixed(2)},{t:"PTS",n:1,f:p=>"₹"+n(p.PTS).toFixed(2)},{t:"Secondary",n:1,f:p=>by[p.Product_Code]?L(by[p.Product_Code].sec):"–"}],D.products.filter(p=>p.Product_Code&&!/NOT IN MASTER/i.test(p.Product_Name)),{h:380})+(()=>{const x=D.products.filter(p=>/NOT IN MASTER/i.test(p.Product_Name||""));return x.length?`<p class="hint" style="margin-top:10px">Also seen in stockist statements but not yet in the master list: ${x.map(p=>esc(p.Product_Name.replace(/\s*\(NOT IN MASTER\)/i,""))).join(", ")}. They are counted under Rapidryl 1mg / 2mg until confirmed.</p>`:""})()}}),
+ product:p=>({p:"sales",a:()=>`<b>${esc(p.Product_Name)}</b> · brand ${esc(title(p.Brand))} · ${esc(title(p.Form))}, pack of ${esc(p.Pack_Units)}. Sales figures are for ${monthLabel(D.latestMonth)}.`,body:()=>{const s=sssM().filter(r=>r.Product_Code===p.Product_Code);const sec=sum(s,r=>r.Secondary_Value),tot=sum(sssM(),r=>r.Secondary_Value);
+   return `<div class="kpis">${["MRP","PTR","PTS"].map((k,i)=>`<div class="kpi ${["k-blue","k-teal","k-violet"][i]}" style="cursor:default"><div class="lab">${k}</div><div class="val">₹${n(p[k]).toFixed(2)}</div></div>`).join("")}</div>
+   <h4>${monthLabel(D.latestMonth)} sales</h4>`+table([{t:"Measure",k:"m"},{t:"Value",n:1,k:"v"}],[{m:"Secondary sales",v:L(sec)},{m:"Share of company secondary",v:P(sec,tot)},{m:"Secondary units",v:Math.round(sum(s,r=>r.Secondary_Units)).toLocaleString("en-IN")},{m:"Primary sales",v:L(sum(s,r=>r.Primary_Value))},{m:"Closing stock",v:L(sum(s,r=>r.Closing_Value))},{m:"Stockists selling it",v:new Set(s.filter(r=>n(r.Secondary_Value)>0).map(r=>r.Stockist_Code)).size}])}}),
+ vac:()=>({p:"vac",pop:"vac",a:()=>`Sanctioned positions that are still to be filled. The full list with HQ and reporting manager is on the Vacancy Dashboard.`}),
+ joiners:a=>({p:"tmNow",a:()=>`Colleagues who joined Toviva in ${monthLabel(D.planMonth)}. Welcome aboard!`,body:()=>a.length?table([{t:"Name",f:e=>`<b>${esc(title(e.Employee))}</b>`},{t:"Role",k:"Level"},{t:"HQ",f:e=>esc(title(e.HQ))},{t:"Joined",f:e=>fmtD(e.DOJ)}],a.slice().sort((x,y)=>x.DOJ.localeCompare(y.DOJ))):`<p class="hint">No new joiners yet this month.</p>`}),
+ region:r=>({p:"tmNow",a:()=>`Toviva's team and HQs in <b>${esc(r)}</b>, with ${monthLabel(D.latestMonth)} sales and this month's plan.`,body:()=>{const team=D.employees.filter(e=>e.Status==="ACTIVE"&&regOfEmp(e)===r).sort((a,b)=>(D.posMap[a.PositionID]||{Level_Order:9}).Level_Order-(D.posMap[b.PositionID]||{Level_Order:9}).Level_Order);
+   const s=sssM().filter(x=>x.Region===r);const pl=m=>sum(D.plan.filter(x=>x.Month===D.planMonth&&x.Region===r&&x.Metric===m&&x.Period==="Month"),x=>x.Plan_Value);
+   return `<div class="kpis">${[["Secondary ("+monthLabel(D.latestMonth)+")",L(sum(s,x=>x.Secondary_Value)),"k-teal"],["Primary ("+monthLabel(D.latestMonth)+")",L(sum(s,x=>x.Primary_Value)),"k-blue"],[monthLabel(D.planMonth)+" secondary plan",L(pl("Secondary")),"k-violet"]].map(x=>`<div class="kpi ${x[2]}" style="cursor:default"><div class="lab">${x[0]}</div><div class="val" style="font-size:19px">${x[1]}</div></div>`).join("")}</div>
+   <h4>Team (${team.length})</h4>`+table([{t:"Name",f:e=>`<b>${esc(title(e.Employee))}</b>`},{t:"Role",k:"Level"},{t:"HQ",f:e=>esc(title(e.HQ))},{t:"Joined",f:e=>fmtD(e.DOJ)}],team,{h:300})}})
+};
 R.exec=()=>{
   const s=sssM(), pri=sum(s,r=>r.Primary_Value), sec=sum(s,r=>r.Secondary_Value);
   const coll=sum(D.collection.filter(r=>r.Month===D.latestMonth&&inReg(r)),r=>r.Collection_Value);
@@ -574,6 +659,10 @@ const DEF={
 };
 // What each chart / table card shows
 const CINFO={
+ "h-month":["plan","How the company is doing against this month's plan so far. Click a card for the region split."],
+ "h-reg":["tmNow","Toviva's regions with team size, number of HQs and regional manager. Click a region to see its team and sales."],
+ "h-prod":["sales","All products in the master list, grouped by dosage form. Click any product for its prices and latest sales."],
+ "h-links":["data","Shortcuts to every dashboard page."],
  "c-reg":["sales","Compares primary (bought by stockists) and secondary (sold by stockists) in each region. A secondary bar taller than primary means stockists are selling old stock rather than re-ordering."],
  "c-prod":["sales","Each product's share of total secondary sales. The top brands are shown and the rest grouped as Others."],
  "c-coll":["plan","Collection planned for each region this month against what has been collected so far."],
@@ -631,7 +720,7 @@ function salesSplit(f){const s=sssM();const g=group(s,r=>r.Region);const tot=sum
 function regionDef(r){return {p:"sales",a:()=>`Secondary sales of <b>${esc(r)}</b> in ${monthLabel(D.latestMonth)}, with its primary sales and share of company secondary. HQ split below.`,body:()=>{const s=sssM().filter(x=>x.Region===r);const hq=Object.entries(group(s,x=>x.HQ)).map(([h,a])=>({h,sec:sum(a,x=>x.Secondary_Value),pri:sum(a,x=>x.Primary_Value)})).sort((a,b)=>b.sec-a.sec);return `<h4>HQs in ${esc(r)}</h4>`+table([{t:"HQ",f:x=>esc(title(x.h))},{t:"Secondary",n:1,f:x=>L(x.sec)},{t:"Primary",n:1,f:x=>L(x.pri)}],hq)}}}
 function popShell(ttl,val,cls,per,about,body){return `<div class="pv">${val!=null?`<div class="kpi ${cls||"k-blue"}" style="cursor:default;padding:12px 16px;margin:0"><div class="lab">${ttl}</div><div class="val" style="font-size:22px">${val}</div></div>`:`<h3>${ttl}</h3>`}</div>
   <div class="per">📅 ${esc(per)}${esc(PER.regionNote())}</div><div class="about">${about}</div>${body||""}`}
-function openInfo(i){const k=INFO[i];if(!k)return;const key=normLab(k.lab);const d=DEF[key]||(D.regionOrder.includes(k.lab)?regionDef(k.lab):{});
+function openInfo(i){const k=INFO[i];if(!k)return;const key=normLab(k.lab);const d=k.def||DEF[key]||(D.regionOrder.includes(k.lab)?regionDef(k.lab):{});
   const per=PER[d.p||"sales"]();const about=(typeof d.a==="function"?d.a():d.a)||esc(k.foot||"");const body=d.body?d.body():(POPS[d.pop||k.pop]?POPS[d.pop||k.pop]():"");
   $("#popbody").innerHTML=popShell(k.lab,k.val,k.cls,per,about+(k.foot&&d.a?`<br><span style="color:#7b8aa5">${k.foot}</span>`:""),body);$("#pop").classList.add("on");wireTables($("#popbody"))}
 function openCard(id,ttl){const c=CINFO[id]||["sales",""];$("#popbody").innerHTML=popShell(ttl,null,null,PER[c[0]](),c[1]+`<br><span style="color:#7b8aa5">Tip: point at any bar or slice to see its exact value; click a table heading to sort.</span>`,"");$("#pop").classList.add("on")}
@@ -651,11 +740,11 @@ function wireTables(root){
 
 // ---------- shell ----------
 function buildNav(){
-  $("#nav").innerHTML=`<div class="navlabel">Dashboards</div>`+PAGES.map(([id,t,ic],i)=>`<a href="#${id}" data-id="${id}"><svg viewBox="0 0 24 24">${ICONS[ic]}</svg><span>${t}</span></a>`).join("");
+  $("#nav").innerHTML=PAGES.map(([id,t,ic],i)=>(i===0?`<div class="navlabel">Company</div>`:i===1?`<div class="navlabel">Dashboards</div>`:"")+`<a href="#${id}" data-id="${id}"><svg viewBox="0 0 24 24">${ICONS[ic]}</svg><span>${t}</span></a>`).join("");
   $("#pages").innerHTML=PAGES.map(([id])=>`<section class="page" id="pg-${id}"></section>`).join("");
 }
 function show(id){
-  if(!R[id])id="exec";
+  if(!R[id])id="home";
   document.querySelectorAll(".nav a").forEach(a=>a.classList.toggle("on",a.dataset.id===id));
   document.querySelectorAll(".page").forEach(p=>{p.classList.remove("on");p.innerHTML=""});Object.values(charts).forEach(c=>c.destroy());charts={};
   INFO=[];const pg=$("#pg-"+id);pg.innerHTML=R[id]();pg.classList.add("on");wireTables(pg);
@@ -663,7 +752,7 @@ function show(id){
   requestAnimationFrame(()=>{if(R[id].after)R[id].after()});
   $("#side").classList.remove("open");$("#scrim").classList.remove("on");window.scrollTo({top:0,behavior:"smooth"});
 }
-const cur=()=>(location.hash||"#exec").slice(1);
+const cur=()=>(location.hash||"#home").slice(1);
 window.addEventListener("hashchange",()=>show(cur()));
 $("#burger").onclick=()=>{$("#side").classList.add("open");$("#scrim").classList.add("on")};$("#scrim").onclick=()=>{$("#side").classList.remove("open");$("#scrim").classList.remove("on")};
 $("#fRegion").onchange=e=>{REG=e.target.value;show(cur())};
