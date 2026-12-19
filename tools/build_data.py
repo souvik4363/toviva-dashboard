@@ -84,6 +84,9 @@ def main():
     val = sorted(glob.glob(os.path.join(data_dir, "Validation", "Validation_20*.xlsx")))
     d["validation"] = {"totals": rows(val[-1], "Totals"), "issues": rows(val[-1], "Discrepancies")} if val else {"totals": [], "issues": []}
 
+    comp = os.path.join(os.path.dirname(os.path.abspath(out)), "company.json")
+    d["company"] = json.load(open(comp)) if os.path.exists(comp) else {"states": [], "offices": []}
+
     now = dt.datetime.now(dt.timezone(dt.timedelta(hours=5, minutes=30)))
     d["meta"] = {
         "updated": now.strftime("%d %b %Y, %I:%M %p IST"),

@@ -1,0 +1,7 @@
+{
+  "states": ["Uttar Pradesh", "Karnataka"],
+  "offices": [
+    {"city": "Lucknow", "state": "Uttar Pradesh", "region": "UP Central", "staff": 2},
+    {"city": "Bangalore", "state": "Karnataka", "region": "Bangalore", "staff": 2}
+  ]
+}

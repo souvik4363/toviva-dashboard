@@ -275,6 +275,7 @@ function salesBy(key,rows){const g=group(rows,r=>r[key]);return Object.entries(g
 const R={};
 R.home=()=>{
   const E=D.employees, act=E.filter(e=>e.Status==="ACTIVE"&&(!REG||regOfEmp(e)===REG));
+  const offices=(D.company.offices||[]).filter(o=>!REG||o.region===REG); const office=sum(offices,o=>o.staff); const allStates=D.company.states||[];
   const field=act.filter(e=>["TM","STM"].includes(e.Level)), mgr=act.filter(e=>["RSM","ABM"].includes(e.Level)), lead=act.filter(e=>!["TM","STM","RSM","ABM"].includes(e.Level));
   const hqs=D.hqs.filter(h=>!/UNMAPPED/.test(h.HQ)&&(!REG||h.Region===REG)); const states=[...new Set(hqs.map(h=>h.State))];
   const prods=D.products.filter(p=>p.Product_Code&&!/NOT IN MASTER/i.test(p.Product_Name)); const brands=[...new Set(prods.map(p=>p.Brand))];
@@ -282,8 +283,8 @@ R.home=()=>{
   const pm=new Date(D.planMonth+"T00:00:00"); const newJ=act.filter(e=>{const d=new Date(e.DOJ+"T00:00:00");return d.getFullYear()===pm.getFullYear()&&d.getMonth()===pm.getMonth()});
   const pp=planOf("Primary"),pa=actOf("Primary"),sp=planOf("Secondary"),sa=actOf("Secondary"),cp=planOf("Collection"),ca=actOf("Collection");
   const tile=(ic,bg,v,l,s,def)=>{INFO.push({lab:l,val:v,cls:"k-blue",def});return `<div class="tile" data-info="${INFO.length-1}"><span class="tap">ⓘ</span><div class="ic" style="background:${bg}">${ic}</div><div class="v">${v}</div><div class="l">${l}</div><div class="s">${s}</div></div>`};
-  const regCards=D.regionOrder.filter(r=>!REG||r===REG).map((r,i)=>{const h=D.hqs.filter(x=>x.Region===r&&!/UNMAPPED/.test(x.HQ));const rsm=nm(h[0]?h[0].RSM:"");const team=E.filter(e=>e.Status==="ACTIVE"&&regOfEmp(e)===r);
-    return kpi(["k-blue","k-teal","k-violet","k-orange"][i%4],r,team.length+" people",`${h.length} HQs · RSM: ${esc(title(rsm)||"–")}`,null,homeDefs.region(r))}).join("");
+  const regCards=D.regionOrder.filter(r=>!REG||r===REG).map((r,i)=>{const h=D.hqs.filter(x=>x.Region===r&&!/UNMAPPED/.test(x.HQ));const rsm=nm(h[0]?h[0].RSM:"");const team=E.filter(e=>e.Status==="ACTIVE"&&regOfEmp(e)===r);const ofc=(D.company.offices||[]).filter(o=>o.region===r);const oN=sum(ofc,o=>o.staff);
+    return kpi(["k-blue","k-teal","k-violet","k-orange"][i%4],r,(team.length+oN)+" people",`${h.length} HQs · RSM: ${esc(title(rsm)||"–")}${ofc.length?" · office in "+ofc.map(o=>o.city).join(", "):""}`,null,homeDefs.region(r))}).join("");
   const byForm=group(prods,p=>title(p.Form));
   const chips=Object.entries(byForm).sort((a,b)=>b[1].length-a[1].length).map(([f,a])=>`<h4 style="margin:14px 0 8px;font-size:12px;color:#7b8aa5;text-transform:uppercase;letter-spacing:.05em">${esc(f)} · ${a.length}</h4><div class="chips">${a.map(p=>{INFO.push({lab:p.Product_Name,val:"₹"+n(p.MRP).toLocaleString("en-IN"),cls:"k-violet",def:homeDefs.product(p)});return `<div class="pchip" data-info="${INFO.length-1}"><b>${esc(p.Product_Name)}</b><span>${esc(title(p.Brand))} · MRP ₹${n(p.MRP).toLocaleString("en-IN")}</span></div>`}).join("")}</div>`).join("");
   const links=PAGES.slice(1).map(([id,ttl,ic])=>`<a href="#${id}"><svg viewBox="0 0 24 24">${ICONS[ic]}</svg>${ttl}</a>`).join("");
@@ -291,12 +292,15 @@ R.home=()=>{
     <span class="blob" style="width:160px;height:160px;right:-40px;top:-50px;background:#ffd9a8"></span><span class="blob" style="width:110px;height:110px;right:120px;bottom:-60px;background:#c9d9ff;animation-delay:1.5s"></span>
     <img src="logo.jpg" alt="Toviva">
     <div style="position:relative"><h2>Welcome to Toviva Lifesciences</h2>
-    <p>Empowering Life, Elevating Care. A growing pharmaceutical company with ${field.length} field colleagues and ${hqs.length} headquarters across ${states.map(s=>title(s)).join(" and ")}, serving doctors and chemists through ${st.master} stockists. Click any tile below for details.</p></div></div>
+    <p>Empowering Life, Elevating Care. A growing pharmaceutical company operating in <b>${allStates.length} states</b> (${allStates.join(" and ")}) with <b>${(D.company.offices||[]).length} offices</b> in ${(D.company.offices||[]).map(o=>o.city).join(" and ")}, ${act.length+office} people including ${field.length} field colleagues, ${hqs.length} headquarters and ${st.master} stockists. Click any tile below for details.</p></div></div>
   <div class="tiles">
-    ${tile("👥","var(--blue-soft)",act.length,"Total employees",`${field.length} field · ${mgr.length} managers · ${lead.length} leadership`,homeDefs.emp())}
+    ${tile("👥","var(--blue-soft)",act.length+office,"Total employees",`${field.length} field · ${mgr.length} managers · ${lead.length} leadership · ${office} office`,homeDefs.emp())}
     ${tile("🧑‍⚕️","var(--teal-soft)",field.length,"Field force",`TMs and STMs active now`,homeDefs.field())}
     ${tile("🧭","var(--violet-soft)",mgr.length+lead.length,"Leadership & managers",`${lead.length} senior · ${mgr.filter(m=>m.Level==="RSM").length} RSM · ${mgr.filter(m=>m.Level==="ABM").length} ABM`,homeDefs.org())}
-    ${tile("📍","var(--orange-soft)",hqs.length,"Our locations",`${D.regionOrder.filter(r=>!REG||r===REG).length} regions · ${states.length} states`,homeDefs.loc())}
+    ${tile("🗺️","var(--sky-soft,#e3f4fd)",allStates.length,"States we operate in",allStates.join(" · "),homeDefs.states())}
+    ${tile("🏢","var(--orange-soft)",(D.company.offices||[]).length,"Office locations",(D.company.offices||[]).map(o=>o.city).join(" · "),homeDefs.offices())}
+    ${tile("💼","var(--green-soft)",office,"Office staff",offices.map(o=>o.staff+" "+o.city).join(" · "),homeDefs.offices())}
+    ${tile("📍","var(--yellow-soft)",hqs.length,"Headquarters (HQs)",`${D.regionOrder.filter(r=>!REG||r===REG).length} sales regions`,homeDefs.loc())}
     ${tile("💊","var(--pink-soft)",prods.length,"Products",`${brands.length} brands · ${Object.keys(byForm).length} dosage forms`,homeDefs.prod())}
     ${tile("🏬","var(--green-soft)",st.master,"Stockists",`${st.rep} sent statement · ${st.sell} with secondary`,{p:"sales",a:DEF.stockists.a,pop:"stk"})}
     ${tile("🪑","var(--red-soft)",sum(vs,v=>v.Vacant),"Open positions",`of ${sum(vs,v=>v.Sanctioned)} sanctioned posts`,homeDefs.vac())}
@@ -312,8 +316,11 @@ R.home=()=>{
 function regOfEmp(e){return (D.posMap[e.PositionID]||{}).Region||(D.hqMap[e.HQ]||{}).Region||""}
 const fmtD=s=>s?new Date(s+"T00:00:00").toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"}):"";
 const homeDefs={
- emp:()=>({p:"tmNow",a:()=>`Everyone currently working at Toviva: field force (TMs and STMs), managers (RSMs and ABMs) and senior leadership. People who have left are not counted.`,body:()=>{const a=D.employees.filter(e=>e.Status==="ACTIVE"&&(!REG||regOfEmp(e)===REG));const g=group(a,e=>e.Level);
-   return `<h4>By role</h4>`+table([{t:"Role",f:r=>`<b>${esc(r.k)}</b>`},{t:"People",n:1,k:"n"}],Object.entries(g).map(([k,v])=>({k,n:v.length})).sort((x,y)=>y.n-x.n))+`<h4>By region</h4>`+table([{t:"Region",k:"r"},{t:"People",n:1,k:"n"}],Object.entries(group(a,e=>regOfEmp(e)||"Head office / other")).map(([r,v])=>({r,n:v.length})))}}),
+ states:()=>({p:"tmNow",a:()=>`Toviva currently operates in <b>${(D.company.states||[]).length} states</b>: ${(D.company.states||[]).map(s=>"<b>"+esc(s)+"</b>").join(" and ")}.`,body:()=>{const h=D.hqs.filter(x=>!/UNMAPPED/.test(x.HQ));const g=group(h,x=>title(x.State));
+   return `<h4>Presence by state</h4>`+table([{t:"State",f:x=>`<b>${esc(x.s)}</b>`},{t:"Regions",f:x=>esc(x.r)},{t:"HQs",n:1,k:"h"},{t:"People",n:1,k:"p"},{t:"Office",f:x=>esc(x.o||"–")}],Object.entries(g).map(([s,a])=>{const regs=[...new Set(a.map(x=>x.Region))];return {s,r:regs.join(", "),h:a.length,p:D.employees.filter(e=>e.Status==="ACTIVE"&&regs.includes(regOfEmp(e))).length+sum((D.company.offices||[]).filter(o=>title(o.state)===s),o=>o.staff),o:(D.company.offices||[]).filter(o=>title(o.state)===s).map(o=>o.city).join(", ")}}))}}),
+ offices:()=>({p:"tmNow",a:()=>`Toviva has <b>${(D.company.offices||[]).length} office locations</b>: ${(D.company.offices||[]).map(o=>`<b>${esc(o.city)}</b> (${esc(o.state)})`).join(" and ")}, with ${sum(D.company.offices||[],o=>o.staff)} office staff in total.`,body:()=>`<h4>Offices</h4>`+table([{t:"Office",f:o=>`<b>${esc(o.city)}</b>`},{t:"State",k:"state"},{t:"Sales region",k:"region"},{t:"Office staff",n:1,k:"staff"},{t:"Field & managers in region",n:1,f:o=>D.employees.filter(e=>e.Status==="ACTIVE"&&regOfEmp(e)===o.region).length}],(D.company.offices||[]).concat([{_cls:"tot",city:"Total",state:"",region:"",staff:sum(D.company.offices||[],o=>o.staff)}]).map(o=>o._cls?Object.assign(o,{region:""}):o))}),
+ emp:()=>({p:"tmNow",a:()=>`Everyone currently working at Toviva: field force (TMs and STMs), managers (RSMs and ABMs), senior leadership and office staff (${(D.company.offices||[]).map(o=>o.staff+" in "+o.city).join(", ")}). People who have left are not counted.`,body:()=>{const a=D.employees.filter(e=>e.Status==="ACTIVE"&&(!REG||regOfEmp(e)===REG));const g=group(a,e=>e.Level);
+   const offs=(D.company.offices||[]).filter(o=>!REG||o.region===REG);return `<h4>By role</h4>`+table([{t:"Role",f:r=>`<b>${esc(r.k)}</b>`},{t:"People",n:1,k:"n"}],Object.entries(g).map(([k,v])=>({k,n:v.length})).sort((x,y)=>y.n-x.n).concat(offs.length?[{k:"OFFICE STAFF",n:sum(offs,o=>o.staff)}]:[]).concat([{_cls:"tot",k:"Total",n:a.length+sum(offs,o=>o.staff)}]))+`<h4>By region</h4>`+table([{t:"Region",k:"r"},{t:"Field & managers",n:1,k:"n"},{t:"Office staff",n:1,k:"o"},{t:"Total",n:1,f:x=>x.n+x.o}],Object.entries(group(a,e=>regOfEmp(e)||"Other")).map(([r,v])=>({r,n:v.length,o:sum(offs.filter(o=>o.region===r),o=>o.staff)})))}}),
  field:()=>({p:"tmNow",a:()=>`Territory managers (TMs) and senior territory managers (STMs) who meet doctors and chemists every day.`,body:()=>{const a=D.employees.filter(e=>e.Status==="ACTIVE"&&["TM","STM"].includes(e.Level)&&(!REG||regOfEmp(e)===REG)).sort((x,y)=>String(x.HQ).localeCompare(y.HQ));
    return `<h4>Field team (${a.length})</h4>`+table([{t:"Name",f:e=>`<b>${esc(title(e.Employee))}</b>`},{t:"Role",k:"Level"},{t:"HQ",f:e=>esc(title(e.HQ))},{t:"Region",f:e=>esc(regOfEmp(e))},{t:"Joined",f:e=>fmtD(e.DOJ)}],a,{h:340})}}),
  org:()=>({p:"tmNow",a:()=>`How the sales organisation is structured: senior leadership, then regional sales managers (RSM), then area business managers (ABM), who lead the TMs.`,body:()=>{
