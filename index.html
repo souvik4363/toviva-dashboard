@@ -460,20 +460,30 @@ R.plan.after=()=>{const W=["Week 1","Week 2","Week 3","Week 4"];
 
 R.tmplan=()=>{
   const t=D.tmPlan.filter(r=>inReg(r)); const g=group(t,r=>r.TM+"|"+r.HQ+"|"+r.ABM);
+  const isVac=s=>/\((ABM|Head)\)/i.test(s);
   const v=(a,m,p)=>sum(a.filter(x=>x.Metric===m&&x.Period===p),x=>x.Value);
-  const rows=Object.entries(g).map(([k,a])=>{const [tm,hq,abm]=k.split("|");return {tm,hq,abm,reg:(D.hqMap[hq]||{}).Region,tgt:v(a,"Target","Month"),pp:v(a,"Primary","Month"),p1:v(a,"Primary","Week 1"),p2:v(a,"Primary","Week 2"),p3:v(a,"Primary","Week 3"),p4:v(a,"Primary","Week 4"),sp:v(a,"Secondary","Month"),s1:v(a,"Secondary","Week 1"),s2:v(a,"Secondary","Week 2"),s3:v(a,"Secondary","Week 3"),s4:v(a,"Secondary","Week 4"),cp:v(a,"Collection","Month")}})
-    .sort((a,b)=>D.regionOrder.indexOf(a.reg)-D.regionOrder.indexOf(b.reg)||String(a.abm).localeCompare(b.abm)||b.pp-a.pp);
-  const T=f=>sum(rows,f); rows.push({_cls:"tot",tm:"Total",hq:"",abm:"",reg:"",tgt:T(r=>r.tgt),pp:T(r=>r.pp),p1:T(r=>r.p1),p2:T(r=>r.p2),p3:T(r=>r.p3),p4:T(r=>r.p4),sp:T(r=>r.sp),s1:T(r=>r.s1),s2:T(r=>r.s2),s3:T(r=>r.s3),s4:T(r=>r.s4),cp:T(r=>r.cp)});
-  const l=x=>x?(x/1e5).toFixed(2):"–";
-  return `<div class="ptitle"><div><h2>TM-wise Plan · ${monthLabel(D.planMonth)}</h2><p>${rows.length-1} TMs with a plan · values in ₹ lakh</p></div><input class="search" placeholder="Search TM, HQ or ABM…" data-filter="t-tmp"></div>
-  <div class="kpis">${kpi("k-blue","TMs with plan",rows.length-1)}${kpi("k-yellow","Target",L(rows[rows.length-1].tgt))}${kpi("k-teal","Primary plan",L(rows[rows.length-1].pp))}${kpi("k-violet","Secondary plan",L(rows[rows.length-1].sp))}${kpi("k-orange","Collection plan",L(rows[rows.length-1].cp))}</div>
+  const all=Object.entries(g).map(([k,a])=>{const [tm,hq,abm]=k.split("|");return {tm,hq,abm,vac:isVac(tm),reg:(D.hqMap[hq]||{}).Region,tgt:v(a,"Target","Month"),pp:v(a,"Primary","Month"),p1:v(a,"Primary","Week 1"),p2:v(a,"Primary","Week 2"),p3:v(a,"Primary","Week 3"),p4:v(a,"Primary","Week 4"),sp:v(a,"Secondary","Month"),s1:v(a,"Secondary","Week 1"),s2:v(a,"Secondary","Week 2"),s3:v(a,"Secondary","Week 3"),s4:v(a,"Secondary","Week 4"),cp:v(a,"Collection","Month")}})
+    .sort((a,b)=>a.vac-b.vac||D.regionOrder.indexOf(a.reg)-D.regionOrder.indexOf(b.reg)||String(a.abm).localeCompare(b.abm)||b.pp-a.pp);
+  const tms=all.filter(r=>!r.vac),vacs=all.filter(r=>r.vac);
+  const planned=new Set(tms.map(r=>r.tm.toUpperCase()));
+  const active=D.employees.filter(e=>["TM","STM"].includes(e.Level)&&e.Status==="ACTIVE"&&(!REG||((D.posMap[e.PositionID]||{}).Region||(D.hqMap[e.HQ]||{}).Region)===REG));
+  const noPlan=active.filter(e=>!planned.has(String(e.Employee).toUpperCase()));
+  const tot=(rows,label,cls)=>{const T=f=>sum(rows,f);return {_cls:cls,tm:label,hq:"",abm:"",tgt:T(r=>r.tgt),pp:T(r=>r.pp),p1:T(r=>r.p1),p2:T(r=>r.p2),p3:T(r=>r.p3),p4:T(r=>r.p4),sp:T(r=>r.sp),s1:T(r=>r.s1),s2:T(r=>r.s2),s3:T(r=>r.s3),s4:T(r=>r.s4),cp:T(r=>r.cp)}};
+  const rows=tms.slice();
+  if(vacs.length){rows.push(tot(tms,"Sub-total: "+tms.length+" TMs","grp"));rows.push({_cls:"grp",tm:"Vacant territories (target carried by ABM / head)",hq:"",abm:"",hdr:1});rows.push(...vacs);}
+  rows.push(tot(all,"Total","tot"));
+  const l=(r,x)=>r.hdr?"":(x?(x/1e5).toFixed(2):"–");
+  const T=rows[rows.length-1];
+  const name=r=>r.hdr?`<b>${esc(r.tm)}</b>`:r.vac?`<span class="badge b-r">Vacant</span> ${esc(r.tm.replace(/^.*?-\s*/,"").replace(/\bvacant\b/i,"").trim())} <span style="color:#7b8aa5">· carried by ${esc(r.tm.split(/\s*\(/)[0])}</span>`:r._cls?`<b>${esc(r.tm)}</b>`:`<b>${esc(title(r.tm))}</b>`;
+  return `<div class="ptitle"><div><h2>TM-wise Plan · ${monthLabel(D.planMonth)}</h2><p>${activeTM(D.planMonth,REG)} TMs in ${monthLabel(D.planMonth)}, ${tms.length} with a plan or target${vacs.length?" · "+vacs.length+" vacant territories carried by ABM / head":""} · values in ₹ lakh</p></div><input class="search" placeholder="Search TM, HQ or ABM…" data-filter="t-tmp"></div>
+  <div class="kpis">${kpi("k-violet","Active TMs",activeTM(D.planMonth,REG),"in "+monthLabel(D.planMonth))}${kpi("k-blue","TMs with plan",tms.length,noPlan.length?"no plan yet: "+noPlan.map(e=>esc(title(e.Employee))).join(", "):"all active TMs planned")}${kpi("k-red","Vacant territories",vacs.length,"target carried by ABM / head")}${kpi("k-yellow","Target",L(T.tgt),"incl. vacant territories")}${kpi("k-teal","Primary plan",L(T.pp))}${kpi("k-green","Secondary plan",L(T.sp))}${kpi("k-orange","Collection plan",L(T.cp))}</div>
   <div class="grid g12" style="margin-top:18px">
-   ${card("s12","c-tp1","Primary and secondary plan by TM","",'<div class="chart tall"><canvas id="ch-tp"></canvas></div>')}
-   ${card("s12","c-tp2","TM plan table","",`<div id="t-tmp">${table([{t:"TM",f:r=>`<b>${esc(title(r.tm))}</b>`},{t:"HQ",f:r=>esc(title(r.hq))},{t:"ABM",f:r=>esc(title(r.abm))},{t:"Target",n:1,f:r=>l(r.tgt)},{t:"Pri plan",n:1,f:r=>l(r.pp)},{t:"P Wk1",n:1,f:r=>l(r.p1)},{t:"P Wk2",n:1,f:r=>l(r.p2)},{t:"P Wk3",n:1,f:r=>l(r.p3)},{t:"P Wk4",n:1,f:r=>l(r.p4)},{t:"Sec plan",n:1,f:r=>l(r.sp)},{t:"S Wk1",n:1,f:r=>l(r.s1)},{t:"S Wk2",n:1,f:r=>l(r.s2)},{t:"S Wk3",n:1,f:r=>l(r.s3)},{t:"S Wk4",n:1,f:r=>l(r.s4)},{t:"Coll plan",n:1,f:r=>l(r.cp)}],rows,{h:560})}</div>`)}
+   ${card("s12","c-tp1","Target, primary and secondary plan by TM",tms.length+" TMs · vacant territories not shown",'<div class="chart tall"><canvas id="ch-tp"></canvas></div>')}
+   ${card("s12","c-tp2","TM plan table","",`<div id="t-tmp">${table([{t:"TM",f:name},{t:"HQ",f:r=>esc(title(r.hq))},{t:"ABM",f:r=>esc(title(r.abm))},{t:"Target",n:1,f:r=>l(r,r.tgt)},{t:"Pri plan",n:1,f:r=>l(r,r.pp)},{t:"P Wk1",n:1,f:r=>l(r,r.p1)},{t:"P Wk2",n:1,f:r=>l(r,r.p2)},{t:"P Wk3",n:1,f:r=>l(r,r.p3)},{t:"P Wk4",n:1,f:r=>l(r,r.p4)},{t:"Sec plan",n:1,f:r=>l(r,r.sp)},{t:"S Wk1",n:1,f:r=>l(r,r.s1)},{t:"S Wk2",n:1,f:r=>l(r,r.s2)},{t:"S Wk3",n:1,f:r=>l(r,r.s3)},{t:"S Wk4",n:1,f:r=>l(r,r.s4)},{t:"Coll plan",n:1,f:r=>l(r,r.cp)}],rows,{h:620})}</div>`)}
   </div>`;
 };
-R.tmplan.after=()=>{const t=D.tmPlan.filter(r=>inReg(r)&&r.Period==="Month");const g=group(t,r=>r.TM);const ks=Object.keys(g).sort((a,b)=>sum(g[b].filter(x=>x.Metric==="Primary"),x=>x.Value)-sum(g[a].filter(x=>x.Metric==="Primary"),x=>x.Value));
-  mk("ch-tp",barCfg(ks.map(title),[{label:"Primary plan",data:ks.map(k=>Lnum(sum(g[k].filter(x=>x.Metric==="Primary"),x=>x.Value))),color:C.blue},{label:"Secondary plan",data:ks.map(k=>Lnum(sum(g[k].filter(x=>x.Metric==="Secondary"),x=>x.Value))),color:C.teal}],{thick:18}));};
+R.tmplan.after=()=>{const t=D.tmPlan.filter(r=>inReg(r)&&r.Period==="Month"&&!/\((ABM|Head)\)/i.test(r.TM));const g=group(t,r=>r.TM);const ks=Object.keys(g).sort((a,b)=>sum(g[b].filter(x=>x.Metric==="Primary"),x=>x.Value)-sum(g[a].filter(x=>x.Metric==="Primary"),x=>x.Value));
+  mk("ch-tp",barCfg(ks.map(title),[{label:"Target",data:ks.map(k=>Lnum(sum(g[k].filter(x=>x.Metric==="Target"),x=>x.Value))),color:C.yellow},{label:"Primary plan",data:ks.map(k=>Lnum(sum(g[k].filter(x=>x.Metric==="Primary"),x=>x.Value))),color:C.blue},{label:"Secondary plan",data:ks.map(k=>Lnum(sum(g[k].filter(x=>x.Metric==="Secondary"),x=>x.Value))),color:C.teal}],{thick:18}));};
 
 R.check=()=>{
   const tt=D.validation.totals,is=D.validation.issues;const ok=tt.filter(t=>String(t.Status).toUpperCase()==="MATCH").length;const open=is.filter(i=>String(i.Status).toUpperCase()==="OPEN").length;
