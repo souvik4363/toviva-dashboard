@@ -473,13 +473,13 @@ R.doctor=()=>{
 };
 
 R.team=()=>{
-  const s=sssM(); const bt=salesBy("TM",s); const by={};bt.forEach(x=>by[nm(x.k).toUpperCase()]=x);
+  const s=sssM(); const by={};salesBy("PosID",s.map(r=>({...r,PosID:(D.stkMap[r.Stockist_Code]||{}).PositionID}))).forEach(x=>by[x.k]=x);
   const pos=D.hierarchy.filter(h=>inReg(h)&&h.Status!=="UNMAPPED");
   const emp={};D.employees.forEach(e=>{if(e.PositionID)emp[e.PositionID]=e});
-  const rows=pos.map(h=>{const e=emp[h.PositionID]||{};const x=by[String(h.Holder||"").toUpperCase()]||{};return {region:h.Region,rsm:title(nm(h.RSM)),abm:h.Level==="TM"||h.Level==="STM"?title(nm(h.ABM)):"",lvl:h.Level,pos:h.PositionName,hq:h.HQ,holder:h.Status==="FILLED"?h.Holder:"",status:h.Status,doj:h.Status==="FILLED"?(e.DOJ||h.DOJ):"",sec:x.sec||0,pri:x.pri||0,lo:h.Level_Order}})
+  const rows=pos.map(h=>{const e=emp[h.PositionID]||{};const x=by[h.PositionID]||{};return {region:h.Region,rsm:title(nm(h.RSM)),abm:h.Level==="TM"||h.Level==="STM"?title(nm(h.ABM)):"",lvl:h.Level,pos:h.PositionName,hq:h.HQ,holder:h.Status==="FILLED"?h.Holder:"",status:h.Status,doj:h.Status==="FILLED"?(e.DOJ||h.DOJ):"",sec:x.sec||0,pri:x.pri||0,lo:h.Level_Order}})
     .sort((a,b)=>D.regionOrder.indexOf(a.region)-D.regionOrder.indexOf(b.region)||a.lo-b.lo||String(a.hq).localeCompare(b.hq));
   const filled=rows.filter(r=>r.status==="FILLED");
-  return `<div class="ptitle"><div><h2>Team Performance</h2><p>Field team by region, RSM and ABM · sales via each TM's mapped stockists (${monthLabel(D.latestMonth)})</p></div><input class="search" placeholder="Search name or HQ…" data-filter="t-tm"></div>
+  return `<div class="ptitle"><div><h2>Team Performance</h2><p>Field team by region, RSM and ABM · sales via each person's mapped stockists, including those an ABM handles directly (${monthLabel(D.latestMonth)})</p></div><input class="search" placeholder="Search name or HQ…" data-filter="t-tm"></div>
   <div class="kpis">${kpi("k-blue","Positions",rows.length)}${kpi("k-green","Filled",filled.length)}${kpi("k-red","Vacant",rows.length-filled.length)}${kpi("k-violet","Active TMs",activeTM(D.planMonth,REG),"in "+monthLabel(D.planMonth))}</div>
   <div class="grid g12" style="margin-top:18px">
    ${card("s6","c-tm1","Secondary sales by TM","Top 12",'<div class="chart tall"><canvas id="ch-tm-top"></canvas></div>')}
