@@ -145,6 +145,32 @@ tr.grp td{font-weight:600;background:#fbfcfe}
   .top .chip{display:none}
   .kpi .val{font-size:20px}
 }
+.pill{border:1px solid var(--line);background:#fff;color:#4b5873;border-radius:999px;padding:8px 16px;font:500 13px Poppins,sans-serif;cursor:pointer;transition:all .18s;display:inline-block}
+.pill:hover{border-color:var(--blue);color:var(--blue)}.pill.on{background:linear-gradient(90deg,#3b6ff5,#5b8cff);color:#fff;border-color:transparent;box-shadow:0 8px 18px rgba(59,111,245,.25)}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.sel.mon{background-color:var(--blue-soft);border-color:#cfdcff;color:#2d58d3;font-weight:600}
+.cmpbar{margin-top:22px;border-radius:22px;padding:22px 26px;background:linear-gradient(120deg,#fff 0%,#eef4ff 55%,#fff3e3 100%);box-shadow:var(--shadow);display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap}
+.cmpbar label,.filters label{display:block;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.sel.big{font-size:18px;font-weight:700;padding:11px 40px 11px 16px;background-color:#fff}.sel.big.b{color:#2d58d3;border-color:#cfdcff}
+.swap{width:44px;height:44px;border-radius:50%;border:0;background:#fff;box-shadow:var(--shadow);font-size:19px;color:var(--blue);cursor:pointer;transition:transform .3s;margin-bottom:3px}.swap:hover{transform:rotate(180deg)}
+.story{flex:1 1 100%;margin:4px 0 0;font-size:15px;line-height:1.7}
+.note{background:var(--yellow-soft);color:#7a5714;border-radius:14px;padding:11px 16px;font-size:12.5px;line-height:1.65;margin-top:14px}.s12>.note{margin-top:0}
+.filters{display:flex;gap:28px;flex-wrap:wrap;margin-top:6px}
+.duel{display:grid;grid-template-columns:92px 1fr 210px 1fr 92px 92px;gap:12px;align-items:center;padding:9px 0;border-bottom:1px dashed var(--line)}.duel:last-child{border-bottom:0}
+.duel .dn{text-align:center;font-weight:500;font-size:13px}.duel .dn span{margin-right:6px}.duel .dv{font-weight:700;font-size:15px}.duel .dv.l{text-align:right}.duel .dg{text-align:right}
+.duel .db{height:14px;border-radius:9px;background:#f3f6fb;min-width:0}.duel .db i{display:block;height:100%;border-radius:9px;background:#b9c6e6}.duel .db.l i{margin-left:auto}.duel .db.r i{background:linear-gradient(90deg,#3b6ff5,#7aa0ff)}
+.duel.dh{padding:0 0 6px;font-weight:600;color:#5a6782;font-size:13px}.duel.dh .db{background:none;height:auto}.duel.dh .db.l{text-align:right}
+@keyframes growx{from{transform:scaleX(0)}to{transform:none}}
+.movers{display:grid;gap:14px}.mh{margin:4px 0 6px;font-size:12.5px;color:#5a6782}.mover{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid #f1f4f9;font-size:13px}.mover span:first-child{flex:1}
+.gtiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}.gtile{background:#fff;border-radius:18px;padding:18px;box-shadow:var(--shadow);display:flex;gap:14px;align-items:flex-start}.gtile .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:21px;flex:0 0 46px}.gtile .l{font-size:12.5px;color:#5a6782;font-weight:500}.gtile .v{font-size:24px;font-weight:700}.gtile .s{font-size:12px;color:var(--muted);margin-top:3px}
+.sec{margin:28px 4px 12px;font-size:17px;font-weight:600}
+.road{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:26px;margin-top:8px}.rt{display:flex;justify-content:space-between;gap:10px;font-size:13px}.rt span{color:#5a6782}.rb{position:relative;height:16px;border-radius:9px;background:#eef2f8;margin:9px 0 12px}.rb i{display:block;height:100%;border-radius:9px;animation:growx .9s ease both;transform-origin:left}.rb em{position:absolute;top:-4px;width:3px;height:24px;border-radius:3px;background:#1f2a44}
+.rn{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.rn small{display:block;color:var(--muted);font-size:11px;line-height:1.35}.rn b{font-size:13.5px}
+.huns{display:grid;gap:16px}.hun{background:#f7f9fd;border-radius:14px;padding:12px 14px}.hun h4{margin:0;font-size:13px}.hun p{margin:2px 0 8px;font-size:12px;color:#5a6782}.hl{display:grid;grid-template-columns:125px 1fr 46px;gap:10px;align-items:center;font-size:12.5px;padding:3px 0}.hl b{text-align:right}
+.cvs{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}.cv{background:#f7f9fd;border-radius:16px;padding:16px;text-align:center}.cv p{margin:3px 0 12px;font-size:12px;color:var(--muted);min-height:34px}.cv.wait{border:1.5px dashed #d5deec;background:#fff}.rs{display:flex;justify-content:center;gap:18px}.rs small{display:block;margin-top:6px;color:#5a6782}
+.ring{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;margin:auto}.ring span{width:58px;height:58px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+@media (max-width:860px){.duel{grid-template-columns:1fr 1fr 74px;gap:6px 10px}.duel .dn{grid-column:1/-1;order:-1;text-align:left}.duel .db{display:none}.duel .dv.l{text-align:left}.duel .dv{font-size:14px}.duel.dh .db{display:block;text-align:left}.duel.dh .dv{display:none}.top{flex-wrap:wrap}.top .grow{flex:1 1 60%}.story{font-size:14px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
 <body>
@@ -161,6 +187,7 @@ tr.grp td{font-weight:600;background:#fbfcfe}
         <h1 id="ptitle">Executive Command Center</h1>
         <div class="sub" id="psub">Toviva Lifesciences · management dashboard · values in ₹ lakh (L)</div>
       </div>
+      <select class="sel mon" id="fMonth" aria-label="Month"></select>
       <select class="sel" id="fRegion" aria-label="Region"><option value="">All regions</option></select>
       <span class="chip"><span class="dot"></span><span id="upd">Loading…</span></span>
     </header>
@@ -174,11 +201,11 @@ tr.grp td{font-weight:600;background:#fbfcfe}
 <script>
 "use strict";
 const PAGES=[
- ["home","Home","home"],["exec","Executive Command Center","grid"],["region","Region Performance","map"],["hq","HQ Performance","pin"],
+ ["home","Home","home"],["exec","Executive Command Center","grid"],["compare","Compare Months","swap"],["growth","Company Growth","trend"],["region","Region Performance","map"],["hq","HQ Performance","pin"],
  ["product","Product Performance","box"],["doctor","Doctor Performance","steth"],["team","Team Performance","users"],
  ["collection","Collection Dashboard","wallet"],["vacancy","Vacancy Dashboard","seat"],["prod","Productivity Dashboard","bolt"],
  ["plan","Monthly Plan","target"],["tmplan","TM-wise Plan","list"],["check","Data Check","check"]];
-const ICONS={home:'<path d="M3 11 12 4l9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/>',grid:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',
+const ICONS={swap:'<path d="M7 4 3 8l4 4M3 8h13M17 12l4 4-4 4M21 16H8"/>',trend:'<path d="M3 17l6-6 4 4 8-9"/><path d="M15 6h6v6"/>',home:'<path d="M3 11 12 4l9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/>',grid:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',
 map:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/>',pin:'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
 box:'<path d="M21 8 12 3 3 8l9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8M12 13v8"/>',steth:'<path d="M6 3v6a5 5 0 0 0 10 0V3"/><path d="M11 14v2a4 4 0 0 0 8 0v-2"/><circle cx="19" cy="12" r="2"/>',
 users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14a5 5 0 0 1 5.5 5"/>',
@@ -211,22 +238,22 @@ function lookups(){
   D.prodMap={}; D.products.forEach(p=>{if(p.Product_Code)D.prodMap[p.Product_Code]=p});
   D.posMap={}; D.hierarchy.forEach(h=>D.posMap[h.PositionID]=h);
   D.regionOrder=D.regions.map(r=>r.Region);
-  const months=[...new Set(D.sss.map(r=>r.Month))].sort(); D.salesMonths=months; D.latestMonth=months[months.length-1];
-  const pm=[...new Set(D.plan.map(r=>r.Month))].sort(); D.planMonth=pm[pm.length-1];
+  const months=[...new Set(D.sss.map(r=>r.Month))].sort(); D.salesMonths=months;
+  D.months=[...new Set([D.sss,D.collection,D.plan,D.planActual].flat().map(r=>r.Month))].filter(Boolean).sort();
   D.sss.forEach(r=>{const s=D.stkMap[r.Stockist_Code]||{};r.HQ=s.HQ||"UNMAPPED";r.Region=s.Region||"Unmapped";r.RSM=s.RSM;r.ABM=s.ABM;r.TM=s.TM;r.StkName=s.Stockist_Name||r.Stockist_Code});
   const reg=h=>(D.hqMap[h]||{}).Region||"Unmapped";
   ["collection","plan","planActual","target","tmPlan"].forEach(k=>D[k].forEach(r=>r.Region=reg(r.HQ)));
   D.vacancy.forEach(v=>{const p=D.posMap[v.PositionID]||{};Object.assign(v,{Region:p.Region,HQ:p.HQ,Level:p.Level,PositionName:p.PositionName,Holder:p.Holder,RSM:p.RSM,ABM:p.ABM})});
 }
 const inReg=r=>!REG||r.Region===REG;
-const sssM=()=>D.sss.filter(r=>r.Month===D.latestMonth&&inReg(r));
+const sssM=()=>salesRows(D.latestMonth).filter(inReg);
 const hqRegionOk=h=>!REG||(D.hqMap[h]||{}).Region===REG;
 
 function activeTM(endISO,region){
   const e=new Date(endISO+"T00:00:00"); const cut=new Date(e.getFullYear(),e.getMonth(),20);
   const eom=new Date(e.getFullYear(),e.getMonth()+1,0);
   return D.employees.filter(x=>["TM","STM"].includes(x.Level)&&x.DOJ&&new Date(x.DOJ+"T00:00:00")<cut&&
-    (x.Status==="ACTIVE"||(x.DOL&&new Date(x.DOL+"T00:00:00")>eom))&&(!region||((D.posMap[x.PositionID]||{}).Region||(D.hqMap[x.HQ]||{}).Region)===region)).length;
+    ((x._s||x.Status)==="ACTIVE"||(x.DOL&&new Date(x.DOL+"T00:00:00")>eom))&&(!region||((D.posMap[x.PositionID]||{}).Region||(D.hqMap[x.HQ]||{}).Region)===region)).length;
 }
 function vacSnap(){const ds=[...new Set(D.vacancy.map(v=>v.Snapshot_Date))].sort();return D.vacancy.filter(v=>v.Snapshot_Date===ds[ds.length-1]&&inReg(v))}
 function planOf(metric,period){return sum(D.plan.filter(r=>r.Month===D.planMonth&&r.Metric===metric&&r.Period===(period||"Month")&&inReg(r)),r=>r.Plan_Value)}
@@ -269,10 +296,200 @@ function table(cols,rows,opt={}){
 }
 function bar(v,max){return `<div class="bar"><i style="width:${max?Math.max(2,Math.min(100,v/max*100)):0}%"></i></div>`}
 
-function salesBy(key,rows){const g=group(rows,r=>r[key]);return Object.entries(g).map(([k,a])=>({k,pri:sum(a,r=>r.Primary_Value),sec:sum(a,r=>r.Secondary_Value),open:sum(a,r=>r.Opening_Value),close:sum(a,r=>r.Closing_Value),stk:new Set(a.filter(r=>n(r.Secondary_Value)>0).map(r=>r.Stockist_Code)).size,su:sum(a,r=>r.Secondary_Units),pu:sum(a,r=>r.Primary_Units)}))}
+function salesBy(key,rows){const g=group(rows,r=>r[key]);return Object.entries(g).map(([k,a])=>({k,pri:sum(a,r=>r.Primary_Value),sec:sum(a,r=>r.Secondary_Value),open:sum(a,r=>r.Opening_Value),close:sum(a,r=>r.Closing_Value),stk:new Set(a.filter(r=>r.Stockist_Code&&n(r.Secondary_Value)>0).map(r=>r.Stockist_Code)).size,su:sum(a,r=>r.Secondary_Units),pu:sum(a,r=>r.Primary_Units)}))}
 
 // ---------- pages ----------
 const R={};
+// ---------- months: every page follows the Month dropdown ----------
+let SELM=null;
+const hasStmt=M=>D.salesMonths.includes(M||D.latestMonth);
+const hasPlan=M=>D.plan.some(r=>r.Month===(M||D.planMonth));
+const prevOf=M=>{const i=D.months.indexOf(M);return i>0?D.months[i-1]:null};
+const eomOf=M=>{const d=new Date(M+"T00:00:00");return new Date(d.getFullYear(),d.getMonth()+1,0)};
+const isoD=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+// Last day covered by the daily ABM reports, if it falls inside month M
+function thru(M){const t=D.meta.actualsThrough;if(!t)return null;const d=new Date(t);return !isNaN(d)&&isoD(d).slice(0,7)===M.slice(0,7)?d:null}
+const partial=M=>{const t=thru(M);return !!t&&!hasStmt(M)&&t<eomOf(M)};
+const daysOf=M=>partial(M)?thru(M).getDate():eomOf(M).getDate();
+const tillTxt=M=>partial(M)?" till "+D.meta.actualsThrough:"";
+const srcTxt=M=>hasStmt(M)?"stockist statements":"daily ABM reports"+tillTxt(M);
+// Sales rows of a month: stockist statements when loaded, otherwise HQ totals from the daily ABM reports
+function salesRows(M){
+  if(hasStmt(M))return D.sss.filter(r=>r.Month===M);
+  const by={};D.planActual.filter(r=>r.Month===M&&r.Metric!=="Collection").forEach(r=>{const h=D.hqMap[r.HQ]||{};const x=by[r.HQ]=by[r.HQ]||{Month:M,HQ:r.HQ,Region:r.Region,RSM:h.RSM,Primary_Value:0,Secondary_Value:0,byHQ:1};x[r.Metric+"_Value"]+=n(r.Actual_Value)});
+  return Object.values(by);
+}
+function collRows(M){
+  const f=D.collection.filter(r=>r.Month===M);if(f.length)return f;
+  const by={};D.planActual.filter(r=>r.Month===M&&r.Metric==="Collection").forEach(r=>{const x=by[r.HQ]=by[r.HQ]||{Month:M,HQ:r.HQ,Region:r.Region,Collection_Value:0};x.Collection_Value+=n(r.Actual_Value)});
+  return Object.values(by);
+}
+const collM=()=>collRows(D.latestMonth).filter(inReg);
+// Who was in post at the end of month M, from joining and leaving dates
+const inPost=(e,M)=>{const eom=isoD(eomOf(M));return !(e.DOJ&&e.DOJ>eom)&&(e._s==="ACTIVE"||!!(e.DOL&&e.DOL>eom))};
+function setMonth(M){
+  SELM=M;D.latestMonth=M;D.planMonth=M;
+  D.employees.forEach(e=>{if(!e._s)e._s=e.Status;e.Status=inPost(e,M)?"ACTIVE":"LEFT"});
+  const at={};D.employees.forEach(e=>{if(e.PositionID&&e.Status==="ACTIVE")at[e.PositionID]=e});
+  D.hierarchy.forEach(h=>{if(h.Status==="UNMAPPED")return;const e=at[h.PositionID];h.Status=e?"FILLED":"VACANT";h.Holder=e?e.Employee:null;h.DOJ=e?e.DOJ:null});
+  D.vacancy.forEach(v=>{const e=at[v.PositionID];v.Filled=e?n(v.Sanctioned):0;v.Vacant=n(v.Sanctioned)-v.Filled;v.Holder=e?e.Employee:null});
+}
+const covOf=x=>hasStmt()&&x.sec?x.close/x.sec*30:null;
+const stT=v=>hasStmt()?v:"–";
+const clT=v=>hasStmt()?L(v):"–";
+const goMonth=(M,t)=>`<button class="pill on" data-month="${M}">${t}</button>`;
+function lastStmt(){const a=D.salesMonths;return a[a.length-1]}
+function waitBox(what){return `<div class="empty" style="padding:36px 16px;height:100%"><div><div class="big">⏳</div><b style="color:#1f2a44">${what} for ${monthLabel(SELM)} not available yet</b><p style="margin:6px 0 14px">It needs the ${monthLabel(SELM)} stockist statements. Until they are loaded, sales come from the daily ABM reports, which are by HQ only.</p>${lastStmt()?goMonth(lastStmt(),"See "+monthLabel(lastStmt())):""}</div></div>`}
+function noPlanPage(ttl){const pm=[...new Set(D.plan.map(r=>r.Month))].sort().pop();const s=sssM(),c=collM();
+  return `<div class="ptitle"><div><h2>${ttl} · ${monthLabel(SELM)}</h2><p>No plan was loaded for ${monthLabel(SELM)}, so there is nothing to measure against. Actual figures are below.</p></div></div>
+  <div class="kpis">${kpi("k-blue","Primary sales",L(sum(s,r=>r.Primary_Value)),monthLabel(SELM),"pri")}${kpi("k-teal","Secondary sales",L(sum(s,r=>r.Secondary_Value)),monthLabel(SELM),"sec")}${kpi("k-green","Collection",L(sum(c,r=>r.Collection_Value)),monthLabel(SELM),"coll")}</div>
+  <div class="card" style="margin-top:18px"><div class="empty"><div><div class="big">🎯</div><b style="color:#1f2a44">Plans start from ${monthLabel(pm)}</b><p style="margin:6px 0 14px">Choose that month to see plan vs achieved.</p>${goMonth(pm,"See "+monthLabel(pm)+" plan")}</div></div></div>`}
+
+// ---------- comparison helpers ----------
+const MET={Primary:{c:C.blue,f:"pri"},Secondary:{c:C.teal,f:"sec"},Collection:{c:C.orange,f:"coll"}};
+const CMP={a:null,b:null,metric:"Secondary",dim:"Region",mode:"total"};
+const regOK=r=>!REG||r.Region===REG;
+function facts(M){
+  const s=salesRows(M).filter(regOK),c=collRows(M).filter(regOK),pri=sum(s,r=>r.Primary_Value),sec=sum(s,r=>r.Secondary_Value),coll=sum(c,r=>r.Collection_Value);
+  const emp=D.employees.filter(e=>inPost(e,M)&&(!REG||regOfEmp(e)===REG)),field=emp.filter(e=>["TM","STM"].includes(e.Level)).length,tm=activeTM(M,REG);
+  const snap=D.vacancy.filter(regOK),sanc=sum(snap,v=>v.Sanctioned),pos=new Set(D.employees.filter(e=>inPost(e,M)&&e.PositionID).map(e=>e.PositionID)),fill=snap.filter(v=>pos.has(v.PositionID)).length;
+  const pl=m=>sum(D.plan.filter(r=>r.Month===M&&r.Metric===m&&r.Period==="Month"&&regOK(r)),r=>r.Plan_Value);
+  const hq=group(s,r=>r.HQ);const hqSell=Object.values(hq).filter(a=>sum(a,r=>r.Secondary_Value)>0).length;
+  return {M,pri,sec,coll,people:emp.length,field,tm,sanc,fill,vac:sanc-fill,ypm:tm?sec/tm:0,hqSell,plan:{Primary:pl("Primary"),Secondary:pl("Secondary"),Collection:pl("Collection")},days:daysOf(M),
+    joined:D.employees.filter(e=>e.DOJ&&e.DOJ.slice(0,7)===M.slice(0,7)&&(!REG||regOfEmp(e)===REG)).length};
+}
+const grow=(a,b)=>a?(b-a)/Math.abs(a)*100:null;
+function gBadge(a,b,lowGood){const g=grow(a,b);if(g==null)return b?'<span class="badge b-b">new</span>':'<span class="badge b-m">–</span>';if(Math.abs(g)<.05)return '<span class="badge b-m">same</span>';const good=lowGood?g<0:g>0;return `<span class="badge ${good?"b-g":"b-r"}">${g>0?"▲":"▼"} ${Math.abs(g).toFixed(1)}%</span>`}
+function vsPrev(f){const p=prevOf(SELM);if(!p)return "";const a=facts(p)[f],b=facts(SELM)[f];return ` ${gBadge(a,b)} vs ${monthLabel(p)}${partial(SELM)?" · so far":""}`}
+// Value of one metric split by Region / HQ / Product / Stockist. null = that month has no such split yet
+function split(M,dim,metric){
+  const needStmt=dim==="Product"||dim==="Stockist";
+  if(metric==="Collection"){if(needStmt)return null;const o={};collRows(M).filter(regOK).forEach(r=>{const k=r[dim];o[k]=(o[k]||0)+n(r.Collection_Value)});return o}
+  if(needStmt&&!hasStmt(M))return null;
+  const o={};salesRows(M).filter(regOK).forEach(r=>{const k=dim==="Product"?((D.prodMap[r.Product_Code]||{}).Product_Name||r.Product_Code):dim==="Stockist"?title(r.StkName):r[dim];o[k]=(o[k]||0)+n(r[metric+"_Value"])});return o;
+}
+const dimLab=(d,k)=>d==="HQ"?(/^UNMAPPED/i.test(k)?"Not mapped to an HQ":title(k)):k;
+function cmpRows(dim,metric){
+  const da=CMP.mode==="day"?daysOf(CMP.a):1,db=CMP.mode==="day"?daysOf(CMP.b):1;const A=split(CMP.a,dim,metric),B=split(CMP.b,dim,metric);
+  const ks=[...new Set(Object.keys(A||{}).concat(Object.keys(B||{})))];
+  return {noA:!A,noB:!B,rows:ks.map(k=>({k,a:A?n(A[k])/da:null,b:B?n(B[k])/db:null})).filter(r=>r.a||r.b)};
+}
+const unit=()=>CMP.mode==="day"?" a day":"";
+const mv=v=>CMP.mode==="day"?rs(v):L(v);
+function caveat(a,b,tip){const t=[];[a,b].forEach(M=>{if(partial(M))t.push(`<b>${monthLabel(M)} is not complete</b>: figures run till ${esc(D.meta.actualsThrough)} (${daysOf(M)} of ${eomOf(M).getDate()} days). ${tip||"Use <b>Daily average</b> for a fair comparison."}`)});
+  if(hasStmt(a)!==hasStmt(b)){const s=hasStmt(a)?a:b,d=hasStmt(a)?b:a;const rep=new Set(D.sss.filter(r=>r.Month===s).map(r=>r.Stockist_Code)).size,ms=D.stockists.filter(x=>!/UNMAPPED/i.test(x.HQ||"")).length;t.push(`${monthLabel(s)} sales come from stockist statements (${rep} received, ${ms} stockists in the master list); ${monthLabel(d)} sales come from the daily ABM reports.`)}
+  return t.length?`<div class="note">${t.join("<br>")}</div>`:""}
+
+// ---------- page: compare months ----------
+R.compare=()=>{
+  const opt=v=>D.months.map(m=>`<option value="${m}" ${m===v?"selected":""}>${monthLabel(m)}</option>`).join("");
+  const A=facts(CMP.a),B=facts(CMP.b),la=monthLabel(CMP.a),lb=monthLabel(CMP.b),day=CMP.mode==="day";
+  const fl=(x,f)=>day?x[f]/x.days:x[f];
+  const lines=[["💰","Primary sales","pri",1],["🛒","Secondary sales","sec",1],["🏦","Collection","coll",1],["⚡","Secondary per TM (YPM)","ypm",1],["👥","People in post","people",0],["🧑‍⚕️","Field team (TM / STM)","field",0],["📍","HQs with secondary sales","hqSell",0],["🪑","Vacant posts","vac",0,1]].map(([ic,t,f,money,low])=>{
+    const a=money?fl(A,f):A[f],b=money?fl(B,f):B[f],mx=Math.max(a,b)||1;const show=v=>money?(day||f==="ypm"?rs(v):L(v)):v;
+    return `<div class="duel"><div class="dv l">${show(a)}</div><div class="db l"><i style="width:${a/mx*100}%"></i></div><div class="dn"><span>${ic}</span>${t}${money&&day?" / day":""}</div><div class="db r"><i style="width:${b/mx*100}%"></i></div><div class="dv">${show(b)}</div><div class="dg">${gBadge(a,b,low)}</div></div>`}).join("");
+  const word=f=>{const g=grow(fl(A,f),fl(B,f));return g==null?"has no base to compare":Math.abs(g)<.05?"is level":(g>0?"is up ":"is down ")+`<b style="color:${g>0?"#2f8a24":"#c43543"}">${Math.abs(g).toFixed(1)}%</b>`};
+  const pill=(k,v,t)=>`<button class="pill ${CMP[k]===v?"on":""}" data-cmp="${k}" data-v="${v}">${t||v}</button>`;
+  const dims=["Region","HQ","Product","Stockist"],mets=["Primary","Secondary","Collection"];
+  const same=CMP.a===CMP.b;const main=cmpRows(CMP.dim,CMP.metric);const miss=[main.noA?la:"",main.noB?lb:""].filter(Boolean);
+  const collProd=CMP.metric==="Collection"&&(CMP.dim==="Product"||CMP.dim==="Stockist");
+  const pl={Region:"regions",HQ:"HQs",Product:"products",Stockist:"stockists"}[CMP.dim];
+  let body;
+  if(collProd)body=card("s12","c-cm2",`Collection by ${CMP.dim.toLowerCase()}`,"",`<div class="empty"><div><div class="big">🏦</div><b style="color:#1f2a44">Collection is recorded by HQ only</b><p>Choose Region or HQ above to compare collection.</p></div></div>`);
+  else{
+    const both=!miss.length;const mv2=main.rows.filter(r=>r.a!=null&&r.b!=null).map(r=>({...r,d:r.b-r.a}));
+    const list=(a,t,ic,bg)=>`<div><h4 class="mh">${ic} ${t}</h4>${a.length?a.map(r=>`<div class="mover"><span>${esc(dimLab(CMP.dim,r.k))}</span><b style="color:${r.d>0?"#2f8a24":"#c43543"}">${r.d>0?"+":"−"}${mv(Math.abs(r.d))}</b>${gBadge(r.a,r.b)}</div>`).join(""):'<p class="hint">None</p>'}</div>`;
+    const up=mv2.filter(r=>r.d>0).sort((a,b)=>b.d-a.d).slice(0,5),dn=mv2.filter(r=>r.d<0).sort((a,b)=>a.d-b.d).slice(0,5);
+    const wait=both?"":`<div class="note">${CMP.dim}-wise figures are <b>not available yet for ${miss.join(" and ")}</b>, because the stockist statements are not loaded. ${miss.length<2?"Only the other month is shown; the comparison fills in by itself when they are added.":""}</div>`;
+    const cols=[{t:CMP.dim,f:r=>`<b>${esc(dimLab(CMP.dim,r.k))}</b>`}];
+    const dm=CMP.dim==="Region"||CMP.dim==="HQ"?mets:["Primary","Secondary"];const T={},tot={_cls:"tot",k:"Total"};
+    dm.forEach(m=>{const x=cmpRows(CMP.dim,m);x.rows.forEach(r=>{(T[r.k]=T[r.k]||{k:r.k})[m]=r});tot[m]={a:x.noA?null:sum(x.rows,r=>r.a),b:x.noB?null:sum(x.rows,r=>r.b)};
+      const z=v=>v==null?"–":mv(v);const g=(r,s)=>r[m]?z(r[m][s]):(s==="a"?x.noA:x.noB)?"–":mv(0);
+      cols.push({t:`${m} ${la.split("-")[0]}`,n:1,f:r=>g(r,"a")},{t:`${m} ${lb.split("-")[0]}`,n:1,f:r=>g(r,"b")},{t:"Growth",n:1,f:r=>r[m]&&r[m].a!=null&&r[m].b!=null?gBadge(r[m].a,r[m].b):'<span class="badge b-m">–</span>'})});
+    const rows=Object.values(T).sort((x,y)=>{const v=r=>r[CMP.metric]?Math.max(n(r[CMP.metric].a),n(r[CMP.metric].b)):0;return v(y)-v(x)});
+    const hqn=CMP.dim==="HQ"&&[CMP.a,CMP.b].some(M=>!hasStmt(M))&&!same?`<div class="s12"><div class="note">Read single HQs with care: in ${[CMP.a,CMP.b].filter(M=>!hasStmt(M)).map(monthLabel).join(" and ")}, ABM totals are exact, but the split between HQs under the same ABM is partly an allocation. The region view is firm.</div></div>`:"";
+    body=(wait?`<div class="s12">${wait}</div>`:"")+hqn+
+     card(both?"s7":"s12","c-cm2",`${CMP.metric} by ${CMP.dim==="HQ"?"HQ":CMP.dim.toLowerCase()}: ${la} vs ${lb}`,main.rows.length>12?"Top 12 shown; the table has all":"",'<div class="chart tall"><canvas id="ch-cm-bar"></canvas></div>')+
+     (both?card("s5","c-cm3","Who moved the most",`Change in ${CMP.metric.toLowerCase()}, ${la} to ${lb}`,`<div class="movers">${list(up,"Biggest gains","🚀")}${list(dn,"Biggest drops","🔻")}</div>`)+
+       card("s12","c-cm4",`Growth bridge: how ${CMP.metric.toLowerCase()} went from ${la} to ${lb}`,`Green ${pl} added, red ${pl} took away`,'<div class="chart tall"><canvas id="ch-cm-br"></canvas></div>'):"")+
+     card("s12","c-cm5",`Full comparison: all ${pl}`,`${dm.join(", ")} side by side · click a heading to sort`,`<input class="search" placeholder="Search…" data-filter="t-cm" style="margin-bottom:12px"><div id="t-cm">${table(cols,rows.length?rows.concat([tot]):[],{h:560})}</div>`);
+  }
+  return `<div class="cmpbar">
+    <div class="cbm"><label>Month</label><select class="sel big a" data-cmpsel="a">${opt(CMP.a)}</select></div>
+    <button class="swap" data-swap="1" title="Swap months" aria-label="Swap months">⇄</button>
+    <div class="cbm"><label>Compare with</label><select class="sel big b" data-cmpsel="b">${opt(CMP.b)}</select></div>
+    <div class="cbt"><label>Show as</label><div class="pills">${pill("mode","total","Month total")}${pill("mode","day","Daily average")}</div></div>
+    <p class="story">${same?"Choose two different months to compare.":`From <b>${la}</b> to <b>${lb}</b>${day?", per day":""}: primary ${word("pri")}, secondary ${word("sec")} and collection ${word("coll")}. The team went from <b>${A.people}</b> to <b>${B.people}</b> people in post.`}</p>
+  </div>${caveat(CMP.a,CMP.b,CMP.mode==="day"?"You are seeing daily averages, so the months compare fairly.":"")}
+  <div class="grid g12" style="margin-top:18px">
+   ${card("s12","c-cm1","Head to head",`${la} on the left, ${lb} on the right`,`<div class="duels"><div class="duel dh"><div class="dv l"></div><div class="db l">${la}</div><div class="dn"></div><div class="db r">${lb}</div><div class="dv"></div><div class="dg">Growth</div></div>${lines}</div>`)}
+   <div class="s12 filters"><div><label>Compare</label><div class="pills">${dims.map(d=>pill("dim",d)).join("")}</div></div><div><label>By</label><div class="pills">${mets.map(m=>pill("metric",m)).join("")}</div></div></div>
+   ${body}
+  </div>`;
+};
+const cmpCols=["#b9c6e6",C.blue];
+R.compare.after=()=>{
+  const x=cmpRows(CMP.dim,CMP.metric),day=CMP.mode==="day",la=monthLabel(CMP.a),lb=monthLabel(CMP.b);const V=v=>day?Math.round(v):Lnum(v);const fmt=day?v=>"₹"+(+v).toLocaleString("en-IN"):null;
+  const r=x.rows.slice().sort((p,q)=>Math.max(n(q.a),n(q.b))-Math.max(n(p.a),n(p.b)));const top=r.slice(0,12);
+  const sets=[];if(!x.noA)sets.push({label:la+unit(),data:top.map(i=>V(i.a)),backgroundColor:cmpCols[0]});if(!x.noB)sets.push({label:lb+unit(),data:top.map(i=>V(i.b)),backgroundColor:cmpCols[1]});
+  mk("ch-cm-bar",barCfg(top.map(i=>dimLab(CMP.dim,i.k)),sets,{h:CMP.dim==="Product"||CMP.dim==="Stockist",thick:24,fmt}));
+  if(x.noA||x.noB)return;
+  const a0=sum(r,i=>i.a),b0=sum(r,i=>i.b);let mvz=r.map(i=>({k:dimLab(CMP.dim,i.k),d:i.b-i.a})).filter(i=>i.d).sort((p,q)=>Math.abs(q.d)-Math.abs(p.d));
+  if(mvz.length>10){const o=mvz.slice(9);mvz=mvz.slice(0,9).concat([{k:"Others",d:sum(o,i=>i.d)}])}
+  mvz.sort((p,q)=>q.d-p.d);let run=a0;const lab=[la],dat=[[0,a0]],col=[cmpCols[0]],del=[a0];
+  mvz.forEach(i=>{lab.push(i.k);dat.push([run,run+i.d]);col.push(i.d>0?C.green:C.red);del.push(i.d);run+=i.d});lab.push(lb);dat.push([0,b0]);col.push(cmpCols[1]);del.push(b0);
+  const k=day?1:1e5,cfg=barCfg(lab,[{label:CMP.metric,data:dat.map(d=>[d[0]/k,d[1]/k]),backgroundColor:col,borderSkipped:false,borderRadius:6}],{thick:46,fmt:fmt||undefined});
+  if(!day)cfg.options.scales.y.ticks.callback=v=>"₹"+v+"L";
+  cfg.options.plugins.tooltip.callbacks.label=c=>{const i=c.dataIndex,d=del[i];return i===0||i===del.length-1?` ${mv(d)}${unit()}`:` ${d>0?"+":"−"}${mv(Math.abs(d))}${unit()}`};
+  cfg.plugins=[{id:"lbl",afterDatasetsDraw(ch){const{ctx}=ch;ctx.save();ctx.font="600 11px Poppins, sans-serif";ctx.textAlign="center";ch.getDatasetMeta(0).data.forEach((b,i)=>{const d=del[i],e=i===0||i===del.length-1;ctx.fillStyle=e?"#1f2a44":d>0?"#2f8a24":"#c43543";const t=day?Math.round(Math.abs(d)).toLocaleString("en-IN"):(Math.abs(d)/1e5).toFixed(2);ctx.fillText((e?"":d>0?"+":"−")+t,b.x,Math.min(b.y,b.base)-6)});ctx.restore()}}];
+  cfg.options.layout={padding:{top:18}};mk("ch-cm-br",cfg);
+};
+
+// ---------- page: company growth ----------
+R.growth=()=>{
+  const F=D.months.map(facts),cu=F[F.length-1],pv=F[F.length-2]||cu,lc=monthLabel(cu.M),lp=monthLabel(pv.M);
+  const pd=(x,f)=>x[f]/x.days;
+  const big=(ic,bg,t,v,a,b,s)=>`<div class="gtile"><div class="ic" style="background:${bg}">${ic}</div><div><div class="l">${t}</div><div class="v">${v}</div><div class="s">${gBadge(a,b)} ${s}</div></div></div>`;
+  // Road to month end
+  const pm=hasPlan(SELM)?SELM:[...new Set(D.plan.map(r=>r.Month))].sort().pop();let road="";
+  if(pm){const x=facts(pm),eom=eomOf(pm).getDate(),left=partial(pm)?eom-x.days:0;const act={Primary:x.pri,Secondary:x.sec,Collection:x.coll};
+    road=card("s12","c-gr2",`Road to the ${monthLabel(pm)} plan`,left?`${left} days left after ${esc(D.meta.actualsThrough)} · what each day must bring to reach the plan`:"Month closed",`<div class="road">${Object.keys(act).map(m=>{const a=act[m],p=x.plan[m];if(!p)return "";const now=a/x.days,need=left?Math.max(p-a,0)/left:0,end=left?a+now*left:a;
+      return `<div class="rd"><div class="rt"><b>${m}</b><span>${L(a)} of ${L(p)} · ${P(a,p)}</span></div><div class="rb"><i style="width:${Math.min(100,a/p*100)}%;background:${MET[m].c}"></i>${left?`<em style="left:${Math.min(100,end/p*100)}%" title="Expected at today's pace"></em>`:""}</div>${left?`<div class="rn"><div><small>Daily average so far</small><b>${rs(now)}</b></div><div><small>Needed each day now</small><b style="color:#c43543">${rs(need)}</b></div><div><small>Month end at this pace</small><b>${L(end)} (${P(end,p)})</b></div></div>`:""}</div>`}).join("")}</div>`)}
+  // Conversions
+  const ring=(v,col)=>{const p=v==null?0:Math.min(100,v);return `<div class="ring" style="background:conic-gradient(${col} ${p*3.6}deg,#eef2f8 0)"><span>${v==null?"–":v.toFixed(0)+"%"}</span></div>`};
+  const st=M=>{if(!hasStmt(M))return null;const ms=D.stockists.filter(x=>!/UNMAPPED/i.test(x.HQ||"")&&regOK(x)).map(x=>x.Stockist_Code);const s=new Set(D.sss.filter(r=>r.Month===M&&n(r.Secondary_Value)>0).map(r=>r.Stockist_Code));return pct(ms.filter(c=>s.has(c)).length,ms.length)};
+  const conv=[["Cash conversion","Collection as % of secondary sales",x=>pct(x.coll,x.sec),C.orange],["Re-order rate","Primary as % of secondary sales",x=>pct(x.pri,x.sec),C.blue],["Plan conversion","Secondary achieved as % of plan",x=>x.plan.Secondary?pct(x.sec,x.plan.Secondary):null,C.violet],["Stockist conversion","Stockists with secondary sales, of all in the master list",x=>st(x.M),C.teal],["Position fill rate","Posts filled, of all sanctioned",x=>pct(x.fill,x.sanc),C.green]];
+  const last=F.slice(-2);
+  const cc=conv.map(([t,s,f,col])=>`<div class="cv"><b>${t}</b><p>${s}</p><div class="rs">${last.map(x=>`<div>${ring(f(x),col)}<small>${monthLabel(x.M)}</small></div>`).join("")}</div></div>`).join("")+
+    `<div class="cv wait"><b>Doctor conversion</b><p>Doctors converted, CRM and deal</p><div class="empty" style="padding:14px 6px"><div><div class="big" style="font-size:30px">🩺</div>Waiting for doctor data</div></div></div>`;
+  const h100=last.map(x=>{const c=pct(x.coll,x.sec)||0,r=pct(x.pri,x.sec)||0;return `<div class="hun"><h4>${monthLabel(x.M)}</h4><p>For every <b>₹100</b> stockists sold to chemists:</p><div class="hl"><span>🏦 They paid us</span><div class="bar"><i style="width:${Math.min(100,c)}%;background:${C.orange}"></i></div><b>₹${c.toFixed(0)}</b></div><div class="hl"><span>📦 They re-ordered</span><div class="bar"><i style="width:${Math.min(100,r)}%;background:${C.blue}"></i></div><b>₹${r.toFixed(0)}</b></div></div>`}).join("");
+  return `<div class="ptitle"><div><h2>Company Growth</h2><p>Money, people and conversions, month by month${REG?" · "+esc(REG):""}</p></div><a class="pill on" href="#compare">Compare two months ⇄</a></div>
+  <div class="gtiles">${big("📦","var(--blue-soft)","Primary per day",rs(pd(cu,"pri")),pd(pv,"pri"),pd(cu,"pri"),"vs "+lp)}${big("🛒","var(--teal-soft)","Secondary per day",rs(pd(cu,"sec")),pd(pv,"sec"),pd(cu,"sec"),"vs "+lp)}${big("🏦","var(--orange-soft)","Collection per day",rs(pd(cu,"coll")),pd(pv,"coll"),pd(cu,"coll"),"vs "+lp)}${big("👥","var(--violet-soft)","People in post",cu.people,pv.people,cu.people,"from "+pv.people+" in "+lp)}</div>
+  ${caveat(pv.M,cu.M,"The four cards above use daily averages, so the two months compare fairly.")}
+  <h3 class="sec">💰 Growth in money</h3>
+  <div class="grid g12">
+   ${card("s7","c-gr1","Monthly primary, secondary and collection","Month totals"+(partial(cu.M)?" · "+lc+" till "+esc(D.meta.actualsThrough):""),'<div class="chart"><canvas id="ch-gr-m"></canvas></div>')}
+   ${card("s5","c-gr3","What happens to ₹100 of sales","Are we being paid, and are stockists buying again?",`<div class="huns">${h100}</div>`)}
+   ${road}
+  </div>
+  <h3 class="sec">👥 Growth in people</h3>
+  <div class="grid g12">
+   ${card("s6","c-gr4","Team size by region","People in post at month end; office staff not included",'<div class="chart"><canvas id="ch-gr-p"></canvas></div>')}
+   ${card("s6","c-gr5","When today's team joined",`Joining month of the people in post in ${lc}`,'<div class="chart"><canvas id="ch-gr-j"></canvas></div>')}
+   <div class="s12"><div class="note">People figures use joining and leaving dates in the employee master. Two people who worked in November and then left are no longer in the master list, so the November team is shown 2 lower than it was.</div></div>
+  </div>
+  <h3 class="sec">🔄 Growth in conversions</h3>
+  <div class="card" id="c-gr6"><div class="cvs">${cc}</div></div>`;
+};
+R.growth.after=()=>{
+  const F=D.months.map(facts),lab=F.map(x=>monthLabel(x.M));
+  mk("ch-gr-m",F.length>3?areaCfg(lab,Object.entries(MET).map(([m,x])=>({label:m,data:F.map(f=>Lnum(f[x.f])),color:x.c}))):barCfg(lab,Object.entries(MET).map(([m,x])=>({label:m,data:F.map(f=>Lnum(f[x.f])),color:x.c})),{thick:54}));
+  const rg=D.regionOrder.filter(r=>!REG||r===REG),two=D.months.slice(-2);
+  mk("ch-gr-p",barCfg(rg,two.map((M,i)=>({label:monthLabel(M),data:rg.map(r=>D.employees.filter(e=>inPost(e,M)&&regOfEmp(e)===r).length),color:two.length>1?cmpCols[i]:C.blue})),{fmt:v=>v}));
+  const M=D.months[D.months.length-1],g=group(D.employees.filter(e=>inPost(e,M)&&e.DOJ&&(!REG||regOfEmp(e)===REG)),e=>e.DOJ.slice(0,7)+"-01"),ks=Object.keys(g).sort();
+  mk("ch-gr-j",barCfg(ks.map(monthLabel),[{label:"Joined",data:ks.map(k=>g[k].length),color:C.violet}],{fmt:v=>v}));
+};
+
 R.home=()=>{
   const E=D.employees, act=E.filter(e=>e.Status==="ACTIVE"&&(!REG||regOfEmp(e)===REG));
   const offices=(D.company.offices||[]).filter(o=>!REG||o.region===REG); const office=sum(offices,o=>o.staff); const allStates=D.company.states||[];
@@ -295,19 +512,19 @@ R.home=()=>{
     <p>Empowering Life, Elevating Care. A growing pharmaceutical company operating in <b>${allStates.length} states</b> (${allStates.join(" and ")}) with <b>${(D.company.offices||[]).length} offices</b> in ${(D.company.offices||[]).map(o=>o.city).join(" and ")}, ${act.length+office} people including ${field.length} field colleagues, ${hqs.length} headquarters and ${st.master} stockists. Click any tile below for details.</p></div></div>
   <div class="tiles">
     ${tile("👥","var(--blue-soft)",act.length+office,"Total employees",`${field.length} field · ${mgr.length} managers · ${lead.length} leadership · ${office} office`,homeDefs.emp())}
-    ${tile("🧑‍⚕️","var(--teal-soft)",field.length,"Field force",`TMs and STMs active now`,homeDefs.field())}
+    ${tile("🧑‍⚕️","var(--teal-soft)",field.length,"Field force",`TMs and STMs in post, ${monthLabel(SELM)}`,homeDefs.field())}
     ${tile("🧭","var(--violet-soft)",mgr.length+lead.length,"Leadership & managers",`${lead.length} senior · ${mgr.filter(m=>m.Level==="RSM").length} RSM · ${mgr.filter(m=>m.Level==="ABM").length} ABM`,homeDefs.org())}
     ${tile("🗺️","var(--sky-soft,#e3f4fd)",allStates.length,"States we operate in",allStates.join(" · "),homeDefs.states())}
     ${tile("🏢","var(--orange-soft)",(D.company.offices||[]).length,"Office locations",(D.company.offices||[]).map(o=>o.city).join(" · "),homeDefs.offices())}
     ${tile("💼","var(--green-soft)",office,"Office staff",offices.map(o=>o.staff+" "+o.city).join(" · "),homeDefs.offices())}
     ${tile("📍","var(--yellow-soft)",hqs.length,"Headquarters (HQs)",`${D.regionOrder.filter(r=>!REG||r===REG).length} sales regions`,homeDefs.loc())}
     ${tile("💊","var(--pink-soft)",prods.length,"Products",`${brands.length} brands · ${Object.keys(byForm).length} dosage forms`,homeDefs.prod())}
-    ${tile("🏬","var(--green-soft)",st.master,"Stockists",`${st.rep} sent statement · ${st.sell} with secondary`,{p:"sales",a:DEF.stockists.a,pop:"stk"})}
+    ${tile("🏬","var(--green-soft)",st.master,"Stockists",hasStmt()?`${st.rep} sent statement · ${st.sell} with secondary`:monthLabel(SELM)+" statements not loaded yet",{p:"sales",a:DEF.stockists.a,pop:"stk"})}
     ${tile("🪑","var(--red-soft)",sum(vs,v=>v.Vacant),"Open positions",`of ${sum(vs,v=>v.Sanctioned)} sanctioned posts`,homeDefs.vac())}
     ${tile("🎉","var(--yellow-soft)",newJ.length,"New joiners",`joined in ${monthLabel(D.planMonth)}`,homeDefs.joiners(newJ))}
   </div>
   <div class="grid g12" style="margin-top:18px">
-   ${card("s12","h-month","This month at a glance",monthLabel(D.planMonth)+" plan vs achieved"+(D.meta.actualsThrough?" till "+esc(D.meta.actualsThrough):""),`<div class="kpis">${kpi("k-blue","Primary achieved",L(pa),P(pa,pp)+" of "+L(pp))}${kpi("k-violet","Secondary achieved",L(sa),P(sa,sp)+" of "+L(sp))}${kpi("k-orange","Collection achieved",L(ca),P(ca,cp)+" of "+L(cp))}</div>`)}
+   ${card("s12","h-month","The month at a glance",monthLabel(SELM)+(hasPlan()?" plan vs achieved":" actual figures; no plan was loaded for this month")+tillTxt(SELM),hasPlan()?`<div class="kpis">${kpi("k-blue","Primary achieved",L(pa),P(pa,pp)+" of "+L(pp))}${kpi("k-violet","Secondary achieved",L(sa),P(sa,sp)+" of "+L(sp))}${kpi("k-orange","Collection achieved",L(ca),P(ca,cp)+" of "+L(cp))}</div>`:`<div class="kpis">${kpi("k-blue","Primary sales",L(sum(sssM(),r=>r.Primary_Value)),"","pri")}${kpi("k-violet","Secondary sales",L(sum(sssM(),r=>r.Secondary_Value)),"","sec")}${kpi("k-orange","Collection",L(sum(collM(),r=>r.Collection_Value)),"","coll")}</div>`)}
    ${card("s12","h-reg","Our presence","Regions, teams and headquarters · click a region",`<div class="kpis">${regCards}</div>`)}
    ${card("s12","h-prod","Our product range","Click any product for pack, price and sales",chips)}
    ${card("s12","h-links","Explore the dashboards","",`<div class="links">${links}</div>`)}
@@ -343,42 +560,42 @@ const homeDefs={
    const h=D.hqs.filter(x=>!/UNMAPPED/.test(x.HQ)&&(!REG||x.Region===REG));const g=group(h,x=>x.Region);
    return D.regionOrder.filter(r=>g[r]).map(r=>{const people=D.employees.filter(e=>e.Status==="ACTIVE"&&regOfEmp(e)===r);const staffed=new Set(people.map(e=>e.HQ));
      return `<h4>${esc(r)} · ${g[r].length} HQs</h4><div class="namelist">${g[r].sort((a,b)=>a.HQ.localeCompare(b.HQ)).map(x=>`<span style="${staffed.has(x.HQ)?"background:var(--green-soft)":""}">${esc(title(x.HQ))}</span>`).join("")}</div>`}).join("")+`<p class="hint">Green = HQ with someone working there now.</p>`}}),
- prod:()=>({p:"sales",a:()=>`Toviva's product list from the master file, with price to retailer (PTR) and price to stockist (PTS). Sales shown are secondary sales for ${monthLabel(D.latestMonth)}.`,body:()=>{const s=sssM();const by={};salesBy("Product_Code",s).forEach(x=>by[x.k]=x);
+ prod:()=>({p:"sales",a:()=>`Toviva's product list from the master file, with price to retailer (PTR) and price to stockist (PTS). ${hasStmt()?`Sales shown are secondary sales for ${monthLabel(D.latestMonth)}.`:`Product-wise sales for ${monthLabel(SELM)} will show once its stockist statements are loaded.`}`,body:()=>{const s=sssM();const by={};salesBy("Product_Code",s).forEach(x=>by[x.k]=x);
    return table([{t:"Product",f:p=>`<b>${esc(p.Product_Name)}</b>`},{t:"Form",f:p=>esc(title(p.Form))},{t:"Pack",n:1,k:"Pack_Units"},{t:"MRP",n:1,f:p=>rs(p.MRP)},{t:"PTR",n:1,f:p=>"₹"+n(p.PTR).toFixed(2)},{t:"PTS",n:1,f:p=>"₹"+n(p.PTS).toFixed(2)},{t:"Secondary",n:1,f:p=>by[p.Product_Code]?L(by[p.Product_Code].sec):"–"}],D.products.filter(p=>p.Product_Code&&!/NOT IN MASTER/i.test(p.Product_Name)),{h:380})+(()=>{const x=D.products.filter(p=>/NOT IN MASTER/i.test(p.Product_Name||""));return x.length?`<p class="hint" style="margin-top:10px">Also seen in stockist statements but not yet in the master list: ${x.map(p=>esc(p.Product_Name.replace(/\s*\(NOT IN MASTER\)/i,""))).join(", ")}. They are counted under Rapidryl 1mg / 2mg until confirmed.</p>`:""})()}}),
- product:p=>({p:"sales",a:()=>`<b>${esc(p.Product_Name)}</b> · brand ${esc(title(p.Brand))} · ${esc(title(p.Form))}, pack of ${esc(p.Pack_Units)}. Sales figures are for ${monthLabel(D.latestMonth)}.`,body:()=>{const s=sssM().filter(r=>r.Product_Code===p.Product_Code);const sec=sum(s,r=>r.Secondary_Value),tot=sum(sssM(),r=>r.Secondary_Value);
+ product:p=>({p:"sales",a:()=>`<b>${esc(p.Product_Name)}</b> · brand ${esc(title(p.Brand))} · ${esc(title(p.Form))}, pack of ${esc(p.Pack_Units)}. ${hasStmt()?`Sales figures are for ${monthLabel(D.latestMonth)}.`:""}`,body:()=>{const s=sssM().filter(r=>r.Product_Code===p.Product_Code);const sec=sum(s,r=>r.Secondary_Value),tot=sum(sssM(),r=>r.Secondary_Value);
    return `<div class="kpis">${["MRP","PTR","PTS"].map((k,i)=>`<div class="kpi ${["k-blue","k-teal","k-violet"][i]}" style="cursor:default"><div class="lab">${k}</div><div class="val">₹${n(p[k]).toFixed(2)}</div></div>`).join("")}</div>
-   <h4>${monthLabel(D.latestMonth)} sales</h4>`+table([{t:"Measure",k:"m"},{t:"Value",n:1,k:"v"}],[{m:"Secondary sales",v:L(sec)},{m:"Share of company secondary",v:P(sec,tot)},{m:"Secondary units",v:Math.round(sum(s,r=>r.Secondary_Units)).toLocaleString("en-IN")},{m:"Primary sales",v:L(sum(s,r=>r.Primary_Value))},{m:"Closing stock",v:L(sum(s,r=>r.Closing_Value))},{m:"Stockists selling it",v:new Set(s.filter(r=>n(r.Secondary_Value)>0).map(r=>r.Stockist_Code)).size}])}}),
+   <h4>${monthLabel(D.latestMonth)} sales</h4>`+(!hasStmt()?waitBox("Product-wise sales"):"")+table([{t:"Measure",k:"m"},{t:"Value",n:1,k:"v"}],[{m:"Secondary sales",v:L(sec)},{m:"Share of company secondary",v:P(sec,tot)},{m:"Secondary units",v:Math.round(sum(s,r=>r.Secondary_Units)).toLocaleString("en-IN")},{m:"Primary sales",v:L(sum(s,r=>r.Primary_Value))},{m:"Closing stock",v:L(sum(s,r=>r.Closing_Value))},{m:"Stockists selling it",v:new Set(s.filter(r=>n(r.Secondary_Value)>0).map(r=>r.Stockist_Code)).size}].filter(()=>hasStmt()))}}),
  vac:()=>({p:"vac",pop:"vac",a:()=>`Sanctioned positions that are still to be filled. The full list with HQ and reporting manager is on the Vacancy Dashboard.`}),
  joiners:a=>({p:"tmNow",a:()=>`Colleagues who joined Toviva in ${monthLabel(D.planMonth)}. Welcome aboard!`,body:()=>a.length?table([{t:"Name",f:e=>`<b>${esc(title(e.Employee))}</b>`},{t:"Role",k:"Level"},{t:"HQ",f:e=>esc(title(e.HQ))},{t:"Joined",f:e=>fmtD(e.DOJ)}],a.slice().sort((x,y)=>x.DOJ.localeCompare(y.DOJ))):`<p class="hint">No new joiners yet this month.</p>`}),
- region:r=>({p:"tmNow",a:()=>`Toviva's team and HQs in <b>${esc(r)}</b>, with ${monthLabel(D.latestMonth)} sales and this month's plan.`,body:()=>{const team=D.employees.filter(e=>e.Status==="ACTIVE"&&regOfEmp(e)===r).sort((a,b)=>(D.posMap[a.PositionID]||{Level_Order:9}).Level_Order-(D.posMap[b.PositionID]||{Level_Order:9}).Level_Order);
+ region:r=>({p:"tmNow",a:()=>`Toviva's team and HQs in <b>${esc(r)}</b>, with ${monthLabel(D.latestMonth)} sales and plan.`,body:()=>{const team=D.employees.filter(e=>e.Status==="ACTIVE"&&regOfEmp(e)===r).sort((a,b)=>(D.posMap[a.PositionID]||{Level_Order:9}).Level_Order-(D.posMap[b.PositionID]||{Level_Order:9}).Level_Order);
    const s=sssM().filter(x=>x.Region===r);const pl=m=>sum(D.plan.filter(x=>x.Month===D.planMonth&&x.Region===r&&x.Metric===m&&x.Period==="Month"),x=>x.Plan_Value);
    return `<div class="kpis">${[["Secondary ("+monthLabel(D.latestMonth)+")",L(sum(s,x=>x.Secondary_Value)),"k-teal"],["Primary ("+monthLabel(D.latestMonth)+")",L(sum(s,x=>x.Primary_Value)),"k-blue"],[monthLabel(D.planMonth)+" secondary plan",L(pl("Secondary")),"k-violet"]].map(x=>`<div class="kpi ${x[2]}" style="cursor:default"><div class="lab">${x[0]}</div><div class="val" style="font-size:19px">${x[1]}</div></div>`).join("")}</div>
    <h4>Team (${team.length})</h4>`+table([{t:"Name",f:e=>`<b>${esc(title(e.Employee))}</b>`},{t:"Role",k:"Level"},{t:"HQ",f:e=>esc(title(e.HQ))},{t:"Joined",f:e=>fmtD(e.DOJ)}],team,{h:300})}})
 };
 R.exec=()=>{
   const s=sssM(), pri=sum(s,r=>r.Primary_Value), sec=sum(s,r=>r.Secondary_Value);
-  const coll=sum(D.collection.filter(r=>r.Month===D.latestMonth&&inReg(r)),r=>r.Collection_Value);
+  const coll=sum(collM(),r=>r.Collection_Value);
   const out=D.collection.filter(r=>inReg(r)&&r.Outstanding!=null); const tm=activeTM(D.latestMonth,REG); const vac=sum(vacSnap(),v=>v.Vacant);
   const pp=planOf("Primary"),sp=planOf("Secondary"),cp=planOf("Collection");
   const regs=salesBy("Region",s).sort((a,b)=>D.regionOrder.indexOf(a.k)-D.regionOrder.indexOf(b.k));
   const hqs=salesBy("HQ",s).sort((a,b)=>b.sec-a.sec);
-  const prods=salesBy("Product_Code",s).filter(p=>p.sec>0).sort((a,b)=>b.sec-a.sec);
-  return `<div class="ptitle"><div><h2>Executive Command Center</h2><p>Monthly management overview · latest sales month ${monthLabel(D.latestMonth)} · plan month ${monthLabel(D.planMonth)}</p></div></div>
+  const prods=!hasStmt()?[]:salesBy("Product_Code",s).filter(p=>p.sec>0).sort((a,b)=>b.sec-a.sec);
+  return `<div class="ptitle"><div><h2>Executive Command Center</h2><p>${monthLabel(SELM)} management overview · sales from ${esc(srcTxt(SELM))}</p></div></div>
   <div class="kpis">
-   ${kpi("k-blue","Primary sales",L(pri),monthLabel(D.latestMonth)+" · stockist purchase","pri")}
-   ${kpi("k-teal","Secondary sales",L(sec),monthLabel(D.latestMonth)+" · stockist sales","sec")}
-   ${kpi("k-yellow",monthLabel(D.planMonth)+" plan (P / S / C)",`<span style="font-size:19px">${Lnum(pp).toFixed(2)} / ${Lnum(sp).toFixed(2)} / ${Lnum(cp).toFixed(2)}</span>`,"₹ lakh","plan")}
-   ${kpi("k-green","Collection",L(coll),monthLabel(D.latestMonth),"coll")}
+   ${kpi("k-blue","Primary sales",L(pri),(vsPrev("pri")||monthLabel(SELM)+" · stockist purchase"),"pri")}
+   ${kpi("k-teal","Secondary sales",L(sec),(vsPrev("sec")||monthLabel(SELM)+" · stockist sales"),"sec")}
+   ${kpi("k-yellow",monthLabel(D.planMonth)+" plan (P / S / C)",hasPlan()?`<span style="font-size:19px">${Lnum(pp).toFixed(2)} / ${Lnum(sp).toFixed(2)} / ${Lnum(cp).toFixed(2)}</span>`:"No plan",hasPlan()?"₹ lakh":"not loaded for this month","plan")}
+   ${kpi("k-green","Collection",L(coll),(vsPrev("coll")||monthLabel(SELM)),"coll")}
    ${kpi("k-orange","Outstanding due",out.length?L(sum(out,r=>r.Outstanding)):"Pending","from collection file")}
    ${kpi("k-violet","Active TMs",activeTM(D.planMonth,REG),"in "+monthLabel(D.planMonth),"tm")}
    ${kpi("k-red","Total vacancies",vac,"of "+sum(vacSnap(),v=>v.Sanctioned)+" sanctioned","vac")}
    ${kpi("k-pink","YPM (secondary)",tm?rs(sec/tm):"–","secondary ÷ active TMs")}
-   ${(()=>{const st=stkStats();return kpi("k-teal","Stockists",st.master,`${st.rep} sent statement · ${st.sell} with secondary`,"stk")})()}
+   ${(()=>{const st=stkStats();return kpi("k-teal","Stockists",st.master,hasStmt()?`${st.rep} sent statement · ${st.sell} with secondary`:monthLabel(SELM)+" statements not loaded yet","stk")})()}
   </div>
   <div class="grid g12" style="margin-top:18px">
    ${card("s4","c-reg","Region-wise sales","Primary vs secondary, "+monthLabel(D.latestMonth),'<div class="chart"><canvas id="ch-ex-reg"></canvas></div>')}
-   ${card("s4","c-prod","Product contribution","Share of secondary sales",'<div class="chart"><canvas id="ch-ex-prod"></canvas></div>')}
-   ${card("s4","c-coll","Collection vs plan","By region, "+monthLabel(D.planMonth)+" plan vs collected so far",'<div class="chart"><canvas id="ch-ex-coll"></canvas></div>')}
+   ${card("s4","c-prod","Product contribution","Share of secondary sales",hasStmt()?'<div class="chart"><canvas id="ch-ex-prod"></canvas></div>':waitBox("Product-wise sales"))}
+   ${card("s4","c-coll","Collection vs plan","By region, "+monthLabel(D.planMonth)+(hasPlan()?" plan vs collected":" collected; no plan loaded"),'<div class="chart"><canvas id="ch-ex-coll"></canvas></div>')}
    ${card("s7","c-hq","HQ-wise secondary sales","Highest first",'<div class="chart tall"><canvas id="ch-ex-hq"></canvas></div>')}
    ${card("s5","c-ins","Key insights","Worked out from the data in this view",'<ul class="ins">'+insights(s,pri,sec,coll,regs,hqs,prods,tm,vac)+'</ul>')}
    ${card("s12","c-team","Team performance (RSM)","Secondary and primary sales by regional manager",teamRSM(s))}
@@ -386,14 +603,15 @@ R.exec=()=>{
 };
 function insights(s,pri,sec,coll,regs,hqs,prods,tm,vac){
   const li=(ic,bg,h,t)=>`<li><span class="ic" style="background:${bg}">${ic}</span><div><b>${h}</b>${t}</div></li>`; const out=[];
-  if(sec)out.push(li("📈","var(--blue-soft)","Sales headline",`Secondary ${L(sec)} and primary ${L(pri)} across ${new Set(s.filter(r=>n(r.Secondary_Value)>0).map(r=>r.Stockist_Code)).size} selling stockists. Primary is ${P(pri,sec)} of secondary${pri<sec?" – stockists are liquidating existing stock rather than re-ordering.":"."}`));
+  if(sec)out.push(li("📈","var(--blue-soft)","Sales headline",`Secondary ${L(sec)} and primary ${L(pri)} ${hasStmt()?`across ${new Set(s.filter(r=>n(r.Secondary_Value)>0).map(r=>r.Stockist_Code)).size} selling stockists`:`in ${monthLabel(SELM)}${tillTxt(SELM)}`}. Primary is ${P(pri,sec)} of secondary${pri<sec?" – stockists are liquidating existing stock rather than re-ordering.":"."}`));
   const sr=regs.filter(r=>r.sec>0).sort((a,b)=>b.sec-a.sec);
   if(sr.length)out.push(li("🏆","var(--green-soft)","Region leader",`${esc(sr[0].k)} leads with ${L(sr[0].sec)} (${P(sr[0].sec,sec)} of secondary).`+(sr.length>1?` ${esc(sr[sr.length-1].k)} is lowest at ${L(sr[sr.length-1].sec)}.`:"")));
   if(hqs[0]&&hqs[0].sec)out.push(li("📍","var(--teal-soft)","Top HQ",`${esc(title(hqs[0].k))} with ${L(hqs[0].sec)} (${P(hqs[0].sec,sec)}). ${hqs.filter(h=>h.sec>0).length} HQs recorded sales.`));
   if(prods.length){const t3=prods.slice(0,3);out.push(li("💊","var(--violet-soft)","Top products",t3.map(p=>`${esc((D.prodMap[p.k]||{}).Product_Name||p.k)} (${P(p.sec,sec)})`).join(", ")+` – together ${P(sum(t3,p=>p.sec),sec)} of secondary.`))}
-  const close=sum(s,r=>r.Closing_Value); if(sec)out.push(li("📦","var(--yellow-soft)","Stock cover",`Closing stock ${L(close)} ≈ ${Math.round(close/sec*30)} days of sales${close/sec*30>90?" – very high; push liquidation before new primary.":close/sec*30>45?" – above comfort; watch ordering.":" – healthy."}`));
+  const close=sum(s,r=>r.Closing_Value); if(sec&&hasStmt())out.push(li("📦","var(--yellow-soft)","Stock cover",`Closing stock ${L(close)} ≈ ${Math.round(close/sec*30)} days of sales${close/sec*30>90?" – very high; push liquidation before new primary.":close/sec*30>45?" – above comfort; watch ordering.":" – healthy."}`));
   const pp=planOf("Primary"),sp=planOf("Secondary"),cp=planOf("Collection");
   if(pp||sp)out.push(li("🎯","var(--orange-soft)",monthLabel(D.planMonth)+" plan",`Primary ${L(pp)}, secondary ${L(sp)}, collection ${L(cp)}. Achieved so far: primary ${P(actOf("Primary"),pp)}, secondary ${P(actOf("Secondary"),sp)}, collection ${P(actOf("Collection"),cp)}${D.meta.actualsThrough?" (till "+esc(D.meta.actualsThrough)+")":""}.`));
+  const pvm=prevOf(SELM);if(pvm){const A=facts(pvm),B=facts(SELM);out.push(li("⇄","var(--blue-soft)","Compared with "+monthLabel(pvm),`Per day, primary ${gBadge(A.pri/A.days,B.pri/B.days)}, secondary ${gBadge(A.sec/A.days,B.sec/B.days)}, collection ${gBadge(A.coll/A.days,B.coll/B.days)}. <a href="#compare" style="color:#2d58d3;font-weight:600">Compare in detail</a>`))}
   const vs=vacSnap();out.push(li("👥","var(--pink-soft)","Manpower",`${vac} of ${sum(vs,v=>v.Sanctioned)} positions vacant (${P(vac,sum(vs,v=>v.Sanctioned))}). Active TMs: ${activeTM(D.planMonth,REG)} in ${monthLabel(D.planMonth)}${tm?"; YPM (secondary, "+monthLabel(D.latestMonth)+") "+rs(sec/tm)+".":"."}`));
   return out.join("");
 }
@@ -401,17 +619,17 @@ function teamRSM(s){
   const g=salesBy("RSM",s).sort((a,b)=>b.sec-a.sec); const mx=Math.max(...g.map(x=>x.sec),0);
   const rows=g.map(x=>({...x,_name:nm(x.k)||"Unmapped",_title:(String(x.k).match(/\((.*)\)/)||[])[1]||""}));
   rows.push({_cls:"tot",_name:"Total",_title:"",sec:sum(g,x=>x.sec),pri:sum(g,x=>x.pri),stk:sum(g,x=>x.stk)});
-  return table([{t:"RSM",f:r=>`<b>${esc(title(r._name))}</b>`},{t:"Role",f:r=>`<span style="color:#7b8aa5">${esc(title(r._title))}</span>`},{t:"Secondary",n:1,f:r=>L(r.sec)},{t:"",f:r=>r._cls?"":bar(r.sec,mx)},{t:"Primary",n:1,f:r=>L(r.pri)},{t:"Selling stockists",n:1,f:r=>r.stk}],rows,{h:300});
+  return table([{t:"RSM",f:r=>`<b>${esc(title(r._name))}</b>`},{t:"Role",f:r=>`<span style="color:#7b8aa5">${esc(title(r._title))}</span>`},{t:"Secondary",n:1,f:r=>L(r.sec)},{t:"",f:r=>r._cls?"":bar(r.sec,mx)},{t:"Primary",n:1,f:r=>L(r.pri)},{t:"Selling stockists",n:1,f:r=>stT(r.stk)}],rows,{h:300});
 }
 R.exec.after=()=>{
   const s=sssM(); const regs=salesBy("Region",s).sort((a,b)=>D.regionOrder.indexOf(a.k)-D.regionOrder.indexOf(b.k));
   mk("ch-ex-reg",barCfg(regs.map(r=>r.k),[{label:"Primary",data:regs.map(r=>Lnum(r.pri)),color:C.blue},{label:"Secondary",data:regs.map(r=>Lnum(r.sec)),color:C.orange}]));
   const pr=salesBy("Product_Code",s).filter(p=>p.sec>0).sort((a,b)=>b.sec-a.sec); const top=pr.slice(0,7),rest=pr.slice(7);
   const lab=top.map(p=>(D.prodMap[p.k]||{}).Brand||p.k).concat(rest.length?["Others"]:[]); const val=top.map(p=>Lnum(p.sec)).concat(rest.length?[Lnum(sum(rest,p=>p.sec))]:[]);
-  mk("ch-ex-prod",donutCfg(lab,val,[L(sum(pr,p=>p.sec)),"Secondary"]));
+  if(hasStmt())mk("ch-ex-prod",donutCfg(lab,val,[L(sum(pr,p=>p.sec)),"Secondary"]));
   const rg=D.regionOrder.filter(r=>!REG||r===REG); const cp=r=>Lnum(sum(D.plan.filter(x=>x.Month===D.planMonth&&x.Metric==="Collection"&&x.Period==="Month"&&x.Region===r),x=>x.Plan_Value));
-  const ca=r=>Lnum(sum(D.planActual.filter(x=>x.Month===D.planMonth&&x.Metric==="Collection"&&x.Region===r),x=>x.Actual_Value));
-  mk("ch-ex-coll",barCfg(rg,[{label:"Plan",data:rg.map(cp),color:C.teal},{label:"Collected",data:rg.map(ca),color:C.orange}]));
+  const ca=r=>Lnum(sum(collM().filter(x=>x.Region===r),x=>x.Collection_Value));
+  mk("ch-ex-coll",barCfg(rg,(hasPlan()?[{label:"Plan",data:rg.map(cp),color:C.teal}]:[]).concat([{label:"Collected",data:rg.map(ca),color:C.orange}])));
   const hq=salesBy("HQ",s).filter(h=>h.sec>0).sort((a,b)=>b.sec-a.sec);
   mk("ch-ex-hq",barCfg(hq.map(h=>title(h.k)),[{label:"Secondary",data:hq.map(h=>Lnum(h.sec)),color:C.blue}],{h:1,thick:16}));
 };
@@ -419,14 +637,14 @@ R.exec.after=()=>{
 R.region=()=>{
   const s=sssM(),sec=sum(s,r=>r.Secondary_Value); const g=salesBy("Region",s); const byR={};g.forEach(x=>byR[x.k]=x);
   const rows=D.regionOrder.filter(r=>!REG||r===REG).map(r=>{const x=byR[r]||{pri:0,sec:0,close:0,stk:0};const vs=vacSnap().filter(v=>v.Region===r);
-    return {r,...x,share:pct(x.sec,sec),cover:x.sec?x.close/x.sec*30:null,tm:activeTM(D.latestMonth,r),vac:sum(vs,v=>v.Vacant),pp:sum(D.plan.filter(p=>p.Month===D.planMonth&&p.Region===r&&p.Metric==="Primary"&&p.Period==="Month"),p=>p.Plan_Value),sp:sum(D.plan.filter(p=>p.Month===D.planMonth&&p.Region===r&&p.Metric==="Secondary"&&p.Period==="Month"),p=>p.Plan_Value)}});
+    return {r,...x,share:pct(x.sec,sec),cover:covOf(x),tm:activeTM(D.latestMonth,r),vac:sum(vs,v=>v.Vacant),pp:sum(D.plan.filter(p=>p.Month===D.planMonth&&p.Region===r&&p.Metric==="Primary"&&p.Period==="Month"),p=>p.Plan_Value),sp:sum(D.plan.filter(p=>p.Month===D.planMonth&&p.Region===r&&p.Metric==="Secondary"&&p.Period==="Month"),p=>p.Plan_Value)}});
   const tiles=rows.map((x,i)=>kpi(["k-blue","k-teal","k-violet","k-orange"][i%4],esc(x.r),L(x.sec),`Primary ${L(x.pri)} · ${x.share==null?"–":x.share.toFixed(0)+"%"} share`)).join("");
-  return `<div class="ptitle"><div><h2>Region Performance</h2><p>Sales, stock and team by region · ${monthLabel(D.latestMonth)}</p></div></div>
+  return `<div class="ptitle"><div><h2>Region Performance</h2><p>Sales, stock and team by region · ${monthLabel(D.latestMonth)} · from ${esc(srcTxt(SELM))}</p></div></div>
   <div class="kpis">${tiles}</div>
   <div class="grid g12" style="margin-top:18px">
    ${card("s6","c-rg1","Primary vs secondary by region","",'<div class="chart"><canvas id="ch-rg-bar"></canvas></div>')}
    ${card("s6","c-rg2","Secondary share by region","",'<div class="chart"><canvas id="ch-rg-donut"></canvas></div>')}
-   ${card("s12","c-rg3","Region summary","",table([{t:"Region",f:r=>`<b>${esc(r.r)}</b>`},{t:"Primary",n:1,f:r=>L(r.pri)},{t:"Secondary",n:1,f:r=>L(r.sec)},{t:"Share",n:1,f:r=>r.share==null?"–":r.share.toFixed(1)+"%"},{t:"Closing stock",n:1,f:r=>L(r.close)},{t:"Stock cover (days)",n:1,f:r=>r.cover==null?"–":Math.round(r.cover)},{t:"Selling stockists",n:1,f:r=>r.stk},{t:"Active TMs",n:1,f:r=>r.tm},{t:"Vacancies",n:1,f:r=>r.vac},{t:monthLabel(D.planMonth)+" primary plan",n:1,f:r=>L(r.pp)},{t:monthLabel(D.planMonth)+" secondary plan",n:1,f:r=>L(r.sp)}],rows))}
+   ${card("s12","c-rg3","Region summary","",table([{t:"Region",f:r=>`<b>${esc(r.r)}</b>`},{t:"Primary",n:1,f:r=>L(r.pri)},{t:"Secondary",n:1,f:r=>L(r.sec)},{t:"Share",n:1,f:r=>r.share==null?"–":r.share.toFixed(1)+"%"},{t:"Closing stock",n:1,f:r=>clT(r.close)},{t:"Stock cover (days)",n:1,f:r=>r.cover==null?"–":Math.round(r.cover)},{t:"Selling stockists",n:1,f:r=>stT(r.stk)},{t:"Active TMs",n:1,f:r=>r.tm},{t:"Vacancies",n:1,f:r=>r.vac},{t:monthLabel(D.planMonth)+" primary plan",n:1,f:r=>L(r.pp)},{t:monthLabel(D.planMonth)+" secondary plan",n:1,f:r=>L(r.sp)}],rows))}
   </div>`;
 };
 R.region.after=()=>{const s=sssM();const g=salesBy("Region",s).sort((a,b)=>D.regionOrder.indexOf(a.k)-D.regionOrder.indexOf(b.k));
@@ -435,32 +653,33 @@ R.region.after=()=>{const s=sssM();const g=salesBy("Region",s).sort((a,b)=>D.reg
 
 R.hq=()=>{
   const s=sssM(); const g=salesBy("HQ",s); const by={};g.forEach(x=>by[x.k]=x);
-  const hqs=[...new Set(g.map(x=>x.k).concat(D.target.map(t=>t.HQ)))].filter(hqRegionOk);
+  const hqs=[...new Set(g.map(x=>x.k).concat(D.target.filter(t=>t.Month===SELM).map(t=>t.HQ),collM().map(c=>c.HQ)))].filter(hqRegionOk);
   const rows=hqs.map(h=>{const x=by[h]||{pri:0,sec:0,close:0,stk:0};const pl=m=>sum(D.plan.filter(p=>p.Month===D.planMonth&&p.HQ===h&&p.Metric===m&&p.Period==="Month"),p=>p.Plan_Value);const ac=m=>sum(D.planActual.filter(p=>p.Month===D.planMonth&&p.HQ===h&&p.Metric===m),p=>p.Actual_Value);
-    return {h,reg:(D.hqMap[h]||{}).Region||"–",...x,cover:x.sec?x.close/x.sec*30:null,pp:pl("Primary"),sp:pl("Secondary"),cp:pl("Collection"),pa:ac("Primary"),sa:ac("Secondary"),ca:ac("Collection")}}).sort((a,b)=>b.sec-a.sec||b.sp-a.sp);
+    return {h,reg:(D.hqMap[h]||{}).Region||"–",...x,cover:covOf(x),pp:pl("Primary"),sp:pl("Secondary"),cp:pl("Collection"),pa:ac("Primary"),sa:ac("Secondary"),ca:ac("Collection")}}).sort((a,b)=>b.sec-a.sec||b.sp-a.sp);
   const mx=Math.max(...rows.map(r=>r.sec),0);
-  return `<div class="ptitle"><div><h2>HQ Performance</h2><p>Each headquarter's sales (${monthLabel(D.latestMonth)}) and ${monthLabel(D.planMonth)} plan progress</p></div><input class="search" placeholder="Search HQ…" data-filter="t-hq"></div>
+  return `<div class="ptitle"><div><h2>HQ Performance</h2><p>Each headquarter's ${monthLabel(SELM)} sales${hasPlan()?" and plan progress":"; no plan was loaded for this month"} · from ${esc(srcTxt(SELM))}</p></div><input class="search" placeholder="Search HQ…" data-filter="t-hq"></div>
   <div class="grid g12">
    ${card("s12","c-hq1","Primary and secondary by HQ","",'<div class="chart"><canvas id="ch-hq-bar"></canvas></div>')}
-   ${card("s12","c-hq2","HQ table","Click a column heading to sort",`<div id="t-hq">${table([{t:"HQ",f:r=>`<b>${esc(title(r.h))}</b>`},{t:"Region",k:"reg"},{t:"Secondary",n:1,f:r=>L(r.sec)},{t:"",f:r=>bar(r.sec,mx)},{t:"Primary",n:1,f:r=>L(r.pri)},{t:"Closing stock",n:1,f:r=>L(r.close)},{t:"Cover (days)",n:1,f:r=>r.cover==null?"–":Math.round(r.cover)},{t:"Stockists",n:1,f:r=>r.stk},
-     {t:"Pri plan",n:1,f:r=>L(r.pp)},{t:"Pri ach.",n:1,f:r=>L(r.pa)},{t:"Sec plan",n:1,f:r=>L(r.sp)},{t:"Sec ach.",n:1,f:r=>L(r.sa)},{t:"Sec ach %",n:1,f:r=>ach(pct(r.sa,r.sp))},{t:"Coll plan",n:1,f:r=>L(r.cp)},{t:"Coll ach.",n:1,f:r=>L(r.ca)}],rows)}</div>`)}
+   ${card("s12","c-hq2","HQ table","Click a column heading to sort",`<div id="t-hq">${table([{t:"HQ",f:r=>`<b>${esc(title(r.h))}</b>`},{t:"Region",k:"reg"},{t:"Secondary",n:1,f:r=>L(r.sec)},{t:"",f:r=>bar(r.sec,mx)},{t:"Primary",n:1,f:r=>L(r.pri)},{t:"Closing stock",n:1,f:r=>clT(r.close)},{t:"Cover (days)",n:1,f:r=>r.cover==null?"–":Math.round(r.cover)},{t:"Stockists",n:1,f:r=>stT(r.stk)},
+     ...(hasPlan()?[{t:"Pri plan",n:1,f:r=>L(r.pp)},{t:"Pri ach.",n:1,f:r=>L(r.pa)},{t:"Sec plan",n:1,f:r=>L(r.sp)},{t:"Sec ach.",n:1,f:r=>L(r.sa)},{t:"Sec ach %",n:1,f:r=>ach(pct(r.sa,r.sp))},{t:"Coll plan",n:1,f:r=>L(r.cp)},{t:"Coll ach.",n:1,f:r=>L(r.ca)}]:[{t:"Collection",n:1,f:r=>L(sum(collM().filter(c=>c.HQ===r.h),c=>c.Collection_Value))}])],rows)}</div>`)}
   </div>`;
 };
 R.hq.after=()=>{const g=salesBy("HQ",sssM()).filter(x=>x.sec||x.pri).sort((a,b)=>b.sec-a.sec);
   mk("ch-hq-bar",barCfg(g.map(x=>title(x.k)),[{label:"Secondary",data:g.map(x=>Lnum(x.sec)),color:C.blue},{label:"Primary",data:g.map(x=>Lnum(x.pri)),color:C.teal}],{thick:22}));};
 
 R.product=()=>{
+  if(!hasStmt())return `<div class="ptitle"><div><h2>Product Performance</h2><p>${monthLabel(SELM)}</p></div></div><div class="card">${waitBox("Product-wise sales")}</div>`;
   const s=sssM(),sec=sum(s,r=>r.Secondary_Value),pri=sum(s,r=>r.Primary_Value); const g=salesBy("Product_Code",s);
-  const rows=g.map(x=>{const p=D.prodMap[x.k]||{};return {...x,name:p.Product_Name||x.k,brand:p.Brand,form:p.Form,pts:p.PTS,share:pct(x.sec,sec),pshare:pct(x.pri,pri),cover:x.sec?x.close/x.sec*30:null}}).sort((a,b)=>b.sec-a.sec);
+  const rows=g.map(x=>{const p=D.prodMap[x.k]||{};return {...x,name:p.Product_Name||x.k,brand:p.Brand,form:p.Form,pts:p.PTS,share:pct(x.sec,sec),pshare:pct(x.pri,pri),cover:covOf(x)}}).sort((a,b)=>b.sec-a.sec);
   const mx=Math.max(...rows.map(r=>r.sec),0);
   return `<div class="ptitle"><div><h2>Product Performance</h2><p>${rows.filter(r=>r.sec>0).length} of ${rows.length} products sold · ${monthLabel(D.latestMonth)}</p></div><input class="search" placeholder="Search product…" data-filter="t-pr"></div>
   <div class="grid g12">
    ${card("s7","c-pr1","Top 10 products by secondary sales","",'<div class="chart tall"><canvas id="ch-pr-top"></canvas></div>')}
    ${card("s5","c-pr2","Sales by product form","Secondary sales",'<div class="chart tall"><canvas id="ch-pr-form"></canvas></div>')}
-   ${card("s12","c-pr3","Product table","Values at master PTS",`<div id="t-pr">${table([{t:"Product",f:r=>`<b>${esc(r.name)}</b>`},{t:"Brand",k:"brand"},{t:"Form",f:r=>esc(title(r.form))},{t:"PTS",n:1,f:r=>r.pts?rs(r.pts):"–"},{t:"Sec units",n:1,f:r=>Math.round(r.su).toLocaleString("en-IN")},{t:"Secondary",n:1,f:r=>L(r.sec)},{t:"",f:r=>bar(r.sec,mx)},{t:"Share",n:1,f:r=>r.share==null?"–":r.share.toFixed(1)+"%"},{t:"Pri units",n:1,f:r=>Math.round(r.pu).toLocaleString("en-IN")},{t:"Primary",n:1,f:r=>L(r.pri)},{t:"Closing stock",n:1,f:r=>L(r.close)},{t:"Cover (days)",n:1,f:r=>r.cover==null?"–":Math.round(r.cover)}],rows)}</div>`)}
+   ${card("s12","c-pr3","Product table","Values at master PTS",`<div id="t-pr">${table([{t:"Product",f:r=>`<b>${esc(r.name)}</b>`},{t:"Brand",k:"brand"},{t:"Form",f:r=>esc(title(r.form))},{t:"PTS",n:1,f:r=>r.pts?rs(r.pts):"–"},{t:"Sec units",n:1,f:r=>Math.round(r.su).toLocaleString("en-IN")},{t:"Secondary",n:1,f:r=>L(r.sec)},{t:"",f:r=>bar(r.sec,mx)},{t:"Share",n:1,f:r=>r.share==null?"–":r.share.toFixed(1)+"%"},{t:"Pri units",n:1,f:r=>Math.round(r.pu).toLocaleString("en-IN")},{t:"Primary",n:1,f:r=>L(r.pri)},{t:"Closing stock",n:1,f:r=>clT(r.close)},{t:"Cover (days)",n:1,f:r=>r.cover==null?"–":Math.round(r.cover)}],rows)}</div>`)}
   </div>`;
 };
-R.product.after=()=>{const s=sssM();const g=salesBy("Product_Code",s).filter(x=>x.sec>0).sort((a,b)=>b.sec-a.sec).slice(0,10);
+R.product.after=()=>{if(!hasStmt())return;const s=sssM();const g=salesBy("Product_Code",s).filter(x=>x.sec>0).sort((a,b)=>b.sec-a.sec).slice(0,10);
   mk("ch-pr-top",barCfg(g.map(x=>(D.prodMap[x.k]||{}).Product_Name||x.k),[{label:"Secondary",data:g.map(x=>Lnum(x.sec)),color:C.violet}],{h:1,thick:18}));
   const f=group(s,r=>title((D.prodMap[r.Product_Code]||{}).Form||"Other"));const fl=Object.entries(f).map(([k,a])=>[k,sum(a,r=>r.Secondary_Value)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);
   mk("ch-pr-form",donutCfg(fl.map(x=>x[0]),fl.map(x=>Lnum(x[1])),[L(sum(fl,x=>x[1])),"Secondary"]));};
@@ -475,14 +694,14 @@ R.doctor=()=>{
 R.team=()=>{
   const s=sssM(); const by={};salesBy("PosID",s.map(r=>({...r,PosID:(D.stkMap[r.Stockist_Code]||{}).PositionID}))).forEach(x=>by[x.k]=x);
   const pos=D.hierarchy.filter(h=>inReg(h)&&h.Status!=="UNMAPPED");
-  const emp={};D.employees.forEach(e=>{if(e.PositionID)emp[e.PositionID]=e});
+  const emp={};D.employees.forEach(e=>{if(e.PositionID&&e.Status==="ACTIVE")emp[e.PositionID]=e});
   const rows=pos.map(h=>{const e=emp[h.PositionID]||{};const x=by[h.PositionID]||{};return {region:h.Region,rsm:title(nm(h.RSM)),abm:h.Level==="TM"||h.Level==="STM"?title(nm(h.ABM)):"",lvl:h.Level,pos:h.PositionName,hq:h.HQ,holder:h.Status==="FILLED"?h.Holder:"",status:h.Status,doj:h.Status==="FILLED"?(e.DOJ||h.DOJ):"",sec:x.sec||0,pri:x.pri||0,lo:h.Level_Order}})
     .sort((a,b)=>D.regionOrder.indexOf(a.region)-D.regionOrder.indexOf(b.region)||a.lo-b.lo||String(a.hq).localeCompare(b.hq));
   const filled=rows.filter(r=>r.status==="FILLED");
-  return `<div class="ptitle"><div><h2>Team Performance</h2><p>Field team by region, RSM and ABM · sales via each person's mapped stockists, including those an ABM handles directly (${monthLabel(D.latestMonth)})</p></div><input class="search" placeholder="Search name or HQ…" data-filter="t-tm"></div>
+  return `<div class="ptitle"><div><h2>Team Performance</h2><p>Field team by region, RSM and ABM · sales via each person's mapped stockists, including those an ABM handles directly · ${monthLabel(SELM)}</p></div><input class="search" placeholder="Search name or HQ…" data-filter="t-tm"></div>
   <div class="kpis">${kpi("k-blue","Positions",rows.length)}${kpi("k-green","Filled",filled.length)}${kpi("k-red","Vacant",rows.length-filled.length)}${kpi("k-violet","Active TMs",activeTM(D.planMonth,REG),"in "+monthLabel(D.planMonth))}</div>
   <div class="grid g12" style="margin-top:18px">
-   ${card("s6","c-tm1","Secondary sales by TM","Top 12",'<div class="chart tall"><canvas id="ch-tm-top"></canvas></div>')}
+   ${card("s6","c-tm1","Secondary sales by TM","Top 12",hasStmt()?'<div class="chart tall"><canvas id="ch-tm-top"></canvas></div>':waitBox("TM-wise sales"))}
    ${card("s6","c-tm2","Filled vs vacant by level","",'<div class="chart tall"><canvas id="ch-tm-lvl"></canvas></div>')}
    ${card("s12","c-tm3","Team list","",`<div id="t-tm">${table([{t:"Region",k:"region"},{t:"RSM",k:"rsm"},{t:"ABM",k:"abm"},{t:"Level",f:r=>`<span class="badge b-b">${esc(r.lvl)}</span>`},{t:"Position",k:"pos"},{t:"HQ",f:r=>esc(title(r.hq))},{t:"Holder",f:r=>r.holder?`<b>${esc(title(r.holder))}</b>`:'<span class="badge b-r">Vacant</span>'},{t:"Joined",f:r=>r.doj?new Date(r.doj+"T00:00:00").toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"}):""},{t:"Secondary",n:1,f:r=>r.sec?L(r.sec):""},{t:"Primary",n:1,f:r=>r.pri?L(r.pri):""}],rows)}</div>`)}
   </div>`;
@@ -493,21 +712,22 @@ R.team.after=()=>{const s=sssM();const g=salesBy("TM",s).filter(x=>x.sec>0&&x.k&
   mk("ch-tm-lvl",barCfg(lv,[{label:"Filled",data:lv.map(l=>sum(vs.filter(v=>v.Level===l),v=>v.Filled)),color:C.green},{label:"Vacant",data:lv.map(l=>sum(vs.filter(v=>v.Level===l),v=>v.Vacant)),color:C.pink}],{fmt:v=>v}));};
 
 R.collection=()=>{
-  const cm=D.collection.filter(r=>r.Month===D.latestMonth&&inReg(r)); const coll=sum(cm,r=>r.Collection_Value); const pri=sum(sssM(),r=>r.Primary_Value);
-  const cp=planOf("Collection"),ca=actOf("Collection");
-  const hqs=[...new Set(D.plan.filter(p=>p.Month===D.planMonth&&p.Metric==="Collection"&&inReg(p)).map(p=>p.HQ).concat(cm.map(c=>c.HQ)))];
+  const cm=collM(); const coll=sum(cm,r=>r.Collection_Value); const pri=sum(sssM(),r=>r.Primary_Value);
+  const cp=planOf("Collection"),ca=coll,hp=hasPlan(),pvM=prevOf(SELM),pc=pvM?collRows(pvM).filter(inReg):[];
+  const hqs=[...new Set(D.plan.filter(p=>p.Month===D.planMonth&&p.Metric==="Collection"&&inReg(p)).map(p=>p.HQ).concat(cm.map(c=>c.HQ),pc.map(c=>c.HQ)))];
   const rows=hqs.map(h=>{const p=w=>sum(D.plan.filter(x=>x.Month===D.planMonth&&x.HQ===h&&x.Metric==="Collection"&&x.Period===w),x=>x.Plan_Value);const a=w=>sum(D.planActual.filter(x=>x.Month===D.planMonth&&x.HQ===h&&x.Metric==="Collection"&&(!w||x.Period===w)),x=>x.Actual_Value);
-    return {h,reg:(D.hqMap[h]||{}).Region,nov:sum(cm.filter(c=>c.HQ===h),c=>c.Collection_Value),plan:p("Month"),w1:p("Week 1"),w2:p("Week 2"),w3:p("Week 3"),w4:p("Week 4"),ach:a()}}).sort((a,b)=>b.plan-a.plan);
+    return {h,reg:(D.hqMap[h]||{}).Region,nov:sum(pc.filter(c=>c.HQ===h),c=>c.Collection_Value),plan:p("Month"),w1:p("Week 1"),w2:p("Week 2"),w3:p("Week 3"),w4:p("Week 4"),ach:sum(cm.filter(c=>c.HQ===h),c=>c.Collection_Value)}}).sort((a,b)=>b.plan-a.plan||b.ach-a.ach);
   rows.push({_cls:"tot",h:"TOTAL",reg:"",nov:sum(rows,r=>r.nov),plan:sum(rows,r=>r.plan),w1:sum(rows,r=>r.w1),w2:sum(rows,r=>r.w2),w3:sum(rows,r=>r.w3),w4:sum(rows,r=>r.w4),ach:sum(rows,r=>r.ach)});
-  return `<div class="ptitle"><div><h2>Collection Dashboard</h2><p>${monthLabel(D.latestMonth)} collection and ${monthLabel(D.planMonth)} collection plan progress</p></div></div>
-  <div class="kpis">${kpi("k-green",monthLabel(D.latestMonth)+" collection",L(coll),"collection ÷ primary: "+P(coll,pri))}${kpi("k-teal",monthLabel(D.planMonth)+" collection plan",L(cp))}${kpi("k-orange",monthLabel(D.planMonth)+" collected",L(ca),D.meta.actualsThrough?"till "+esc(D.meta.actualsThrough):"")}${kpi("k-pink","Achieved",P(ca,cp),"of plan")}${kpi("k-yellow","Balance to collect",L(Math.max(cp-ca,0)))}</div>
+  const ml=monthLabel(SELM);
+  return `<div class="ptitle"><div><h2>Collection Dashboard</h2><p>${ml} collection${hp?" and plan progress":"; no plan was loaded for this month"}${tillTxt(SELM)}</p></div></div>
+  <div class="kpis">${kpi("k-green",ml+" collection",L(coll),(vsPrev("coll")?vsPrev("coll")+" · ":"")+"collection ÷ primary: "+P(coll,pri),"coll")}${hp?kpi("k-teal",ml+" collection plan",L(cp))+kpi("k-pink","Achieved",P(ca,cp),"of plan")+kpi("k-yellow","Balance to collect",L(Math.max(cp-ca,0))):""}</div>
   <div class="grid g12" style="margin-top:18px">
-   ${card("s6","c-co1",monthLabel(D.latestMonth)+" collection by HQ","",'<div class="chart"><canvas id="ch-co-nov"></canvas></div>')}
-   ${card("s6","c-co2",monthLabel(D.planMonth)+" weekly plan vs collected","",'<div class="chart"><canvas id="ch-co-wk"></canvas></div>')}
-   ${card("s12","c-co3","Collection by HQ",monthLabel(D.planMonth)+" plan by week and collected so far",table([{t:"HQ",f:r=>`<b>${esc(title(r.h))}</b>`},{t:"Region",f:r=>esc(r.reg||"")},{t:monthLabel(D.latestMonth)+" collected",n:1,f:r=>L(r.nov)},{t:"Week 1",n:1,f:r=>L(r.w1)},{t:"Week 2",n:1,f:r=>L(r.w2)},{t:"Week 3",n:1,f:r=>L(r.w3)},{t:"Week 4",n:1,f:r=>L(r.w4)},{t:"Month plan",n:1,f:r=>L(r.plan)},{t:"Collected",n:1,f:r=>L(r.ach)},{t:"Achieved",n:1,f:r=>ach(pct(r.ach,r.plan))}],rows))}
+   ${card(hp?"s6":"s12","c-co1",ml+" collection by HQ","",'<div class="chart"><canvas id="ch-co-nov"></canvas></div>')}
+   ${hp?card("s6","c-co2",ml+" weekly plan vs collected","",'<div class="chart"><canvas id="ch-co-wk"></canvas></div>'):""}
+   ${card("s12","c-co3","Collection by HQ",ml+(hp?" plan by week and collected so far":" collected"),table([{t:"HQ",f:r=>`<b>${esc(title(r.h))}</b>`},{t:"Region",f:r=>esc(r.reg||"")},...(pvM?[{t:monthLabel(pvM)+" collected",n:1,f:r=>L(r.nov)}]:[]),...(hp?[{t:"Week 1",n:1,f:r=>L(r.w1)},{t:"Week 2",n:1,f:r=>L(r.w2)},{t:"Week 3",n:1,f:r=>L(r.w3)},{t:"Week 4",n:1,f:r=>L(r.w4)},{t:"Month plan",n:1,f:r=>L(r.plan)}]:[]),{t:ml+" collected",n:1,f:r=>L(r.ach)},...(hp?[{t:"Achieved",n:1,f:r=>ach(pct(r.ach,r.plan))}]:[]),...(pvM?[{t:"Growth",n:1,f:r=>gBadge(r.nov,r.ach)}]:[])],rows))}
   </div>`;
 };
-R.collection.after=()=>{const cm=D.collection.filter(r=>r.Month===D.latestMonth&&inReg(r)).sort((a,b)=>b.Collection_Value-a.Collection_Value);
+R.collection.after=()=>{const cm=collM().slice().sort((a,b)=>b.Collection_Value-a.Collection_Value);
   mk("ch-co-nov",barCfg(cm.map(c=>title(c.HQ)),[{label:"Collected",data:cm.map(c=>Lnum(c.Collection_Value)),color:C.green}]));
   const w=["Week 1","Week 2","Week 3","Week 4"];mk("ch-co-wk",barCfg(w,[{label:"Plan",data:w.map(x=>Lnum(planOf("Collection",x))),color:C.teal},{label:"Collected",data:w.map(x=>Lnum(actOf("Collection",x))),color:C.orange}]));};
 
@@ -516,7 +736,7 @@ R.vacancy=()=>{
   const tmv=vs.filter(v=>["TM","STM"].includes(v.Level));
   const list=vs.filter(v=>n(v.Vacant)>0).map(v=>({...v})).sort((a,b)=>D.regionOrder.indexOf(a.Region)-D.regionOrder.indexOf(b.Region)||String(a.HQ).localeCompare(b.HQ));
   const date=vs[0]?new Date(vs[0].Snapshot_Date+"T00:00:00").toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"}):"";
-  return `<div class="ptitle"><div><h2>Vacancy Dashboard</h2><p>Sanctioned, filled and vacant positions · snapshot ${date}</p></div><input class="search" placeholder="Search HQ or position…" data-filter="t-vac"></div>
+  return `<div class="ptitle"><div><h2>Vacancy Dashboard</h2><p>Sanctioned, filled and vacant positions · ${monthLabel(SELM)}, ${SELM===D.months[D.months.length-1]?"latest position":"month-end position from joining and leaving dates"}</p></div><input class="search" placeholder="Search HQ or position…" data-filter="t-vac"></div>
   <div class="kpis">${kpi("k-blue","Sanctioned positions",sanc)}${kpi("k-green","Filled",fill)}${kpi("k-red","Vacant",vac,P(vac,sanc)+" of sanctioned")}${kpi("k-orange","TM / STM vacancies",sum(tmv,v=>v.Vacant),"of "+sum(tmv,v=>v.Sanctioned)+" field posts")}</div>
   <div class="grid g12" style="margin-top:18px">
    ${card("s7","c-va1","Filled vs vacant by region","",'<div class="chart"><canvas id="ch-va-reg"></canvas></div>')}
@@ -530,13 +750,13 @@ R.vacancy.after=()=>{const vs=vacSnap();const rg=D.regionOrder.filter(r=>!REG||r
 
 R.prod=()=>{
   const s=sssM(),sec=sum(s,r=>r.Secondary_Value),pri=sum(s,r=>r.Primary_Value),tm=activeTM(D.latestMonth,REG);
-  const rows=D.regionOrder.filter(r=>!REG||r===REG).map(r=>{const a=s.filter(x=>x.Region===r);const t=activeTM(D.latestMonth,r);const sc=sum(a,x=>x.Secondary_Value),pc=sum(a,x=>x.Primary_Value),cl=sum(a,x=>x.Closing_Value);return {r,t,sc,pc,ys:t?sc/t:null,yp:t?pc/t:null,cover:sc?cl/sc*30:null}});
+  const rows=D.regionOrder.filter(r=>!REG||r===REG).map(r=>{const a=s.filter(x=>x.Region===r);const t=activeTM(D.latestMonth,r);const sc=sum(a,x=>x.Secondary_Value),pc=sum(a,x=>x.Primary_Value),cl=sum(a,x=>x.Closing_Value);return {r,t,sc,pc,ys:t?sc/t:null,yp:t?pc/t:null,cover:hasStmt()&&sc?cl/sc*30:null}});
   const close=sum(s,r=>r.Closing_Value);
-  return `<div class="ptitle"><div><h2>Productivity Dashboard</h2><p>Yield per man (YPM) and stock health · ${monthLabel(D.latestMonth)}</p></div></div>
-  <div class="kpis">${kpi("k-violet","Active TMs ("+monthLabel(D.latestMonth)+")",tm,"used for YPM · "+activeTM(D.planMonth,REG)+" in "+monthLabel(D.planMonth))}${kpi("k-teal","YPM (secondary)",tm?rs(sec/tm):"–","per active TM")}${kpi("k-blue","YPM (primary)",tm?rs(pri/tm):"–","per active TM")}${kpi("k-yellow","Stock cover",sec?Math.round(close/sec*30)+" days":"–","closing stock ÷ secondary × 30")}${(()=>{const st=stkStats();return kpi("k-green","Selling stockists",st.sell,`of ${st.master} stockists · ${st.rep} sent statement`,"stk")})()}</div>
+  return `<div class="ptitle"><div><h2>Productivity Dashboard</h2><p>Yield per man (YPM) and stock health · ${monthLabel(D.latestMonth)}${tillTxt(SELM)}</p></div></div>
+  <div class="kpis">${kpi("k-violet","Active TMs ("+monthLabel(D.latestMonth)+")",tm,"used for YPM")}${kpi("k-teal","YPM (secondary)",tm?rs(sec/tm):"–","per active TM")}${kpi("k-blue","YPM (primary)",tm?rs(pri/tm):"–","per active TM")}${kpi("k-yellow","Stock cover",sec&&hasStmt()?Math.round(close/sec*30)+" days":"–","closing stock ÷ secondary × 30")}${(()=>{const st=stkStats();return kpi("k-green","Selling stockists",stT(st.sell),hasStmt()?`of ${st.master} stockists · ${st.rep} sent statement`:"needs "+monthLabel(SELM)+" statements","stk")})()}</div>
   <div class="grid g12" style="margin-top:18px">
    ${card("s6","c-pd1","YPM by region","Secondary and primary per active TM",'<div class="chart"><canvas id="ch-pd-ypm"></canvas></div>')}
-   ${card("s6","c-pd2","Stock cover by region","Days of sales held as closing stock",'<div class="chart"><canvas id="ch-pd-cover"></canvas></div>')}
+   ${card("s6","c-pd2","Stock cover by region","Days of sales held as closing stock",hasStmt()?'<div class="chart"><canvas id="ch-pd-cover"></canvas></div>':waitBox("Stock cover"))}
    ${card("s12","c-pd3","Productivity by region","",table([{t:"Region",f:r=>`<b>${esc(r.r)}</b>`},{t:"Active TMs",n:1,k:"t"},{t:"Secondary",n:1,f:r=>L(r.sc)},{t:"Primary",n:1,f:r=>L(r.pc)},{t:"YPM (secondary)",n:1,f:r=>r.ys==null?"–":rs(r.ys)},{t:"YPM (primary)",n:1,f:r=>r.yp==null?"–":rs(r.yp)},{t:"Stock cover (days)",n:1,f:r=>r.cover==null?"–":Math.round(r.cover)}],rows))}
   </div>`;
 };
@@ -545,6 +765,7 @@ R.prod.after=()=>{const s=sssM();const rg=D.regionOrder.filter(r=>!REG||r===REG)
   mk("ch-pd-cover",barCfg(rg,[{label:"Stock cover",data:rg.map(r=>{const a=s.filter(x=>x.Region===r);const sc=sum(a,x=>x.Secondary_Value);return sc?Math.round(sum(a,x=>x.Closing_Value)/sc*30):0}),color:C.yellow}],{fmt:v=>v+" days"}));};
 
 R.plan=()=>{
+  if(!hasPlan())return noPlanPage("Plan vs Achieved");
   const W=["Week 1","Week 2","Week 3","Week 4"],M=["Primary","Secondary","Collection"];
   const k=M.map(m=>({m,p:planOf(m),a:actOf(m)}));
   const cls={Primary:["k-blue","k-teal"],Secondary:["k-violet","k-green"],Collection:["k-orange","k-pink"]};
@@ -574,7 +795,8 @@ R.plan.after=()=>{const W=["Week 1","Week 2","Week 3","Week 4"];
   [["ch-pl-p","Primary",C.blue],["ch-pl-s","Secondary",C.violet],["ch-pl-c","Collection",C.teal]].forEach(([id,m,col])=>mk(id,barCfg(W.map(w=>w.replace("Week ","Wk ")),[{label:"Plan",data:W.map(w=>Lnum(planOf(m,w))),color:col},{label:"Achieved",data:W.map(w=>Lnum(actOf(m,w))),color:C.orange}],{thick:22})));};
 
 R.tmplan=()=>{
-  const t=D.tmPlan.filter(r=>inReg(r)); const g=group(t,r=>r.TM+"|"+r.HQ+"|"+r.ABM);
+  if(!D.tmPlan.some(r=>r.Month===SELM))return noPlanPage("TM-wise Plan");
+  const t=D.tmPlan.filter(r=>r.Month===SELM&&inReg(r)); const g=group(t,r=>r.TM+"|"+r.HQ+"|"+r.ABM);
   const isCarried=s=>/\((ABM|Head)\)/i.test(s);const isVac=s=>isCarried(s)&&/vacant/i.test(s);const isTeam=s=>isCarried(s)&&!/vacant/i.test(s);
   const v=(a,m,p)=>sum(a.filter(x=>x.Metric===m&&x.Period===p),x=>x.Value);
   const all=Object.entries(g).map(([k,a])=>{const [tm,hq,abm]=k.split("|");return {tm,hq,abm,vac:isVac(tm),team:isTeam(tm),reg:(D.hqMap[hq]||{}).Region,tgt:v(a,"Target","Month"),pp:v(a,"Primary","Month"),p1:v(a,"Primary","Week 1"),p2:v(a,"Primary","Week 2"),p3:v(a,"Primary","Week 3"),p4:v(a,"Primary","Week 4"),sp:v(a,"Secondary","Month"),s1:v(a,"Secondary","Week 1"),s2:v(a,"Secondary","Week 2"),s3:v(a,"Secondary","Week 3"),s4:v(a,"Secondary","Week 4"),cp:v(a,"Collection","Month")}})
@@ -598,13 +820,13 @@ R.tmplan=()=>{
    ${card("s12","c-tp2","TM plan table","",`<div id="t-tmp">${table([{t:"TM",f:name},{t:"HQ",f:r=>esc(title(r.hq))},{t:"ABM",f:r=>esc(title(r.abm))},{t:"Target",n:1,f:r=>l(r,r.tgt)},{t:"Pri plan",n:1,f:r=>l(r,r.pp)},{t:"P Wk1",n:1,f:r=>l(r,r.p1)},{t:"P Wk2",n:1,f:r=>l(r,r.p2)},{t:"P Wk3",n:1,f:r=>l(r,r.p3)},{t:"P Wk4",n:1,f:r=>l(r,r.p4)},{t:"Sec plan",n:1,f:r=>l(r,r.sp)},{t:"S Wk1",n:1,f:r=>l(r,r.s1)},{t:"S Wk2",n:1,f:r=>l(r,r.s2)},{t:"S Wk3",n:1,f:r=>l(r,r.s3)},{t:"S Wk4",n:1,f:r=>l(r,r.s4)},{t:"Coll plan",n:1,f:r=>l(r,r.cp)}],rows,{h:620})}</div>`)}
   </div>`;
 };
-R.tmplan.after=()=>{const t=D.tmPlan.filter(r=>inReg(r)&&r.Period==="Month"&&!/\((ABM|Head)\)/i.test(r.TM));const g=group(t,r=>r.TM);const ks=Object.keys(g).sort((a,b)=>sum(g[b].filter(x=>x.Metric==="Primary"),x=>x.Value)-sum(g[a].filter(x=>x.Metric==="Primary"),x=>x.Value));
+R.tmplan.after=()=>{const t=D.tmPlan.filter(r=>r.Month===SELM&&inReg(r)&&r.Period==="Month"&&!/\((ABM|Head)\)/i.test(r.TM));const g=group(t,r=>r.TM);const ks=Object.keys(g).sort((a,b)=>sum(g[b].filter(x=>x.Metric==="Primary"),x=>x.Value)-sum(g[a].filter(x=>x.Metric==="Primary"),x=>x.Value));
   mk("ch-tp",barCfg(ks.map(title),[{label:"Target",data:ks.map(k=>Lnum(sum(g[k].filter(x=>x.Metric==="Target"),x=>x.Value))),color:C.yellow},{label:"Primary plan",data:ks.map(k=>Lnum(sum(g[k].filter(x=>x.Metric==="Primary"),x=>x.Value))),color:C.blue},{label:"Secondary plan",data:ks.map(k=>Lnum(sum(g[k].filter(x=>x.Metric==="Secondary"),x=>x.Value))),color:C.teal}],{thick:18}));};
 
 R.check=()=>{
   const tt=D.validation.totals,is=D.validation.issues;const ok=tt.filter(t=>String(t.Status).toUpperCase()==="MATCH").length;const open=is.filter(i=>String(i.Status).toUpperCase()==="OPEN").length;
   const st=s=>{s=String(s||"").toUpperCase();return `<span class="badge ${s==="MATCH"||s==="CLOSED"||s==="RESOLVED"?"b-g":s==="OPEN"||s==="MISMATCH"?"b-r":"b-m"}">${esc(s||"–")}</span>`};
-  return `<div class="ptitle"><div><h2>Data Check</h2><p>Source totals vs loaded totals, and known data issues</p></div></div>
+  return `<div class="ptitle"><div><h2>Data Check</h2><p>Source totals vs loaded totals, and known data issues · covers all months</p></div></div>
   <div class="kpis">${kpi("k-green","Checks matching",ok+" / "+tt.length)}${kpi("k-red","Open issues",open)}${kpi("k-blue","Issues listed",is.length)}${kpi("k-violet","Last updated",esc(D.meta.updated.split(",")[0]))}</div>
   <div class="grid g12" style="margin-top:18px">
    ${card("s12","c-ck1","Totals check","",table([{t:"Check",k:"Check"},{t:"Source total",n:1,f:r=>r.Source_Total==null?"–":n(r.Source_Total).toLocaleString("en-IN",{maximumFractionDigits:2})},{t:"Loaded total",n:1,f:r=>r.Loaded_Total==null?"–":n(r.Loaded_Total).toLocaleString("en-IN",{maximumFractionDigits:2})},{t:"Difference",n:1,f:r=>r.Difference==null?"–":n(r.Difference).toLocaleString("en-IN",{maximumFractionDigits:2})},{t:"Status",f:r=>st(r.Status)}],tt,{h:380}))}
@@ -625,20 +847,22 @@ function stkStats(){
 }
 const snapDate=()=>{const ds=[...new Set(D.vacancy.map(v=>v.Snapshot_Date))].sort();const d=ds[ds.length-1];return d?new Date(d+"T00:00:00").toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"}):""};
 const PER={
- sales:()=>`${monthLabel(D.latestMonth)} · from stockist stock statements (latest month loaded)`,
- plan:()=>`${monthLabel(D.planMonth)} plan${D.meta.actualsThrough?" · achievement till "+D.meta.actualsThrough:""}`,
+ sales:()=>`${monthLabel(SELM)} · from ${srcTxt(SELM)}`,
+ plan:()=>`${monthLabel(SELM)} plan${thru(SELM)?" · achievement till "+D.meta.actualsThrough:""}`,
  planOnly:()=>`${monthLabel(D.planMonth)} plan`,
- coll:()=>`${monthLabel(D.latestMonth)} · from the collection file`,
- tmNow:()=>`${monthLabel(D.planMonth)} · team as on ${D.meta.updated.split(",")[0]}`,
+ coll:()=>`${monthLabel(SELM)} · from the ${D.collection.some(r=>r.Month===SELM)?"collection file":"daily ABM reports"}${tillTxt(SELM)}`,
+ tmNow:()=>`${monthLabel(SELM)} · ${SELM===D.months[D.months.length-1]?"team as on "+D.meta.updated.split(",")[0]:"team at month end"}`,
  tmSales:()=>`${monthLabel(D.latestMonth)} · TMs counted for that month`,
- vac:()=>`Vacancy snapshot of ${snapDate()}, updated for joiners and leavers since`,
+ vac:()=>`${monthLabel(SELM)} · posts from the vacancy file of ${snapDate()}, filled or vacant by joining and leaving dates`,
  data:()=>`Data last updated ${D.meta.updated}`,
+ cmp:()=>`${monthLabel(CMP.a)} vs ${monthLabel(CMP.b)}`,
+ all:()=>`All months loaded: ${D.months.map(monthLabel).join(", ")}`,
  regionNote:()=>REG?` · showing ${REG} only`:" · all regions"
 };
 // Plain-language meaning of every number card
 const DEF={
- "primary sales":{p:"sales",pop:"pri",a:()=>`<b>Primary sales</b> is what our stockists <b>bought from Toviva</b> in ${monthLabel(D.latestMonth)} (their purchases), valued at the master PTS (price to stockist). It shows how much stock went into the market.`},
- "secondary sales":{p:"sales",pop:"sec",a:()=>`<b>Secondary sales</b> is what our stockists <b>sold to chemists</b> in ${monthLabel(D.latestMonth)}, valued at the master PTS. It is the best measure of real demand for our products.`},
+ "primary sales":{p:"sales",pop:"pri",a:()=>`<b>Primary sales</b> is what our stockists <b>bought from Toviva</b> in ${monthLabel(D.latestMonth)} (their purchases), ${hasStmt()?"valued at the master PTS (price to stockist)":"as reported daily by the ABMs"}. It shows how much stock went into the market.`},
+ "secondary sales":{p:"sales",pop:"sec",a:()=>`<b>Secondary sales</b> is what our stockists <b>sold to chemists</b> in ${monthLabel(D.latestMonth)}, ${hasStmt()?"valued at the master PTS":"as reported daily by the ABMs"}. It is the best measure of real demand for our products.`},
  "plan (p / s / c)":{p:"plan",pop:"plan",a:()=>`The company plan for ${monthLabel(D.planMonth)} in ₹ lakh: <b>P</b> = primary, <b>S</b> = secondary, <b>C</b> = collection. The table below shows how much has been achieved so far.`},
  "collection":{p:"coll",pop:"coll",a:()=>`Money <b>collected from stockists</b> in ${monthLabel(D.latestMonth)}. Compare it with primary sales to see whether payments are keeping pace with billing.`},
  "outstanding due":{p:"coll",a:()=>`Amount stockists still owe Toviva. It shows <b>Pending</b> because outstanding figures are not yet in the collection file; it will fill in automatically once they are added.`},
@@ -647,8 +871,8 @@ const DEF={
  "total vacancies":{p:"vac",pop:"vac",a:()=>`Sanctioned positions (RSM, ABM, TM, STM) that are <b>not filled</b>.`},
  "ypm (secondary)":{p:"sales",pop:"ypm",a:()=>`<b>Yield per man</b>: secondary sales in ${monthLabel(D.latestMonth)} divided by the TMs active in that month. It shows the average sales each TM generates.`},
  "ypm (primary)":{p:"sales",pop:"ypm",a:()=>`Primary sales in ${monthLabel(D.latestMonth)} divided by the TMs active in that month.`},
- "stockists":{p:"sales",pop:"stk",a:()=>{const s=stkStats();return `Toviva has <b>${s.master} stockists</b> in the master list. For ${monthLabel(D.latestMonth)}, <b>${s.rep}</b> sent a stock statement and <b>${s.sell}</b> of them recorded secondary sales${s.uRep.length?` (these include <b>${s.uRep.map(x=>esc(title(x.Stockist_Name))).join(", ")}</b>, which sent a statement but is not yet in the master list)`:""}. Names are listed below.`}},
- "selling stockists":{p:"sales",pop:"stk",a:()=>{const s=stkStats();return `Stockists that <b>sold at least something</b> (secondary sales above zero) in ${monthLabel(D.latestMonth)}: <b>${s.sell}</b> out of ${s.master} in the master list; ${s.rep} sent a statement.`}},
+ "stockists":{p:"sales",pop:"stk",a:()=>{const s=stkStats();if(!hasStmt())return `Toviva has <b>${s.master} stockists</b> in the master list. The ${monthLabel(SELM)} stock statements are not loaded yet.`;return `Toviva has <b>${s.master} stockists</b> in the master list. For ${monthLabel(D.latestMonth)}, <b>${s.rep}</b> sent a stock statement and <b>${s.sell}</b> of them recorded secondary sales${s.uRep.length?` (these include <b>${s.uRep.map(x=>esc(title(x.Stockist_Name))).join(", ")}</b>, which sent a statement but is not yet in the master list)`:""}. Names are listed below.`}},
+ "selling stockists":{p:"sales",pop:"stk",a:()=>{const s=stkStats();if(!hasStmt())return `This needs the ${monthLabel(SELM)} stock statements, which are not loaded yet.`;return `Stockists that <b>sold at least something</b> (secondary sales above zero) in ${monthLabel(D.latestMonth)}: <b>${s.sell}</b> out of ${s.master} in the master list; ${s.rep} sent a statement.`}},
  "stock cover":{p:"sales",pop:"cover",a:()=>`How many <b>days of sales</b> the stockists' closing stock will last: closing stock ÷ secondary sales × 30. Above 45 days means too much stock in the market; above 90 days is very high.`},
  "positions":{p:"vac",a:()=>`All sanctioned field and manager positions (RSM, ABM, TM, STM) in the hierarchy.`},
  "filled":{p:"vac",pop:"vac",a:()=>`Positions that currently have a person in them.`},
@@ -675,7 +899,7 @@ const DEF={
 };
 // What each chart / table card shows
 const CINFO={
- "h-month":["plan","How the company is doing against this month's plan so far. Click a card for the region split."],
+ "h-month":["plan","How the company is doing against the month's plan so far. Click a card for the region split."],
  "h-reg":["tmNow","Toviva's regions with team size, number of HQs and regional manager. Click a region to see its team and sales."],
  "h-prod":["sales","All products in the master list, grouped by dosage form. Click any product for its prices and latest sales."],
  "h-links":["data","Shortcuts to every dashboard page."],
@@ -686,17 +910,17 @@ const CINFO={
  "c-ins":["sales","Short observations worked out automatically from the numbers on this page. They update by themselves whenever new data comes in."],
  "c-team":["sales","Secondary and primary sales of each regional manager's area, with the number of stockists that sold something."],
  "c-rg1":["sales","Primary vs secondary sales for each region."],"c-rg2":["sales","Each region's share of company secondary sales."],
- "c-rg3":["sales","One line per region: sales, share, closing stock, stock cover in days, selling stockists, active TMs, vacancies and this month's plan."],
+ "c-rg3":["sales","One line per region: sales, share, closing stock, stock cover in days, selling stockists, active TMs, vacancies and the month's plan."],
  "c-hq1":["sales","Primary and secondary sales for every HQ that sold something."],
- "c-hq2":["plan","Each HQ's sales for the latest sales month, plus this month's plan and how much has been achieved. Click a column heading to sort."],
+ "c-hq2":["plan","Each HQ's sales for the chosen month, plus the month's plan and how much has been achieved. Click a column heading to sort."],
  "c-pr1":["sales","The ten best-selling products by secondary sales value."],"c-pr2":["sales","Secondary sales split by product form (tablet, syrup and so on)."],
  "c-pr3":["sales","Every product with units and value sold, share of sales, closing stock and stock cover. Values are at master PTS."],
  "c-dr":["sales","Doctor coverage by employee."],
  "c-tm1":["sales","The twelve TMs with the highest secondary sales, counted through the stockists mapped to each TM."],
  "c-tm2":["vac","Filled and vacant positions at each level (RSM, ABM, TM, STM)."],
  "c-tm3":["tmNow","Every position in the hierarchy with its holder, joining date and sales. Vacant posts are marked in red."],
- "c-co1":["coll","Collection received from stockists in each HQ in the latest month of the collection file."],
- "c-co2":["plan","This month's collection plan for each week against what has been collected so far."],
+ "c-co1":["coll","Collection received from stockists in each HQ in the chosen month."],
+ "c-co2":["plan","The month's collection plan for each week against what has been collected so far."],
  "c-co3":["plan","Each HQ's collection plan for every week of the month, total plan, collected so far and % achieved."],
  "c-va1":["vac","Filled vs vacant positions in each region."],"c-va2":["vac","Share of all sanctioned positions that are filled."],
  "c-va3":["vac","Every vacant position with its HQ, level and reporting manager."],
@@ -709,13 +933,23 @@ const CINFO={
  "c-pl5":["plan","Company total plan vs achieved for each week."],
  "c-tp1":["planOnly","Target, primary plan and secondary plan for each TM this month."],
  "c-tp2":["planOnly","Each TM's target and plan by week, then vacant territories carried by the ABM or head, then ABM team plans not yet split by TM."],
+ "c-cm1":["cmp","Both months side by side. The longer bar is the higher figure; the badge shows growth from the left month to the right month. For vacant posts, a fall is good and shows in green."],
+ "c-cm2":["cmp","The chosen measure for each region, HQ, product or stockist in both months."],
+ "c-cm3":["cmp","The names that added the most and lost the most between the two months, in rupees."],
+ "c-cm4":["cmp","Starts at the first month's total, then adds each gain and takes away each drop until it reaches the second month's total. It shows exactly who caused the change."],
+ "c-cm5":["cmp","Every name with both months and growth for each measure."],
+ "c-gr1":["all","Total primary, secondary and collection for each month loaded."],
+ "c-gr2":["plan","The coloured bar is what has been achieved. The dark line marks where the month would end at today's daily average. This is a simple estimate, not a forecast."],
+ "c-gr3":["all","For every ₹100 stockists sold to chemists, how much they paid Toviva and how much new stock they bought from Toviva. Payments can include older dues."],
+ "c-gr4":["all","People in post in each region at the end of each month, from joining and leaving dates."],
+ "c-gr5":["all","How many of today's team joined in each month. People who joined and later left are not shown."],
  "c-ck1":["data","Checks that the totals in the dashboard match the source files."],"c-ck2":["data","Known data problems and notes, with status."]
 };
 // Breakdowns shown under the explanation
 function regSplit(f){const rg=D.regionOrder.filter(r=>!REG||r===REG);return rg.map(r=>({r,...f(r)}))}
 const POPS={
  pri:()=>salesSplit("Primary_Value"),sec:()=>salesSplit("Secondary_Value"),
- coll:()=>{const cm=D.collection.filter(r=>r.Month===D.latestMonth&&inReg(r)).sort((a,b)=>b.Collection_Value-a.Collection_Value);return `<h4>By HQ</h4>`+table([{t:"HQ",f:r=>esc(title(r.HQ))},{t:"Region",k:"Region"},{t:"Collected",n:1,f:r=>L(r.Collection_Value)}],cm.concat([{_cls:"tot",HQ:"Total",Region:"",Collection_Value:sum(cm,r=>r.Collection_Value)}]),{h:320})},
+ coll:()=>{const cm=collM().sort((a,b)=>b.Collection_Value-a.Collection_Value);return `<h4>By HQ</h4>`+table([{t:"HQ",f:r=>esc(title(r.HQ))},{t:"Region",k:"Region"},{t:"Collected",n:1,f:r=>L(r.Collection_Value)}],cm.concat([{_cls:"tot",HQ:"Total",Region:"",Collection_Value:sum(cm,r=>r.Collection_Value)}]),{h:320})},
  plan:()=>{const M=["Primary","Secondary","Collection"];return `<h4>Company total</h4>`+table([{t:"Metric",f:r=>`<b>${r.m}</b>`},{t:"Plan",n:1,f:r=>L(r.p)},{t:"Achieved",n:1,f:r=>L(r.a)},{t:"Balance",n:1,f:r=>L(Math.max(r.p-r.a,0))},{t:"Achieved %",n:1,f:r=>ach(pct(r.a,r.p))}],M.map(m=>({m,p:planOf(m),a:actOf(m)})))+
    `<h4>By region</h4>`+table([{t:"Region",f:x=>`<b>${esc(x.r)}</b>`},{t:"Pri plan",n:1,f:x=>L(x.pp)},{t:"Pri ach.",n:1,f:x=>L(x.pa)},{t:"Sec plan",n:1,f:x=>L(x.sp)},{t:"Sec ach.",n:1,f:x=>L(x.sa)},{t:"Coll plan",n:1,f:x=>L(x.cp)},{t:"Coll ach.",n:1,f:x=>L(x.ca)}],
    regSplit(r=>{const pl=m=>sum(D.plan.filter(x=>x.Month===D.planMonth&&x.Region===r&&x.Metric===m&&x.Period==="Month"),x=>x.Plan_Value),ac=m=>sum(D.planActual.filter(x=>x.Month===D.planMonth&&x.Region===r&&x.Metric===m),x=>x.Actual_Value);return {pp:pl("Primary"),pa:ac("Primary"),sp:pl("Secondary"),sa:ac("Secondary"),cp:pl("Collection"),ca:ac("Collection")}}))},
@@ -723,8 +957,8 @@ const POPS={
  tmSales:()=>`<h4>By region</h4>`+table([{t:"Region",k:"r"},{t:"Active TMs",n:1,k:"t"}],regSplit(r=>({t:activeTM(D.latestMonth,r)}))),
  vac:()=>{const vs=vacSnap();return `<h4>By region</h4>`+table([{t:"Region",k:"r"},{t:"Sanctioned",n:1,k:"s"},{t:"Filled",n:1,k:"f"},{t:"Vacant",n:1,k:"v"},{t:"Vacant %",n:1,f:x=>P(x.v,x.s)}],regSplit(r=>{const a=vs.filter(v=>v.Region===r);return {s:sum(a,v=>v.Sanctioned),f:sum(a,v=>v.Filled),v:sum(a,v=>v.Vacant)}}))},
  ypm:()=>{const s=sssM();return `<h4>By region</h4>`+table([{t:"Region",k:"r"},{t:"Active TMs",n:1,k:"t"},{t:"YPM secondary",n:1,f:x=>x.t?rs(x.sc/x.t):"–"},{t:"YPM primary",n:1,f:x=>x.t?rs(x.pc/x.t):"–"}],regSplit(r=>({t:activeTM(D.latestMonth,r),sc:sum(s.filter(x=>x.Region===r),x=>x.Secondary_Value),pc:sum(s.filter(x=>x.Region===r),x=>x.Primary_Value)})))},
- cover:()=>{const s=sssM();return `<h4>By region</h4>`+table([{t:"Region",k:"r"},{t:"Closing stock",n:1,f:x=>L(x.c)},{t:"Secondary",n:1,f:x=>L(x.s)},{t:"Cover (days)",n:1,f:x=>x.s?Math.round(x.c/x.s*30):"–"}],regSplit(r=>({c:sum(s.filter(x=>x.Region===r),x=>x.Closing_Value),s:sum(s.filter(x=>x.Region===r),x=>x.Secondary_Value)})))},
- stk:()=>{const s=stkStats();const nl=a=>a.length?`<div class="namelist">${a.map(x=>`<span>${esc(title(x.Stockist_Name))} · ${esc(title(x.HQ))}</span>`).join("")}</div>`:`<p class="hint">None</p>`;
+ cover:()=>{if(!hasStmt())return "";const s=sssM();return `<h4>By region</h4>`+table([{t:"Region",k:"r"},{t:"Closing stock",n:1,f:x=>L(x.c)},{t:"Secondary",n:1,f:x=>L(x.s)},{t:"Cover (days)",n:1,f:x=>x.s?Math.round(x.c/x.s*30):"–"}],regSplit(r=>({c:sum(s.filter(x=>x.Region===r),x=>x.Closing_Value),s:sum(s.filter(x=>x.Region===r),x=>x.Secondary_Value)})))},
+ stk:()=>{if(!hasStmt())return "";const s=stkStats();const nl=a=>a.length?`<div class="namelist">${a.map(x=>`<span>${esc(title(x.Stockist_Name))} · ${esc(title(x.HQ))}</span>`).join("")}</div>`:`<p class="hint">None</p>`;
    return `<h4>By region</h4>`+table([{t:"Region",k:"r"},{t:"In master",n:1,k:"m"},{t:"Sent statement",n:1,k:"st"},{t:"With secondary",n:1,k:"se"}],
      regSplit(r=>{const m=s.list.filter(x=>x.Region===r),rep=s.mRep.filter(x=>x.Region===r),se=s.mSell.filter(x=>x.Region===r);return {m:m.length,st:rep.length,se:se.length}}).concat([{_cls:"tot",r:"Master list total",m:s.master,st:s.mRep.length,se:s.mSell.length}]).concat(s.uRep.length?[{r:"Not in master: "+s.uRep.map(x=>title(x.Stockist_Name)).join(", "),m:"–",st:s.uRep.length,se:s.uSell.length},{_cls:"tot",r:"Total",m:s.master,st:s.rep,se:s.sell}]:[]))+
      `<h4>No stock statement for ${monthLabel(D.latestMonth)} (${s.noStmt.length})</h4>`+nl(s.noStmt)+
@@ -750,6 +984,10 @@ function wireTables(root){
     const val=r=>{const t=r.cells[i].innerText.replace(/[₹,%\sL]/g,"");const x=parseFloat(t);return isNaN(x)?r.cells[i].innerText.toLowerCase():x};
     rows.sort((a,b)=>{const x=val(a),y=val(b);return (x>y?1:x<y?-1:0)*(dir==="a"?1:-1)});rows.concat(tot).forEach(r=>tb.appendChild(r))});
   root.querySelectorAll("[data-filter]").forEach(inp=>inp.oninput=()=>{const q=inp.value.toLowerCase();document.querySelectorAll("#"+inp.dataset.filter+" tbody tr").forEach(tr=>{if(tr.classList.contains("tot"))return;tr.style.display=tr.innerText.toLowerCase().includes(q)?"":"none"})});
+  root.querySelectorAll("[data-month]").forEach(b=>b.onclick=()=>pickMonth(b.dataset.month));
+  root.querySelectorAll("[data-cmp]").forEach(b=>b.onclick=()=>{CMP[b.dataset.cmp]=b.dataset.v;redraw()});
+  root.querySelectorAll("[data-cmpsel]").forEach(x=>x.onchange=()=>{CMP[x.dataset.cmpsel]=x.value;redraw()});
+  root.querySelectorAll("[data-swap]").forEach(b=>b.onclick=()=>{[CMP.a,CMP.b]=[CMP.b,CMP.a];redraw()});
   root.querySelectorAll("[data-info]").forEach(el=>el.onclick=()=>openInfo(+el.dataset.info));
   root.querySelectorAll("[data-cinfo]").forEach(el=>el.onclick=e=>{e.stopPropagation();openCard(el.dataset.cinfo,el.dataset.ttl)});
 }
@@ -759,18 +997,22 @@ function buildNav(){
   $("#nav").innerHTML=PAGES.map(([id,t,ic],i)=>(i===0?`<div class="navlabel">Company</div>`:i===1?`<div class="navlabel">Dashboards</div>`:"")+`<a href="#${id}" data-id="${id}"><svg viewBox="0 0 24 24">${ICONS[ic]}</svg><span>${t}</span></a>`).join("");
   $("#pages").innerHTML=PAGES.map(([id])=>`<section class="page" id="pg-${id}"></section>`).join("");
 }
-function show(id){
+function pickMonth(M){$("#pop").classList.remove("on");setMonth(M);$("#fMonth").value=M;const p=prevOf(M);CMP.b=M;CMP.a=p||D.months.find(x=>x!==M)||M;show(cur())}
+function redraw(){const y=window.scrollY;show(cur(),1);window.scrollTo(0,y)}
+function show(id,keep){
   if(!R[id])id="home";
   document.querySelectorAll(".nav a").forEach(a=>a.classList.toggle("on",a.dataset.id===id));
   document.querySelectorAll(".page").forEach(p=>{p.classList.remove("on");p.innerHTML=""});Object.values(charts).forEach(c=>c.destroy());charts={};
   INFO=[];const pg=$("#pg-"+id);pg.innerHTML=R[id]();pg.classList.add("on");wireTables(pg);
   $("#ptitle").textContent=PAGES.find(p=>p[0]===id)[1];
   requestAnimationFrame(()=>{if(R[id].after)R[id].after()});
-  $("#side").classList.remove("open");$("#scrim").classList.remove("on");window.scrollTo({top:0,behavior:"smooth"});
+  $("#side").classList.remove("open");$("#scrim").classList.remove("on");if(!keep)window.scrollTo({top:0,behavior:"smooth"});
+  $("#footnote").innerHTML=`${monthLabel(SELM)}: sales from ${esc(srcTxt(SELM))}${hasStmt()?" at master PTS":""} · ${hasPlan()?"plan loaded":"no plan loaded"} · Values in ₹ lakh. This page checks for new data every 10 minutes.`;
 }
 const cur=()=>(location.hash||"#home").slice(1);
 window.addEventListener("hashchange",()=>show(cur()));
 $("#burger").onclick=()=>{$("#side").classList.add("open");$("#scrim").classList.add("on")};$("#scrim").onclick=()=>{$("#side").classList.remove("open");$("#scrim").classList.remove("on")};
+$("#fMonth").onchange=e=>pickMonth(e.target.value);
 $("#fRegion").onchange=e=>{REG=e.target.value;show(cur())};
 async function load(first){
   try{const r=await fetch("data.json?v="+Date.now(),{cache:"no-store"});const nd=await r.json();
@@ -778,7 +1020,9 @@ async function load(first){
     D=nd;lookups();
     if(first){$("#fRegion").innerHTML='<option value="">All regions</option>'+D.regionOrder.map(r=>`<option>${esc(r)}</option>`).join("")}
     $("#upd").textContent="Updated "+D.meta.updated;
-    $("#footnote").innerHTML=`Sales and stock: ${monthLabel(D.latestMonth)} stockist statements at master PTS · Plan: ${monthLabel(D.planMonth)}${D.meta.actualsThrough?" · achievement till "+esc(D.meta.actualsThrough):""} · Figures match the Toviva Power BI dashboard. This page checks for new data every 10 minutes.`;
+    $("#fMonth").innerHTML=D.months.slice().reverse().map(m=>`<option value="${m}">${monthLabel(m)}</option>`).join("");
+    const keepM=SELM&&D.months.includes(SELM)?SELM:D.months[D.months.length-1];const cmp0=CMP.a;setMonth(keepM);$("#fMonth").value=keepM;
+    if(!cmp0){CMP.b=keepM;CMP.a=prevOf(keepM)||keepM}
     show(cur());
   }catch(e){$("#upd").textContent="Could not load data";console.error(e)}
 }
